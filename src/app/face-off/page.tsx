@@ -22,7 +22,7 @@ import { footballers, getRandomFootballer, type Footballer } from '@/lib/data';
 import { withAuth } from '@/components/auth/with-auth';
 import { useUser, useFirestore } from '@/firebase';
 import { useLanguage } from '@/context/language-context';
-import { doc, increment, updateDoc } from 'firebase/firestore';
+import { doc, increment, runTransaction, getDoc } from 'firebase/firestore';
 import type { PlayerStatistic } from '@/lib/data';
 import { useCollection, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
@@ -85,7 +85,7 @@ function FaceOffPage() {
   const { data: playerStats } = useCollection<PlayerStatistic>(playerStatsQuery);
   const userStat = playerStats?.[0] ?? null;
 
-  const setupGame = () => {
+ const setupGame = async () => {
     let selectedQuestions: Footballer[] = [];
     let usedIds: number[] = [];
     while (selectedQuestions.length < GAME_ROUNDS) {
@@ -98,11 +98,27 @@ function FaceOffPage() {
     setUserScore(0);
     setRivalScore(0);
     setGameStage('playing');
-    if (userStat) {
-      const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
-      updateDoc(statRef, {
-        footballerFaceoffGamesPlayed: increment(1),
-      });
+
+    if (user && firestore) {
+      const userStatRef = doc(collection(firestore, 'users', user.uid, 'playerStatistics'));
+      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized for leaderboard
+      
+      try {
+        await runTransaction(firestore, async (transaction) => {
+           transaction.set(userStatRef, {
+                id: userStatRef.id,
+                userId: user.uid,
+                footballerFaceoffGamesPlayed: increment(1)
+            }, { merge: true });
+
+            transaction.set(topLevelStatRef, {
+                userId: user.uid,
+                footballerFaceoffGamesPlayed: increment(1)
+            }, { merge: true });
+        });
+      } catch (e) {
+        console.error("Transaction failed: ", e);
+      }
     }
   };
 
@@ -113,7 +129,7 @@ function FaceOffPage() {
       }
     }, 3000);
     return () => clearTimeout(timer);
-  }, [gameStage]);
+  }, [gameStage, user, firestore]);
 
   const handleGuessSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,12 +168,23 @@ function FaceOffPage() {
       } else {
         // Game finished
         setGameStage('finished');
-        if (userStat && newUserScore > newRivalScore) {
+        if (user && newUserScore > newRivalScore) {
           const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
-          updateDoc(statRef, {
-            footballerFaceoffGamesWon: increment(1),
-            coins: increment(25), // More coins for a harder mode
-          });
+          const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
+          try {
+             runTransaction(firestore, async (transaction) => {
+                 transaction.update(statRef, {
+                    footballerFaceoffGamesWon: increment(1),
+                    coins: increment(25),
+                 });
+                 transaction.update(topLevelStatRef, {
+                    footballerFaceoffGamesWon: increment(1),
+                    coins: increment(25),
+                 });
+             });
+          } catch(e) {
+            console.error("Game win transaction failed: ", e);
+          }
         }
       }
       setIsSubmitting(false);
@@ -262,12 +289,12 @@ function FaceOffPage() {
               <CardContent>
                 {questionImage ? (
                   <div className="relative aspect-[4/3] w-full bg-muted">
-                    <Image
+                     <Image
                       src={questionImage.imageUrl}
                       alt="Silhouette of a footballer"
                       data-ai-hint={questionImage.imageHint}
                       fill
-                      className="object-contain brightness-0"
+                      className="object-contain brightness-[0.1] contrast-125"
                     />
                   </div>
                 ) : (

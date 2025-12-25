@@ -25,7 +25,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, increment, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, doc, increment, setDoc, runTransaction } from 'firebase/firestore';
 
 
 const formSchema = z.object({
@@ -63,24 +63,31 @@ function StatDetectivePage() {
   const guessValue = form.watch('guess');
 
   const handleNewGameStatUpdate = async () => {
-    if (!user) return;
-   
-   // Check if stats document exists
-   if (!userStat) {
-     const statRef = doc(collection(firestore, 'users', user.uid, 'playerStatistics'));
-     await setDoc(statRef, { 
-       id: statRef.id,
-       userId: user.uid,
-       statDetectiveGamesPlayed: 1,
-       coins: 0,
-      });
-   } else {
-     const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
-     await updateDoc(statRef, {
-       statDetectiveGamesPlayed: increment(1),
-     });
-   }
- }
+    if (!user || !firestore) return;
+
+    const userStatCollectionRef = collection(firestore, 'users', user.uid, 'playerStatistics');
+    const userStatDocRef = doc(userStatCollectionRef); // Let Firestore generate ID
+    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized for leaderboard
+
+    try {
+        await runTransaction(firestore, async (transaction) => {
+        // Update nested user stat
+        transaction.set(userStatDocRef, {
+            id: userStatDocRef.id,
+            userId: user.uid,
+            statDetectiveGamesPlayed: increment(1)
+        }, { merge: true });
+
+        // Update top-level stat for leaderboard
+        transaction.set(topLevelStatRef, {
+            userId: user.uid,
+            statDetectiveGamesPlayed: increment(1)
+        }, { merge: true });
+        });
+    } catch (e) {
+        console.error("Transaction failed: ", e);
+    }
+ };
 
   const setupNewGame = () => {
     const newFootballer = getRandomFootballer(footballer?.id);
@@ -155,20 +162,35 @@ function StatDetectivePage() {
   const handleCorrectGuess = async () => {
     if (!user || !userStat) return;
     const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized ref
     
-    updateDoc(statRef, {
-      statDetectiveGamesWon: increment(1),
-      coins: increment(10)
-    });
-
-    toast({
-        title: t('stat.correctToast.title'),
-        description: t('stat.correctToast.description', { playerName: footballer!.name }),
-      });
-      toast({
-        title: t('stat.coinsAdded'),
-        description: '',
-      });
+    try {
+        await runTransaction(firestore, async (transaction) => {
+            transaction.update(statRef, {
+                statDetectiveGamesWon: increment(1),
+                coins: increment(10)
+            });
+            transaction.update(topLevelStatRef, {
+                statDetectiveGamesWon: increment(1),
+                coins: increment(10)
+            });
+        });
+        toast({
+            title: t('stat.correctToast.title'),
+            description: t('stat.correctToast.description', { playerName: footballer!.name }),
+        });
+        toast({
+            title: t('stat.coinsAdded'),
+            description: '',
+        });
+    } catch(e) {
+        console.error("Correct guess transaction failed: ", e);
+         toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not update your stats.",
+        });
+    }
   }
 
 

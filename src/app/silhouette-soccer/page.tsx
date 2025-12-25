@@ -29,7 +29,7 @@ import { useLanguage } from '@/context/language-context';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, increment, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, doc, increment, setDoc, runTransaction } from 'firebase/firestore';
 
 
 const formSchema = z.object({
@@ -63,13 +63,37 @@ function SilhouetteSoccerPage() {
 
   const guessValue = form.watch('guess');
 
-  const setupNewGame = () => {
+  const setupNewGame = async () => {
     const newFootballer = getRandomFootballer(footballer?.id);
     setFootballer(newFootballer);
     setIsCorrect(null);
     form.reset();
     setGuesses([]);
     setRevealedStats([]);
+     if (user && firestore) {
+      const userStatCollectionRef = collection(firestore, 'users', user.uid, 'playerStatistics');
+      const userStatDocRef = doc(userStatCollectionRef); // Create a new doc ref for user-specific stats
+      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized for leaderboard
+
+      try {
+        await runTransaction(firestore, async (transaction) => {
+          // Update nested user stat
+          transaction.set(userStatDocRef, { 
+            id: userStatDocRef.id,
+            userId: user.uid,
+            silhouetteSoccerGamesPlayed: increment(1) 
+          }, { merge: true });
+
+          // Update top-level stat for leaderboard
+          transaction.set(topLevelStatRef, { 
+            userId: user.uid,
+            silhouetteSoccerGamesPlayed: increment(1) 
+          }, { merge: true });
+        });
+      } catch (e) {
+        console.error("Transaction failed: ", e);
+      }
+    }
   };
 
   useEffect(() => {
@@ -113,45 +137,36 @@ function SilhouetteSoccerPage() {
   const handleCorrectGuess = async () => {
     if (!user || !userStat) return;
     const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized ref
     
-    updateDoc(statRef, {
-      silhouetteSoccerGamesWon: increment(1),
-      coins: increment(10)
-    });
-
-    toast({
-        title: t('silhouette.correctToast.title'),
-        description: t('silhouette.correctToast.description', { playerName: footballer!.name }),
-      });
-      toast({
-        title: t('silhouette.coinsAdded'),
-        description: '',
-      });
-  }
-
-  const handleNewGameStatUpdate = async () => {
-     if (!user) return;
-    
-    // Check if stats document exists
-    if (!userStat) {
-      const statRef = doc(collection(firestore, 'users', user.uid, 'playerStatistics'));
-      await setDoc(statRef, { 
-        id: statRef.id,
-        userId: user.uid,
-        silhouetteSoccerGamesPlayed: 1,
-        coins: 0,
-       });
-    } else {
-      const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
-      await updateDoc(statRef, {
-        silhouetteSoccerGamesPlayed: increment(1),
-      });
+    try {
+        await runTransaction(firestore, async (transaction) => {
+            transaction.update(statRef, {
+                silhouetteSoccerGamesWon: increment(1),
+                coins: increment(10)
+            });
+             transaction.update(topLevelStatRef, {
+                silhouetteSoccerGamesWon: increment(1),
+                coins: increment(10)
+            });
+        });
+        toast({
+            title: t('silhouette.correctToast.title'),
+            description: t('silhouette.correctToast.description', { playerName: footballer!.name }),
+        });
+        toast({
+            title: t('silhouette.coinsAdded'),
+            description: '',
+        });
+    } catch(e) {
+        console.error("Correct guess transaction failed: ", e);
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not update your stats.",
+        });
     }
   }
-
-  useEffect(() => {
-    handleNewGameStatUpdate();
-  }, [footballer]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     if (!footballer) return;
@@ -216,6 +231,12 @@ function SilhouetteSoccerPage() {
             <h1 className="font-headline text-xl font-bold">{t('silhouette.title')}</h1>
             {!isGameOver && <p className="text-sm text-muted-foreground">{t('stat.attemptsLeft', { attemptsLeft, attempts: attemptsLeft })}</p>}
         </div>
+        {!isGameOver && (
+          <Button variant="outline" size="sm" onClick={revealNextStatAsClue}>
+            <Lightbulb className="mr-2 h-4 w-4" />
+            {t('silhouette.getClue')}
+          </Button>
+        )}
       </header>
 
       <main className="flex-1 overflow-y-auto p-4">
@@ -226,7 +247,7 @@ function SilhouetteSoccerPage() {
               alt="Silhouette of a footballer"
               data-ai-hint={silhouetteImage.imageHint}
               fill
-              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] brightness-0 contrast-125"
+              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] brightness-[0.1] contrast-125"
               priority
             />
           </div>
