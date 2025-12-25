@@ -139,11 +139,11 @@ service cloud.firestore {
      * @description Publicly readable collection of all player statistics for building the leaderboard.
      * @path /playerStatistics/{statisticId}
      * @allow (read) Any signed-in user can read the statistics for the leaderboard.
-     * @deny (write) Direct writes are denied; this collection is managed by backend logic.
+     * @allow (write) Only the owner can write their own statistics.
      */
      match /playerStatistics/{statisticId} {
         allow read: if isSignedIn();
-        allow write: if false; // Should be managed by a function or specific user role
+        allow write: if isOwner(statisticId);
      }
   }
 }
