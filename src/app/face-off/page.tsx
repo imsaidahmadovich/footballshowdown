@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -18,11 +19,11 @@ import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
-import { footballers, getRandomFootballer, type Footballer } from '@/lib/data';
+import { footballers, getRandomFootballer, type Footballer, type PlayerStatistic } from '@/lib/data';
 import { withAuth } from '@/components/auth/with-auth';
-import { useUser, useFirestore } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase } from '@/firebase';
 import { useLanguage } from '@/context/language-context';
-import { doc, increment, runTransaction } from 'firebase/firestore';
+import { doc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
 
 
 const PlayerCard = ({
@@ -75,6 +76,13 @@ function FaceOffPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [roundResult, setRoundResult] = useState<'user' | 'rival' | 'draw' | 'none'>('none');
 
+    const getPlayerStatDocRef = (userId: string): DocumentReference<PlayerStatistic> | null => {
+        if (!firestore || !userId) return null;
+        return doc(firestore, 'playerStatistics', userId) as DocumentReference<PlayerStatistic>;
+    };
+    const playerStatDocRef = useMemoFirebase(() => getPlayerStatDocRef(user?.uid ?? ''), [firestore, user]);
+
+
  const setupGame = async () => {
     let selectedQuestions: Footballer[] = [];
     let usedIds: number[] = [];
@@ -89,13 +97,12 @@ function FaceOffPage() {
     setRivalScore(0);
     setGameStage('playing');
 
-    if (user && firestore) {
-      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
+    if (user && firestore && playerStatDocRef) {
       try {
         await runTransaction(firestore, async (transaction) => {
-            const topLevelStatDoc = await transaction.get(topLevelStatRef);
-            if (!topLevelStatDoc.exists()) {
-                transaction.set(topLevelStatRef, {
+            const statDoc = await transaction.get(playerStatDocRef);
+            if (!statDoc.exists()) {
+                transaction.set(playerStatDocRef, {
                     userId: user.uid,
                     displayName: user.displayName,
                     photoURL: user.photoURL,
@@ -108,7 +115,7 @@ function FaceOffPage() {
                     coins: 0,
                 });
             } else {
-                transaction.update(topLevelStatRef, {
+                transaction.update(playerStatDocRef, {
                     footballerFaceoffGamesPlayed: increment(1)
                 });
             }
@@ -126,7 +133,7 @@ function FaceOffPage() {
       }
     }, 3000);
     return () => clearTimeout(timer);
-  }, [gameStage]);
+  }, [gameStage, user, firestore]);
 
   const handleGuessSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,14 +172,16 @@ function FaceOffPage() {
       } else {
         // Game finished
         setGameStage('finished');
-        if (user && firestore && newUserScore > newRivalScore) {
-          const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
+        if (user && firestore && playerStatDocRef && newUserScore > newRivalScore) {
           try {
              runTransaction(firestore, async (transaction) => {
-                 transaction.update(topLevelStatRef, {
-                    footballerFaceoffGamesWon: increment(1),
-                    coins: increment(25),
-                 });
+                const statDoc = await transaction.get(playerStatDocRef);
+                if (statDoc.exists()) {
+                     transaction.update(playerStatDocRef, {
+                        footballerFaceoffGamesWon: increment(1),
+                        coins: increment(25),
+                     });
+                }
              });
           } catch(e) {
             console.error("Game win transaction failed: ", e);

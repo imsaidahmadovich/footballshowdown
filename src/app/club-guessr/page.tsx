@@ -17,14 +17,14 @@ import {
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2 } from 'lucide-react';
-import type { Footballer } from '@/lib/data';
+import type { Footballer, PlayerStatistic } from '@/lib/data';
 import { getRandomFootballer, footballers, clubs } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
 import { cn } from '@/lib/utils';
-import { useUser, useFirestore } from '@/firebase';
-import { doc, increment, runTransaction } from 'firebase/firestore';
+import { useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc, getDoc, setDoc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
 
 const getShuffledOptions = (correctClub: string) => {
     const incorrectClubs = clubs.filter(c => c !== correctClub);
@@ -47,7 +47,15 @@ function ClubGuessrPage() {
   const { toast } = useToast();
   const { t } = useLanguage();
 
-  const setupNewGame = async () => {
+    const getPlayerStatDocRef = (userId: string): DocumentReference<PlayerStatistic> | null => {
+        if (!firestore || !userId) return null;
+        return doc(firestore, 'playerStatistics', userId) as DocumentReference<PlayerStatistic>;
+    };
+
+    const playerStatDocRef = useMemoFirebase(() => getPlayerStatDocRef(user?.uid ?? ''), [firestore, user]);
+
+
+ const setupNewGame = async () => {
     const newFootballer = getRandomFootballer(footballer?.id);
     setFootballer(newFootballer);
     setOptions(getShuffledOptions(newFootballer.stats.club));
@@ -55,13 +63,12 @@ function ClubGuessrPage() {
     setSelectedClub(null);
     setIsAnswered(false);
 
-     if (user && firestore) {
-      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
+     if (user && firestore && playerStatDocRef) {
       try {
         await runTransaction(firestore, async (transaction) => {
-            const topLevelStatDoc = await transaction.get(topLevelStatRef);
-            if (!topLevelStatDoc.exists()) {
-                transaction.set(topLevelStatRef, {
+            const statDoc = await transaction.get(playerStatDocRef);
+            if (!statDoc.exists()) {
+                transaction.set(playerStatDocRef, {
                     userId: user.uid,
                     displayName: user.displayName,
                     photoURL: user.photoURL,
@@ -74,7 +81,7 @@ function ClubGuessrPage() {
                     coins: 0,
                 });
             } else {
-                transaction.update(topLevelStatRef, {
+                transaction.update(playerStatDocRef, {
                     clubGuessrGamesPlayed: increment(1)
                 });
             }
@@ -87,18 +94,33 @@ function ClubGuessrPage() {
 
   useEffect(() => {
     setupNewGame();
-  }, []);
+  }, [user, firestore]);
 
   const handleCorrectGuess = async () => {
-    if (!user || !firestore) return;
-    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
+    if (!user || !firestore || !playerStatDocRef) return;
     
     try {
         await runTransaction(firestore, async (transaction) => {
-             transaction.update(topLevelStatRef, {
-                clubGuessrGamesWon: increment(1),
-                coins: increment(10)
-            });
+            const statDoc = await transaction.get(playerStatDocRef);
+            if (!statDoc.exists()) {
+                 transaction.set(playerStatDocRef, {
+                    userId: user.uid,
+                    displayName: user.displayName,
+                    photoURL: user.photoURL,
+                    clubGuessrGamesPlayed: 1,
+                    clubGuessrGamesWon: 1,
+                    statDetectiveGamesPlayed: 0,
+                    statDetectiveGamesWon: 0,
+                    footballerFaceoffGamesPlayed: 0,
+                    footballerFaceoffGamesWon: 0,
+                    coins: 10,
+                });
+            } else {
+                 transaction.update(playerStatDocRef, {
+                    clubGuessrGamesWon: increment(1),
+                    coins: increment(10)
+                });
+            }
         });
         toast({
             title: t('clubGuessr.correctToast.title'),

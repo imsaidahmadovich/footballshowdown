@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useTransition, useEffect } from 'react';
@@ -24,8 +25,8 @@ import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
-import { useUser, useFirestore } from '@/firebase';
-import { doc, increment, runTransaction } from 'firebase/firestore';
+import { useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
 
 
 const formSchema = z.object({
@@ -48,15 +49,20 @@ function StatDetectivePage() {
   const { toast } = useToast();
   const { t } = useLanguage();
 
+    const getPlayerStatDocRef = (userId: string): DocumentReference<PlayerStatistic> | null => {
+        if (!firestore || !userId) return null;
+        return doc(firestore, 'playerStatistics', userId) as DocumentReference<PlayerStatistic>;
+    };
+    const playerStatDocRef = useMemoFirebase(() => getPlayerStatDocRef(user?.uid ?? ''), [firestore, user]);
+
   const handleNewGameStatUpdate = async () => {
-    if (!user || !firestore) return;
+    if (!user || !firestore || !playerStatDocRef) return;
     
-    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
     try {
         await runTransaction(firestore, async (transaction) => {
-            const topLevelStatDoc = await transaction.get(topLevelStatRef);
-            if (!topLevelStatDoc.exists()) {
-                transaction.set(topLevelStatRef, {
+            const statDoc = await transaction.get(playerStatDocRef);
+            if (!statDoc.exists()) {
+                transaction.set(playerStatDocRef, {
                     userId: user.uid,
                     displayName: user.displayName,
                     photoURL: user.photoURL,
@@ -69,7 +75,7 @@ function StatDetectivePage() {
                     coins: 0,
                 });
             } else {
-                transaction.update(topLevelStatRef, {
+                transaction.update(playerStatDocRef, {
                     statDetectiveGamesPlayed: increment(1)
                 });
             }
@@ -102,7 +108,7 @@ function StatDetectivePage() {
 
   useEffect(() => {
     setupNewGame();
-  }, []);
+  }, [user, firestore]);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -146,15 +152,30 @@ function StatDetectivePage() {
   };
 
   const handleCorrectGuess = async () => {
-    if (!user || !firestore) return;
-    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
+    if (!user || !firestore || !playerStatDocRef) return;
     
     try {
         await runTransaction(firestore, async (transaction) => {
-            transaction.update(topLevelStatRef, {
-                statDetectiveGamesWon: increment(1),
-                coins: increment(10)
-            });
+            const statDoc = await transaction.get(playerStatDocRef);
+             if (!statDoc.exists()) {
+                transaction.set(playerStatDocRef, {
+                    userId: user.uid,
+                    displayName: user.displayName,
+                    photoURL: user.photoURL,
+                    statDetectiveGamesPlayed: 1,
+                    statDetectiveGamesWon: 1,
+                    footballerFaceoffGamesPlayed: 0,
+                    footballerFaceoffGamesWon: 0,
+                    clubGuessrGamesPlayed: 0,
+                    clubGuessrGamesWon: 0,
+                    coins: 10,
+                });
+             } else {
+                transaction.update(playerStatDocRef, {
+                    statDetectiveGamesWon: increment(1),
+                    coins: increment(10)
+                });
+             }
         });
         toast({
             title: t('stat.correctToast.title'),
