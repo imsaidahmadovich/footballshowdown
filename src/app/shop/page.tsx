@@ -2,16 +2,29 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Palette, Star, CheckCircle2, ShoppingCart } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, Palette, Star, CheckCircle2, ShoppingCart, User, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage, useTheme } from '@/context/language-context';
 import { withAuth } from '@/components/auth/with-auth';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, updateDoc, arrayUnion, increment } from 'firebase/firestore';
+import { collection, doc, updateDoc, arrayUnion, increment, setDoc } from 'firebase/firestore';
 import type { PlayerStatistic } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+type ShopItem = {
+    id: string;
+    name: string;
+    price: number;
+    icon: React.ElementType;
+    type: 'theme' | 'avatar' | 'consumable';
+    imageUrl?: string;
+    imageHint?: string;
+    amount?: number;
+};
 
 
 function ShopPage() {
@@ -25,10 +38,15 @@ function ShopPage() {
         if (!user) return null;
         return collection(firestore, 'users', user.uid, 'playerStatistics');
     }, [firestore, user]);
-    const { data: playerStats } = useCollection<PlayerStatistic>(playerStatsQuery);
+    const { data: playerStats, isLoading: isStatsLoading } = useCollection<PlayerStatistic>(playerStatsQuery);
     const userStat = playerStats?.[0] ?? null;
 
-    const shopItems = [
+    const userQuery = useMemoFirebase(() => {
+        if(!user) return null;
+        return doc(firestore, 'users', user.uid);
+    }, [firestore, user]);
+
+    const shopItems: ShopItem[] = [
         {
             id: 'theme-golden-goal',
             name: t('shop.theme.golden'),
@@ -36,12 +54,38 @@ function ShopPage() {
             icon: Palette,
             type: 'theme',
         },
+        {
+            id: 'avatar-pixel-pro',
+            name: t('shop.avatar.pixel'),
+            price: 500,
+            icon: User,
+            type: 'avatar',
+            imageUrl: PlaceHolderImages.find(i => i.id === 'avatar-1')?.imageUrl,
+            imageHint: 'pixel art avatar'
+        },
+        {
+            id: 'avatar-legend',
+            name: t('shop.avatar.legend'),
+            price: 750,
+            icon: User,
+            type: 'avatar',
+            imageUrl: PlaceHolderImages.find(i => i.id === 'avatar-2')?.imageUrl,
+            imageHint: 'legendary avatar'
+        },
+         {
+            id: 'clue-pack-5',
+            name: t('shop.cluePack'),
+            price: 50,
+            icon: Lightbulb,
+            type: 'consumable',
+            amount: 5,
+        },
     ];
 
-    const handlePurchase = async (itemId: string, price: number) => {
-        if (!user || !userStat) return;
+    const handlePurchase = async (item: ShopItem) => {
+        if (!user || !userStat || !userQuery) return;
 
-        if ((userStat.coins || 0) < price) {
+        if ((userStat.coins || 0) < item.price) {
             toast({
                 variant: 'destructive',
                 title: t('shop.insufficientCoins'),
@@ -51,18 +95,38 @@ function ShopPage() {
 
         const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
         
-        await updateDoc(statRef, {
-            coins: increment(-price),
-            purchasedThemes: arrayUnion(itemId)
-        });
+        let updates: any = {
+            coins: increment(-item.price),
+        };
+
+        if(item.type === 'theme') {
+            updates.purchasedThemes = arrayUnion(item.id);
+        } else if (item.type === 'avatar') {
+            updates.purchasedAvatars = arrayUnion(item.imageUrl);
+        } else if (item.type === 'consumable' && item.id.startsWith('clue-pack')) {
+            updates.purchasedClues = increment(item.amount || 0);
+        }
+
+        await updateDoc(statRef, updates);
 
         toast({
             title: t('shop.purchaseSuccess'),
         });
     };
 
-    const handleEquip = (themeId: string) => {
-        setTheme(themeId);
+    const handleEquip = async (item: ShopItem) => {
+        if (!user || !userQuery) return;
+
+        if(item.type === 'theme') {
+            setTheme(item.id);
+        } else if (item.type === 'avatar' && item.imageUrl) {
+            await updateDoc(userQuery, {
+                photoURL: item.imageUrl
+            });
+             toast({
+                title: 'Profile picture updated!',
+            });
+        }
     };
 
     return (
@@ -77,7 +141,7 @@ function ShopPage() {
                 <h1 className="font-headline text-xl font-bold">{t('shop.title')}</h1>
             </header>
 
-            <main className="flex-1 overflow-y-auto p-4">
+            <main className="flex-1 overflow-y-auto p-4 space-y-8">
                 <Card>
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2 font-headline">
@@ -85,7 +149,7 @@ function ShopPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="grid gap-4">
-                        {shopItems.map((item) => {
+                        {shopItems.filter(i => i.type === 'theme').map((item) => {
                              const isPurchased = userStat?.purchasedThemes?.includes(item.id);
                              const isEquipped = theme === item.id;
 
@@ -111,19 +175,102 @@ function ShopPage() {
                                                 {t('shop.equipped')}
                                             </Button>
                                         ) : (
-                                            <Button onClick={() => handleEquip(item.id)} className="w-full md:w-auto">
+                                            <Button onClick={() => handleEquip(item)} className="w-full md:w-auto">
                                                 {t('shop.equip')}
                                             </Button>
                                         )
                                     ) : (
                                         <Button 
-                                            onClick={() => handlePurchase(item.id, item.price)} 
-                                            disabled={(userStat?.coins || 0) < item.price}
+                                            onClick={() => handlePurchase(item)} 
+                                            disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
                                             className="w-full md:w-auto"
                                         >
                                             {t('shop.buy')}
                                         </Button>
                                     )}
+                                </Card>
+                             )
+                        })}
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2 font-headline">
+                           <User className="h-6 w-6" /> {t('shop.avatars')}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {shopItems.filter(i => i.type === 'avatar').map((item) => {
+                             const isPurchased = userStat?.purchasedAvatars?.includes(item.imageUrl!);
+                             const isEquipped = user?.photoURL === item.imageUrl;
+
+                             return(
+                                <Card key={item.id} className={cn("flex flex-col items-center p-4 gap-4", isEquipped && "border-primary")}>
+                                     <Image src={item.imageUrl!} alt={item.name} width={80} height={80} className="rounded-full border-4 border-muted" data-ai-hint={item.imageHint} />
+                                     <div className="text-center">
+                                        <p className="font-bold">{item.name}</p>
+                                        <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
+                                            <Star className="h-4 w-4 text-yellow-500" />
+                                            <span>{item.price}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    {isPurchased ? (
+                                        isEquipped ? (
+                                            <Button disabled variant="outline" className="w-full">
+                                                <CheckCircle2 className="mr-2 h-4 w-4" />
+                                                {t('shop.equipped')}
+                                            </Button>
+                                        ) : (
+                                            <Button onClick={() => handleEquip(item)} className="w-full">
+                                                {t('shop.equip')}
+                                            </Button>
+                                        )
+                                    ) : (
+                                        <Button 
+                                            onClick={() => handlePurchase(item)} 
+                                            disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
+                                            className="w-full"
+                                        >
+                                            {t('shop.buy')}
+                                        </Button>
+                                    )}
+                                </Card>
+                             )
+                        })}
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2 font-headline">
+                           <Lightbulb className="h-6 w-6" /> {t('shop.consumables')}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid gap-4">
+                        {shopItems.filter(i => i.type === 'consumable').map((item) => {
+                             return(
+                                <Card key={item.id} className="flex flex-col md:flex-row items-center justify-between p-4 gap-4">
+                                     <div className="flex items-center gap-4">
+                                        <div className="p-3 rounded-lg bg-accent/10">
+                                          <item.icon className="h-8 w-8 text-accent" />
+                                        </div>
+                                        <div>
+                                            <p className="font-bold">{item.name}</p>
+                                            <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                                                <Star className="h-4 w-4 text-yellow-500" />
+                                                <span>{item.price}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <Button 
+                                        onClick={() => handlePurchase(item)} 
+                                        disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
+                                        className="w-full md:w-auto"
+                                    >
+                                        {t('shop.buy')}
+                                    </Button>
                                 </Card>
                              )
                         })}

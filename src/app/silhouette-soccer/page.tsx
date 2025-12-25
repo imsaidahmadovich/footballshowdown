@@ -221,12 +221,12 @@ function SilhouetteSoccerPage() {
       <main className="flex-1 overflow-y-auto p-4">
         <Card className="overflow-hidden">
           <div className="relative aspect-[3/4] w-full bg-gradient-to-br from-primary/10 to-primary/30">
-            <Image
+          <Image
               src={silhouetteImage.imageUrl}
               alt="Silhouette of a footballer"
               data-ai-hint={silhouetteImage.imageHint}
               fill
-              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] contrast-[0.1] brightness-0"
+              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] brightness-0 contrast-125"
               priority
             />
           </div>
@@ -329,16 +329,6 @@ function SilhouetteSoccerPage() {
                 </CardContent>
             </Card>
            )}
-
-          <Button
-            variant="outline"
-            className="w-full border-accent text-accent-foreground hover:bg-accent/10 hover:text-accent-foreground"
-            onClick={revealNextStatAsClue}
-            disabled={isGameOver || revealedStats.length >= 4}
-          >
-            <Lightbulb className="mr-2 h-4 w-4" />
-            {t('silhouette.getClue')}
-          </Button>
         </div>
       </main>
     </div>

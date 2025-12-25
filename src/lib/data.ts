@@ -15,6 +15,8 @@ export type PlayerStatistic = {
   footballerFaceoffGamesWon?: number;
   coins?: number;
   purchasedThemes?: string[];
+  purchasedAvatars?: string[];
+  purchasedClues?: number;
 };
 
 
@@ -230,8 +232,9 @@ export const footballers: Footballer[] = [
   { id: 108, name: 'Erling Haaland', stats: { height: '194cm', weight: '88kg', careerGoals: 260, club: 'Manchester City' }, silhouetteImageUrlId: 'silhouette-108', portraitImageUrlId: 'portrait-108' },
 ];
 
-export function getRandomFootballer(excludeIds: number[] = []): Footballer {
-  const available = footballers.filter((f) => !excludeIds.includes(f.id));
+export function getRandomFootballer(excludeIds: number[] | number = []): Footballer {
+  const excluded = Array.isArray(excludeIds) ? excludeIds : [excludeIds];
+  const available = footballers.filter((f) => !excluded.includes(f.id));
   if (available.length === 0) return footballers[0];
   const randomIndex = Math.floor(Math.random() * available.length);
   return available[randomIndex];
@@ -266,6 +269,7 @@ export const translations: {[lang: string]: Translations} = {
         'profile.signOut': 'Sign Out',
         'profile.settings': 'Settings',
         'profile.language': 'Language',
+        'profile.purchasedClues': 'Clues',
         'bottomNav.home': 'Home',
         'bottomNav.faceOff': 'Face-off',
         'bottomNav.profile': 'Profile',
@@ -321,12 +325,18 @@ export const translations: {[lang: string]: Translations} = {
         'lang.uz': 'Uzbek',
         'shop.title': 'Shop',
         'shop.themes': 'Themes',
+        'shop.avatars': 'Profile Pictures',
+        'shop.consumables': 'Consumables',
+        'shop.cluePack': 'Clue Pack (5 Clues)',
+        'shop.avatar.pixel': 'Pixelated Pro',
+        'shop.avatar.legend': 'Golden Legend',
+        'shop.avatar.classic': 'Classic Kit',
         'shop.theme.golden': 'Golden Goal Theme',
         'shop.buy': 'Buy',
         'shop.equip': 'Equip',
         'shop.equipped': 'Equipped',
         'shop.insufficientCoins': 'Insufficient coins!',
-        'shop.purchaseSuccess': 'Theme purchased successfully!',
+        'shop.purchaseSuccess': 'Purchase successful!',
     },
     ru: {
         'app.title': 'Пиксельный Футбольный Поединок',
@@ -351,6 +361,7 @@ export const translations: {[lang: string]: Translations} = {
         'profile.signOut': 'Выйти',
         'profile.settings': 'Настройки',
         'profile.language': 'Язык',
+        'profile.purchasedClues': 'Подсказки',
         'bottomNav.home': 'Главная',
         'bottomNav.faceOff': 'Поединок',
         'bottomNav.profile': 'Профиль',
@@ -406,12 +417,18 @@ export const translations: {[lang: string]: Translations} = {
         'lang.uz': 'Узбекский',
         'shop.title': 'Магазин',
         'shop.themes': 'Темы',
+        'shop.avatars': 'Изображения профиля',
+        'shop.consumables': 'Расходные материалы',
+        'shop.cluePack': 'Набор подсказок (5 шт.)',
+        'shop.avatar.pixel': 'Пиксельный профи',
+        'shop.avatar.legend': 'Золотая легенда',
+        'shop.avatar.classic': 'Классический комплект',
         'shop.theme.golden': 'Тема "Золотой гол"',
         'shop.buy': 'Купить',
         'shop.equip': 'Применить',
         'shop.equipped': 'Применено',
         'shop.insufficientCoins': 'Недостаточно монет!',
-        'shop.purchaseSuccess': 'Тема успешно куплена!',
+        'shop.purchaseSuccess': 'Покупка совершена успешно!',
     },
     uz: {
         'app.title': 'Piksel Futbol To\'qnashuvi',
@@ -436,6 +453,7 @@ export const translations: {[lang: string]: Translations} = {
         'profile.signOut': 'Chiqish',
         'profile.settings': 'Sozlamalar',
         'profile.language': 'Til',
+        'profile.purchasedClues': 'Maslahatlar',
         'bottomNav.home': 'Bosh sahifa',
         'bottomNav.faceOff': 'Jang',
         'bottomNav.profile': 'Profil',
@@ -491,11 +509,17 @@ export const translations: {[lang: string]: Translations} = {
         'lang.uz': 'O\'zbekcha',
         'shop.title': 'Do\'kon',
         'shop.themes': 'Mavzular',
+        'shop.avatars': 'Profil Rasmlari',
+        'shop.consumables': 'Sarf materiallari',
+        'shop.cluePack': 'Maslahatlar to\'plami (5 ta)',
+        'shop.avatar.pixel': 'Piksel Pro',
+        'shop.avatar.legend': 'Oltin Afsona',
+        'shop.avatar.classic': 'Klassik Forma',
         'shop.theme.golden': '"Oltin To\'p" mavzusi',
         'shop.buy': 'Sotib olish',
         'shop.equip': 'Qo\'llash',
         'shop.equipped': 'Qo\'llanilgan',
         'shop.insufficientCoins': 'Tangalar yetarli emas!',
-        'shop.purchaseSuccess': 'Mavzu muvaffaqiyatli sotib olindi!',
+        'shop.purchaseSuccess': 'Muvaffaqiyatli xarid qilindi!',
     },
 };

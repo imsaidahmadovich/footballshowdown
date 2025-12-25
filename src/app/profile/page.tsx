@@ -25,7 +25,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings } from 'lucide-react';
+import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import { withAuth } from '@/components/auth/with-auth';
 import { useAuth, useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
@@ -92,6 +92,7 @@ function ProfilePage() {
     { name: t('profile.totalWins'), value: getTotalWins(userStat), icon: Award },
     { name: t('profile.winRate'), value: calculateWinRate(userStat), icon: BarChart2 },
     { name: t('profile.coins'), value: userStat?.coins?.toString() ?? '0', icon: Star },
+    { name: t('profile.purchasedClues'), value: userStat?.purchasedClues?.toString() ?? '0', icon: Lightbulb },
   ];
 
   const performanceData = [
@@ -134,15 +135,15 @@ function ProfilePage() {
 
         {isStatsLoading ? <Loader2 className="mx-auto my-8 h-8 w-8 animate-spin text-primary" /> : (
         <>
-          <div className="mt-8 grid grid-cols-3 gap-4">
+          <div className="mt-8 grid grid-cols-4 gap-2">
             {userStats.map((stat) => (
               <Card key={stat.name} className="text-center">
-                <CardHeader className="p-4">
+                <CardHeader className="p-2 md:p-4">
                   <stat.icon className="mx-auto h-6 w-6 text-primary" />
                 </CardHeader>
-                <CardContent className="p-4 pt-0">
-                  <p className="text-xl font-bold">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground">{stat.name}</p>
+                <CardContent className="p-2 md:p-4 pt-0">
+                  <p className="text-lg md:text-xl font-bold">{stat.value}</p>
+                  <p className="text-[10px] md:text-xs text-muted-foreground">{stat.name}</p>
                 </CardContent>
               </Card>
             ))}

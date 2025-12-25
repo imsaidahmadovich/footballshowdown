@@ -78,6 +78,25 @@
         "coins": {
           "type": "number",
           "description": "The user's total coins earned from winning games."
+        },
+        "purchasedThemes": {
+            "type": "array",
+            "description": "An array of theme IDs that the user has purchased.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "purchasedAvatars": {
+            "type": "array",
+            "description": "An array of avatar image URLs that the user has purchased.",
+            "items": {
+                "type": "string",
+                "format": "uri"
+            }
+        },
+        "purchasedClues": {
+            "type": "number",
+            "description": "The number of clues the user has purchased and has available."
         }
       },
       "required": [
