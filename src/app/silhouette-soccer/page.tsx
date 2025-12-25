@@ -80,6 +80,7 @@ export default function SilhouetteSoccerPage() {
       const newClue = await getSmartClueAction({
         knownStats,
         clueLevel,
+        footballerName: footballer.name,
       });
       setClue(newClue);
       setClueLevel((prev) => prev + 1);
