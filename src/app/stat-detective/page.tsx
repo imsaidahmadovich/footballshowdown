@@ -205,7 +205,7 @@ function StatDetectivePage() {
   }
 
 
-  const onSubmit = (values: z.infer<typeof formSchema>>) => {
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
     if (!footballer) return;
     const currentGuesses = [...guesses, values.guess];
     setGuesses(currentGuesses);
