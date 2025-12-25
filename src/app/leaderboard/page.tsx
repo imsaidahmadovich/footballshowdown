@@ -28,27 +28,29 @@ function LeaderboardPage() {
 
   // Memoize queries
   const usersQuery = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
-  const statsQuery = useMemoFirebase(() => collection(firestore, 'playerStatistics'), [firestore]);
+  const statsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(
+      collection(firestore, 'playerStatistics'),
+      orderBy('coins', 'desc'),
+      limit(10)
+    );
+  }, [firestore]);
+
 
   const { data: users, isLoading: usersLoading } = useCollection<UserProfile>(usersQuery);
-  const { data: stats, isLoading: statsLoading } = useCollection<PlayerStatistic>(statsQuery);
+  const { data: topStats, isLoading: statsLoading } = useCollection<PlayerStatistic>(statsQuery);
 
   useEffect(() => {
-    if (!usersLoading && !statsLoading && users && stats) {
-      const combinedData = stats.map(stat => {
+    if (!usersLoading && !statsLoading && users && topStats) {
+      const combinedData = topStats.map(stat => {
         const user = users.find(u => u.id === stat.userId);
         const totalWins = (stat.silhouetteSoccerGamesWon || 0) + (stat.statDetectiveGamesWon || 0) + (stat.footballerFaceoffGamesWon || 0);
         return { user, stat, totalWins };
       }).filter(item => item.user); // Filter out stats without a matching user
 
       const sortedLeaderboard = combinedData
-        .sort((a, b) => {
-          if ((b.stat.coins ?? 0) !== (a.stat.coins ?? 0)) {
-            return (b.stat.coins ?? 0) - (a.stat.coins ?? 0);
-          }
-          return b.totalWins - a.totalWins;
-        })
-        .slice(0, 10)
+        // The data is already sorted by coins from the query, we just need to add rank
         .map((item, index) => ({
           rank: index + 1,
           user: item.user as UserProfile,
@@ -58,8 +60,11 @@ function LeaderboardPage() {
       
       setLeaderboard(sortedLeaderboard as LeaderboardPlayer[]);
       setIsLoading(false);
+    } else if (!usersLoading && !statsLoading) {
+      // Handle case where there might be no data
+      setIsLoading(false);
     }
-  }, [users, stats, usersLoading, statsLoading]);
+  }, [users, topStats, usersLoading, statsLoading]);
 
   return (
     <div className="flex h-full flex-col">
