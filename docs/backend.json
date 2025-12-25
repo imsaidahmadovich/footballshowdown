@@ -8,11 +8,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the User entity."
-        },
-        "googleId": {
-          "type": "string",
-          "description": "The Google ID of the user (used for authentication)."
+          "description": "Unique identifier for the User entity. Matches Firebase Auth UID."
         },
         "email": {
           "type": "string",
@@ -36,7 +32,6 @@
       },
       "required": [
         "id",
-        "googleId",
         "email",
         "displayName",
         "creationTimestamp"
@@ -93,8 +88,7 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "google.com"
     ]
   },
   "firestore": {

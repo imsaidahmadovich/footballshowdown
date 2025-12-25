@@ -1,8 +1,13 @@
+'use client';
+
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/icons';
 import { Image, List, Swords } from 'lucide-react';
+import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 const gameModes = [
   {
@@ -26,6 +31,15 @@ const gameModes = [
 ];
 
 export default function Home() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.replace('/login');
+    }
+  }, [user, isUserLoading, router]);
+  
   return (
     <div className="flex h-full flex-col">
       <header className="flex flex-col items-center justify-center p-8 text-center">

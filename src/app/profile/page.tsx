@@ -18,9 +18,12 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowLeft, BarChart2, Award, Star } from 'lucide-react';
+import { ArrowLeft, BarChart2, Award, Star, LogOut } from 'lucide-react';
 import Link from 'next/link';
+import { withAuth } from '@/components/auth/with-auth';
+import { useAuth, useUser } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 const userStats = [
   { name: 'Total Wins', value: '128', icon: Award },
@@ -34,33 +37,54 @@ const performanceData = [
   { name: 'Face-off', wins: 23 },
 ];
 
-export default function ProfilePage() {
-  const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+function ProfilePage() {
+  const { user } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await signOut(auth);
+    router.push('/login');
+  };
+
+  const getJoinDate = () => {
+    if (user?.metadata.creationTime) {
+      const date = new Date(user.metadata.creationTime);
+      return `Joined ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`;
+    }
+    return '';
+  };
+
 
   return (
     <div className="flex h-full flex-col bg-background">
-      <header className="flex items-center gap-4 border-b p-4">
-        <Button variant="ghost" size="icon" asChild>
-          <Link href="/">
-            <ArrowLeft />
-            <span className="sr-only">Back</span>
-          </Link>
+      <header className="flex items-center justify-between border-b p-4">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/">
+              <ArrowLeft />
+              <span className="sr-only">Back</span>
+            </Link>
+          </Button>
+          <h1 className="font-headline text-xl font-bold">Your Profile</h1>
+        </div>
+        <Button variant="ghost" size="icon" onClick={handleSignOut}>
+          <LogOut />
+          <span className="sr-only">Sign Out</span>
         </Button>
-        <h1 className="font-headline text-xl font-bold">Your Profile</h1>
       </header>
       <main className="flex-1 overflow-y-auto p-4 md:p-6">
         <div className="flex flex-col items-center gap-4">
           <Avatar className="h-24 w-24 border-4 border-primary">
             <AvatarImage
-              src={userAvatar?.imageUrl}
+              src={user?.photoURL || undefined}
               alt="User Avatar"
-              data-ai-hint={userAvatar?.imageHint}
             />
-            <AvatarFallback>U</AvatarFallback>
+            <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
           </Avatar>
           <div className="text-center">
-            <h2 className="font-headline text-2xl font-bold">SoccerFan92</h2>
-            <p className="text-muted-foreground">Joined March 2024</p>
+            <h2 className="font-headline text-2xl font-bold">{user?.displayName}</h2>
+            <p className="text-muted-foreground">{getJoinDate()}</p>
           </div>
         </div>
 
@@ -108,3 +132,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+export default withAuth(ProfilePage);

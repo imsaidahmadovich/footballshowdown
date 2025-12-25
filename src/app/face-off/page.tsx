@@ -18,6 +18,8 @@ import { Progress } from '@/components/ui/progress';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 import { footballers } from '@/lib/data';
+import { withAuth } from '@/components/auth/with-auth';
+import { useUser } from '@/firebase';
 
 const PlayerCard = ({ name, score, avatarUrl, isUser, avatarHint }: { name: string; score: number; avatarUrl: string; isUser?: boolean; avatarHint?: string; }) => (
   <div className={cn("flex items-center gap-3", isUser ? "flex-row-reverse" : "")}>
@@ -32,7 +34,8 @@ const PlayerCard = ({ name, score, avatarUrl, isUser, avatarHint }: { name: stri
   </div>
 );
 
-export default function FaceOffPage() {
+function FaceOffPage() {
+  const { user } = useUser();
   const [timeLeft, setTimeLeft] = useState(100);
   const [messages, setMessages] = useState([
     { text: 'Match starting! First question in 3...', by: 'system' },
@@ -45,7 +48,7 @@ export default function FaceOffPage() {
     return () => clearInterval(timer);
   }, []);
 
-  const player1Avatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+  const player1Avatar = user?.photoURL;
   const player2Avatar = PlaceHolderImages.find((img) => img.id === 'avatar-2');
   const questionImage = PlaceHolderImages.find(img => img.id === footballers[1].silhouetteImageUrlId);
 
@@ -64,7 +67,7 @@ export default function FaceOffPage() {
       <main className="flex flex-1 flex-col overflow-hidden">
         <div className="p-4">
           <div className="flex items-center justify-between">
-            <PlayerCard name="You" score={120} avatarUrl={player1Avatar?.imageUrl || ''} avatarHint={player1Avatar?.imageHint} isUser />
+            <PlayerCard name={user?.displayName || 'You'} score={120} avatarUrl={player1Avatar || ''} isUser />
             <p className="font-headline text-2xl text-muted-foreground">VS</p>
             <PlayerCard name="RivalPlayer" score={100} avatarUrl={player2Avatar?.imageUrl || ''} avatarHint={player2Avatar?.imageHint} />
           </div>
@@ -109,3 +112,5 @@ export default function FaceOffPage() {
     </div>
   );
 }
+
+export default withAuth(FaceOffPage);

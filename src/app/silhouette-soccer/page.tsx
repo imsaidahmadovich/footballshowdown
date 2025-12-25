@@ -26,12 +26,13 @@ import { getRandomFootballer } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { getSmartClueAction } from '@/app/actions';
 import type { SmartClueOutput } from '@/ai/flows/smart-clue-generation';
+import { withAuth } from '@/components/auth/with-auth';
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
 });
 
-export default function SilhouetteSoccerPage() {
+function SilhouetteSoccerPage() {
   const [footballer, setFootballer] = useState<Footballer | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [clue, setClue] = useState<SmartClueOutput | null>(null);
@@ -201,3 +202,5 @@ export default function SilhouetteSoccerPage() {
     </div>
   );
 }
+
+export default withAuth(SilhouetteSoccerPage);

@@ -22,6 +22,7 @@ import type { SmartClueOutput } from '@/ai/flows/smart-clue-generation';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { withAuth } from '@/components/auth/with-auth';
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
@@ -29,7 +30,7 @@ const formSchema = z.object({
 
 const MAX_ATTEMPTS = 6;
 
-export default function StatDetectivePage() {
+function StatDetectivePage() {
   const [footballer, setFootballer] = useState<Footballer | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [guesses, setGuesses] = useState<string[]>([]);
@@ -333,3 +334,5 @@ export default function StatDetectivePage() {
     </div>
   );
 }
+
+export default withAuth(StatDetectivePage);
