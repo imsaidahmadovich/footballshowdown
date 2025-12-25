@@ -480,5 +480,3 @@ export const translations: {[lang: string]: Translations} = {
         'leaderboard.noPlayers': 'Hozircha reytingda o\'yinchilar yo\'q. Birinchi bo\'ling!',
     },
 };
-
-    

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -166,9 +167,9 @@ function ClubGuessrPage() {
       }
   }
 
-  const portraitImage = PlaceHolderImages.find(p => p.id === footballer?.portraitImageUrlId);
+  const portraitImage = footballer ? PlaceHolderImages.find(p => p.id === footballer.portraitImageUrlId) : undefined;
 
-  if (!footballer || !portraitImage) {
+  if (!footballer) {
     return (
       <div className="flex h-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -178,7 +179,7 @@ function ClubGuessrPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-center gap-4 border-b border-primary/20 p-4">
+      <header className="flex items-center gap-4 border-b p-4">
         <Button variant="ghost" size="icon" asChild>
           <Link href="/">
             <ArrowLeft />
@@ -186,27 +187,33 @@ function ClubGuessrPage() {
           </Link>
         </Button>
         <div className="flex-1">
-            <h1 className="font-headline text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">{t('clubGuessr.title')}</h1>
+            <h1 className="font-headline text-xl font-bold">{t('clubGuessr.title')}</h1>
         </div>
       </header>
 
       <main className="flex-1 overflow-y-auto p-4">
-        <Card className="overflow-hidden text-center border-0 bg-transparent shadow-none">
+        <Card className="overflow-hidden text-center">
              <CardHeader>
-                <CardTitle className="font-headline text-2xl text-foreground">Which club does {footballer.name} play for?</CardTitle>
+                <CardTitle className="font-headline text-2xl">Which club does {footballer.name} play for?</CardTitle>
                 <CardDescription>Select one of the clubs below.</CardDescription>
             </CardHeader>
             <CardContent>
-                 <div className="relative mx-auto h-64 w-48">
-                    <Image
-                        src={portraitImage.imageUrl}
-                        alt={footballer.name}
-                        data-ai-hint={portraitImage.imageHint}
-                        fill
-                        className="object-cover rounded-lg shadow-lg"
-                        priority
-                        />
-                </div>
+                {portraitImage ? (
+                  <div className="relative mx-auto h-64 w-48">
+                      <Image
+                          src={portraitImage.imageUrl}
+                          alt={footballer.name}
+                          data-ai-hint={portraitImage.imageHint}
+                          fill
+                          className="object-cover rounded-lg shadow-lg"
+                          priority
+                          />
+                  </div>
+                ) : (
+                  <div className="mx-auto h-64 w-48 flex items-center justify-center bg-muted rounded-lg">
+                    <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                  </div>
+                )}
             </CardContent>
         </Card>
 
@@ -215,10 +222,9 @@ function ClubGuessrPage() {
                 <Button 
                     key={club} 
                     variant="outline" 
-                    className={cn("h-20 text-base justify-center transition-all duration-300",
-                        "border-primary/20 bg-secondary/30 text-foreground/80 hover:bg-secondary/60 hover:text-foreground",
-                        isAnswered && club === footballer.stats.club && 'border-green-500 bg-green-500/20 text-green-400 ring-2 ring-green-500 scale-105',
-                        isAnswered && club === selectedClub && club !== footballer.stats.club && 'border-red-500 bg-red-500/20 text-red-400 ring-2 ring-red-500 scale-105'
+                    className={cn("h-20 text-base justify-center",
+                        isAnswered && club === footballer.stats.club && 'border-green-500 bg-green-500/10 text-green-500',
+                        isAnswered && club === selectedClub && club !== footballer.stats.club && 'border-red-500 bg-red-500/10 text-red-500'
                     )}
                     onClick={() => handleGuess(club)}
                     disabled={isAnswered}
@@ -235,7 +241,7 @@ function ClubGuessrPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="mt-6"
                 >
-                    <Button onClick={setupNewGame} className="w-full bg-accent text-accent-foreground hover:bg-accent/80" size="lg">{t('clubGuessr.nextPlayer')}</Button>
+                    <Button onClick={setupNewGame} className="w-full" size="lg">{t('clubGuessr.nextPlayer')}</Button>
                 </motion.div>
             )}
         </AnimatePresence>

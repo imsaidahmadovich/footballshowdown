@@ -252,7 +252,7 @@ function StatDetectivePage() {
 
   const attemptsLeft = MAX_ATTEMPTS - guesses.length;
   const isGameOver = attemptsLeft <= 0 || isCorrect;
-  const portraitImage = PlaceHolderImages.find(p => p.id === footballer?.portraitImageUrlId);
+  const portraitImage = footballer ? PlaceHolderImages.find(p => p.id === footballer.portraitImageUrlId) : undefined;
 
   const getStatLabel = (label: 'Height' | 'Weight' | 'Career Goals' | 'Club') => {
     switch (label) {

@@ -50,9 +50,9 @@
     },
     {
       "id": "portrait-9",
-      "description": "Portrait of Zinedine Zidane",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg",
-      "imageHint": "zidane portrait"
+      "description": "Portrait of Kevin De Bruyne",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Kevin_De_Bruyne_2023.jpg",
+      "imageHint": "de bruyne"
     },
     {
       "id": "portrait-10",
@@ -86,21 +86,21 @@
     },
     {
       "id": "portrait-15",
-      "description": "Portrait of Franz Beckenbauer",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Franz_Beckenbauer_1973_original.jpg",
-      "imageHint": "beckenbauer portrait"
+      "description": "Portrait of Harry Kane",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Harry_Kane_in_2023.jpg",
+      "imageHint": "kane portrait"
     },
     {
       "id": "portrait-16",
-      "description": "Portrait of Michel Platini",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Platini_EURO_1984.jpg",
-      "imageHint": "platini portrait"
+      "description": "Portrait of Luka Modrić",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Luka_Modri%C4%87_in_2023.jpg",
+      "imageHint": "modric portrait"
     },
     {
       "id": "portrait-17",
-      "description": "Portrait of Gerd Müller",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Gerd_M%C3%BCller_1970s.jpg",
-      "imageHint": "muller portrait"
+      "description": "Portrait of Virgil van Dijk",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Virgil_van_Dijk_in_2022.jpg",
+      "imageHint": "van dijk"
     },
     {
       "id": "portrait-18",
@@ -110,9 +110,9 @@
     },
     {
       "id": "portrait-19",
-      "description": "Portrait of Ferenc Puskás",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Puskas_Ferenc_1953.jpg",
-      "imageHint": "puskas portrait"
+      "description": "Portrait of Jude Bellingham",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Jude_Bellingham_2023.jpg",
+      "imageHint": "bellingham portrait"
     },
     {
       "id": "portrait-20",
@@ -122,21 +122,21 @@
     },
     {
       "id": "portrait-21",
-      "description": "Portrait of Eusébio",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Eus%C3%A9bio_Benfica_1968.jpg",
-      "imageHint": "eusebio portrait"
+      "description": "Portrait of Vinícius Júnior",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Vinicius_Jr_2023.jpg",
+      "imageHint": "vinicius jr"
     },
     {
       "id": "portrait-22",
-      "description": "Portrait of George Best",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/George_Best_in_1973.jpg",
-      "imageHint": "best portrait"
+      "description": "Portrait of Bukayo Saka",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Bukayo_Saka_2023.jpg",
+      "imageHint": "saka portrait"
     },
     {
       "id": "portrait-23",
-      "description": "Portrait of Bobby Charlton",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Bobby_Charlton_in_1965.jpg",
-      "imageHint": "charlton portrait"
+      "description": "Portrait of Phil Foden",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Phil_Foden_2023.jpg",
+      "imageHint": "foden portrait"
     },
     {
       "id": "portrait-24",
@@ -146,21 +146,21 @@
     },
     {
       "id": "portrait-25",
-      "description": "Portrait of Franco Baresi",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Franco_Baresi_1990.jpg",
-      "imageHint": "baresi portrait"
+      "description": "Portrait of Jamal Musiala",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Jamal_Musiala_2023.jpg",
+      "imageHint": "musiala portrait"
     },
     {
       "id": "portrait-26",
-      "description": "Portrait of Cafu",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/2002_FIFA_World_Cup_Final_Line-up_of_Brazil.jpg",
-      "imageHint": "cafu worldcup"
+      "description": "Portrait of Heung-min Son",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Son_Heung-min_in_2023.jpg",
+      "imageHint": "son heung-min"
     },
     {
       "id": "portrait-27",
-      "description": "Portrait of Roberto Carlos",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Roberto_Carlos_2017.jpg",
-      "imageHint": "roberto carlos"
+      "description": "Portrait of Federico Valverde",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Federico_Valverde_2023.jpg",
+      "imageHint": "valverde portrait"
     },
     {
       "id": "portrait-28",
@@ -176,33 +176,33 @@
     },
     {
       "id": "portrait-30",
-      "description": "Portrait of Dennis Bergkamp",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Dennis_Bergkamp_1998.jpg",
-      "imageHint": "bergkamp portrait"
+      "description": "Portrait of Antoine Griezmann",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Antoine_Griezmann_2023.jpg",
+      "imageHint": "griezmann portrait"
     },
     {
       "id": "portrait-31",
-      "description": "Portrait of Patrick Vieira",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Patrick_Vieira_at_the_2018_FIFA_World_Cup.jpg",
-      "imageHint": "vieira portrait"
+      "description": "Portrait of Trent Alexander-Arnold",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Trent_Alexander-Arnold_2023.jpg",
+      "imageHint": "alexander-arnold portrait"
     },
     {
       "id": "portrait-32",
-      "description": "Portrait of Roy Keane",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Roy_Keane_2005.jpg",
-      "imageHint": "keane portrait"
+      "description": "Portrait of Alisson Becker",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Alisson_Becker_in_2022.jpg",
+      "imageHint": "alisson becker"
     },
     {
       "id": "portrait-33",
-      "description": "Portrait of Paul Scholes",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Paul_Scholes_2013.jpg",
-      "imageHint": "scholes portrait"
+      "description": "Portrait of Sadio Mané",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Sadio_Man%C3%A9_2023.jpg",
+      "imageHint": "mane portrait"
     },
     {
       "id": "portrait-34",
-      "description": "Portrait of Ryan Giggs",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Ryan_Giggs_at_Soccer_Aid_2012.jpg",
-      "imageHint": "giggs portrait"
+      "description": "Portrait of Toni Kroos",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Toni_Kroos_2023.jpg",
+      "imageHint": "kroos portrait"
     },
     {
       "id": "portrait-35",
@@ -218,21 +218,21 @@
     },
     {
       "id": "portrait-37",
-      "description": "Portrait of Frank Lampard",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Frank_Lampard_2009.jpg",
-      "imageHint": "lampard portrait"
+      "description": "Portrait of Declan Rice",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Declan_Rice_2023.jpg",
+      "imageHint": "declan rice"
     },
     {
       "id": "portrait-38",
-      "description": "Portrait of John Terry",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/John_Terry_2011.jpg",
-      "imageHint": "terry portrait"
+      "description": "Portrait of Rodri",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Rodri_2023.jpg",
+      "imageHint": "rodri portrait"
     },
     {
       "id": "portrait-39",
-      "description": "Portrait of Didier Drogba",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Didier_Drogba_2010.jpg",
-      "imageHint": "drogba portrait"
+      "description": "Portrait of Bernardo Silva",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Bernardo_Silva_2023.jpg",
+      "imageHint": "bernardo silva"
     },
     {
       "id": "portrait-40",
@@ -290,21 +290,21 @@
     },
     {
       "id": "portrait-49",
-      "description": "Portrait of Oliver Kahn",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Oliver_Kahn_2017.jpg",
-      "imageHint": "kahn portrait"
+      "description": "Portrait of Gavi",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Gavi_2023.jpg",
+      "imageHint": "gavi portrait"
     },
     {
       "id": "portrait-50",
-      "description": "Portrait of Peter Schmeichel",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Peter_Schmeichel_2008.jpg",
-      "imageHint": "schmeichel portrait"
+      "description": "Portrait of Pedri",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Pedri_2023.jpg",
+      "imageHint": "pedri portrait"
     },
     {
       "id": "portrait-51",
-      "description": "Portrait of Edwin van der Sar",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Edwin_van_der_Sar_2011.jpg",
-      "imageHint": "sar portrait"
+      "description": "Portrait of Frenkie de Jong",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Frenkie_de_Jong_2023.jpg",
+      "imageHint": "de jong"
     },
     {
       "id": "portrait-52",
@@ -326,9 +326,9 @@
     },
     {
       "id": "portrait-55",
-      "description": "Portrait of Lilian Thuram",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Lilian_Thuram_2006.jpg",
-      "imageHint": "thuram portrait"
+      "description": "Portrait of Lamine Yamal",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Lamine_Yamal_2023.jpg",
+      "imageHint": "lamine yamal"
     },
     {
       "id": "portrait-56",
@@ -338,9 +338,9 @@
     },
     {
       "id": "portrait-57",
-      "description": "Portrait of Laurent Blanc",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Laurent_Blanc_2012.jpg",
-      "imageHint": "blanc portrait"
+      "description": "Portrait of William Saliba",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/William_Saliba_2023.jpg",
+      "imageHint": "saliba portrait"
     },
     {
       "id": "portrait-58",
@@ -404,9 +404,9 @@
     },
     {
       "id": "portrait-68",
-      "description": "Portrait of Brian Laudrup",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Brian_Laudrup_2011.jpg",
-      "imageHint": "laudrup portrait"
+      "description": "Portrait of Bruno Fernandes",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Bruno_Fernandes_2023.jpg",
+      "imageHint": "bruno fernandes"
     },
     {
       "id": "portrait-69",
@@ -500,21 +500,21 @@
     },
     {
       "id": "portrait-84",
-      "description": "Portrait of Fernando Morientes",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Fernando_Morientes_2012.jpg",
-      "imageHint": "morientes portrait"
+      "description": "Portrait of Marcus Rashford",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Marcus_Rashford_2023.jpg",
+      "imageHint": "rashford portrait"
     },
     {
       "id": "portrait-85",
-      "description": "Portrait of Guti",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Guti_2012.jpg",
-      "imageHint": "guti portrait"
+      "description": "Portrait of Lautaro Martínez",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Lautaro_Mart%C3%ADnez_2023.jpg",
+      "imageHint": "martinez portrait"
     },
     {
       "id": "portrait-86",
-      "description": "Portrait of Míchel Salgado",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/M%C3%ADchel_Salgado_2012.jpg",
-      "imageHint": "salgado portrait"
+      "description": "Portrait of Victor Osimhen",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Victor_Osimhen_2023.jpg",
+      "imageHint": "osimhen portrait"
     },
     {
       "id": "portrait-87",
@@ -602,9 +602,9 @@
     },
     {
       "id": "portrait-101",
-      "description": "Portrait of Daniele De Rossi",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Daniele_De_Rossi_2012.jpg",
-      "imageHint": "rossi portrait"
+      "description": "Portrait of Julián Álvarez",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Juli%C3%A1n_%C3%81lvarez_2023.jpg",
+      "imageHint": "alvarez portrait"
     },
     {
       "id": "portrait-102",

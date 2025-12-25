@@ -308,7 +308,9 @@ function FaceOffPage() {
                     />
                   </div>
                 ) : (
-                  <Loader2 className="h-32 w-full animate-spin text-primary" />
+                  <div className="aspect-[4/3] w-full bg-muted flex items-center justify-center">
+                    <Loader2 className="h-12 w-12 animate-spin text-primary" />
+                  </div>
                 )}
               </CardContent>
             </Card>
