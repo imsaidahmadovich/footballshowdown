@@ -22,10 +22,7 @@ import { footballers, getRandomFootballer, type Footballer } from '@/lib/data';
 import { withAuth } from '@/components/auth/with-auth';
 import { useUser, useFirestore } from '@/firebase';
 import { useLanguage } from '@/context/language-context';
-import { doc, increment, runTransaction, getDoc } from 'firebase/firestore';
-import type { PlayerStatistic } from '@/lib/data';
-import { useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { doc, increment, runTransaction } from 'firebase/firestore';
 
 
 const PlayerCard = ({
@@ -78,13 +75,6 @@ function FaceOffPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [roundResult, setRoundResult] = useState<'user' | 'rival' | 'draw' | 'none'>('none');
 
-  const playerStatsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return collection(firestore, 'users', user.uid, 'playerStatistics');
-  }, [firestore, user]);
-  const { data: playerStats } = useCollection<PlayerStatistic>(playerStatsQuery);
-  const userStat = playerStats?.[0] ?? null;
-
  const setupGame = async () => {
     let selectedQuestions: Footballer[] = [];
     let usedIds: number[] = [];
@@ -109,6 +99,10 @@ function FaceOffPage() {
                     userId: user.uid,
                     displayName: user.displayName,
                     photoURL: user.photoURL,
+                    silhouetteSoccerGamesPlayed: 0,
+                    silhouetteSoccerGamesWon: 0,
+                    statDetectiveGamesPlayed: 0,
+                    statDetectiveGamesWon: 0,
                     footballerFaceoffGamesPlayed: 1,
                     footballerFaceoffGamesWon: 0,
                     coins: 0,

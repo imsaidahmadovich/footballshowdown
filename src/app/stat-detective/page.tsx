@@ -24,8 +24,8 @@ import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, increment, setDoc, runTransaction } from 'firebase/firestore';
+import { useUser, useFirestore } from '@/firebase';
+import { doc, increment, runTransaction } from 'firebase/firestore';
 
 
 const formSchema = z.object({
@@ -60,8 +60,12 @@ function StatDetectivePage() {
                     userId: user.uid,
                     displayName: user.displayName,
                     photoURL: user.photoURL,
+                    silhouetteSoccerGamesPlayed: 0,
+                    silhouetteSoccerGamesWon: 0,
                     statDetectiveGamesPlayed: 1,
                     statDetectiveGamesWon: 0,
+                    footballerFaceoffGamesPlayed: 0,
+                    footballerFaceoffGamesWon: 0,
                     coins: 0,
                 });
             } else {

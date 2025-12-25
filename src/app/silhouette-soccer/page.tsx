@@ -28,8 +28,8 @@ import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, increment, setDoc, runTransaction } from 'firebase/firestore';
+import { useUser, useFirestore } from '@/firebase';
+import { doc, increment, runTransaction } from 'firebase/firestore';
 
 
 const formSchema = z.object({
@@ -68,6 +68,10 @@ function SilhouetteSoccerPage() {
                     photoURL: user.photoURL,
                     silhouetteSoccerGamesPlayed: 1,
                     silhouetteSoccerGamesWon: 0,
+                    statDetectiveGamesPlayed: 0,
+                    statDetectiveGamesWon: 0,
+                    footballerFaceoffGamesPlayed: 0,
+                    footballerFaceoffGamesWon: 0,
                     coins: 0,
                 });
             } else {
@@ -86,6 +90,8 @@ function SilhouetteSoccerPage() {
     setupNewGame();
   }, []);
 
+  const guessValue = form.watch('guess');
+
   useEffect(() => {
     if (guessValue && guessValue.length > 0) {
       setFilteredFootballers(
@@ -102,8 +108,6 @@ function SilhouetteSoccerPage() {
     resolver: zodResolver(formSchema),
     defaultValues: { guess: '' },
   });
-
-  const guessValue = form.watch('guess');
 
   const handleNextPlayer = () => {
     setupNewGame();
@@ -235,7 +239,7 @@ function SilhouetteSoccerPage() {
               alt="Silhouette of a footballer"
               data-ai-hint={silhouetteImage.imageHint}
               fill
-              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] brightness-0 contrast-125"
+              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] brightness-50 contrast-150 saturate-0"
               priority
             />
           </div>
