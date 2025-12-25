@@ -120,7 +120,7 @@ function SilhouetteSoccerPage() {
               alt="Silhouette of a footballer"
               data-ai-hint={silhouetteImage.imageHint}
               fill
-              className="object-contain brightness-0 invert-[.15] drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]"
+              className="object-contain saturate-0 brightness-50 contrast-150 drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]"
               priority
             />
           </div>
