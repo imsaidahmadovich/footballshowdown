@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Pixel Soccer Showdown app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "googleId": {
+          "type": "string",
+          "description": "The Google ID of the user (used for authentication)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL of the user's profile photo, obtained from google sign in.",
+          "format": "uri"
+        },
+        "creationTimestamp": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "googleId",
+        "email",
+        "displayName",
+        "creationTimestamp"
+      ]
+    },
+    "PlayerStatistic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PlayerStatistic",
+      "type": "object",
+      "description": "Represents a user's statistics and progress within the game.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PlayerStatistic entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 PlayerStatistic)"
+        },
+        "silhouetteSoccerGamesPlayed": {
+          "type": "number",
+          "description": "Number of silhouette soccer games played by the user."
+        },
+        "silhouetteSoccerGamesWon": {
+          "type": "number",
+          "description": "Number of silhouette soccer games won by the user."
+        },
+        "statDetectiveGamesPlayed": {
+          "type": "number",
+          "description": "Number of stat detective games played by the user."
+        },
+        "statDetectiveGamesWon": {
+          "type": "number",
+          "description": "Number of stat detective games won by the user."
+        },
+        "footballerFaceoffGamesPlayed": {
+          "type": "number",
+          "description": "Number of footballer face-off games played by the user."
+        },
+        "footballerFaceoffGamesWon": {
+          "type": "number",
+          "description": "Number of footballer face-off games won by the user."
+        },
+        "totalScore": {
+          "type": "number",
+          "description": "The user's total score across all game modes."
+        }
+      },
+      "required": [
+        "id",
+        "userId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information.  The 'userId' path segment explicitly defines the user, enabling secure access via rules like `request.auth.uid == userId`. This enforces ownership and ensures only the authenticated user can access their own profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/playerStatistics/{playerStatisticId}",
+        "definition": {
+          "entityName": "PlayerStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/PlayerStatistic"
+          },
+          "description": "Stores player statistics related to a specific user.  The 'userId' segment ensures that only the owning user can access the statistics. The 'playerStatisticId' is included for future expandability.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "playerStatisticId",
+              "description": "The unique identifier of the statistic document."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore data structure is designed to support the Pixel Soccer Showdown app, focusing on user authentication, player statistics, and scalability. The structure prioritizes Authorization Independence and supports the required Queryability, Atomicity, and Predictability (QAPs). It adheres to the principles of DBAC (Database Authenticated Credentials) by avoiding custom claims and relying solely on `request.auth.uid` for authorization.  \n\n**Authorization Independence (Denormalization):**\n\n*   User data and player statistics are structured under `/users/{userId}`. This establishes clear ownership and avoids the need to `get()` parent documents for authorization. All necessary data for authorization is either contained within the document or derived from the path.\n\n**Structural Segregation:**\n\n*   User profiles and player stats are kept separate, even though there's a 1:1 relationship. This allows for potentially different security rules in the future, if needed.\n\n**Access Modeling:**\n\n*   Private Data: User and PlayerStatistic are placed under `/users/{userId}`. This implements Path-Based ownership, providing strong security with simple rules. User statistics are directly tied to the user's document, reinforcing the 1:1 relationship and simplifying data retrieval and security.\n\n**QAPs (Rules are not Filters):**\n\n*   The data structure supports secure `list` operations because access control is embedded in the path structure. Rules can easily restrict access to `/users/{userId}` based on `request.auth.uid == userId`.\n\n**Invariants:**\n\n*   Ownership is enforced by the path. Timestamps (creationTimestamp in User) can be enforced in rules. Denormalized data (if any were present) would be updated via server-side functions or transactions to maintain consistency."
+  }
+}

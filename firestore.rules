@@ -1,0 +1,130 @@
+/**
+ * This ruleset enforces a strict user-ownership security model for the Pixel Soccer Showdown app.
+ * It is designed for rapid prototyping, focusing on strong authorization while remaining flexible
+ * on the specific shape of the data being written.
+ *
+ * Core Philosophy:
+ * A user can only access their own data. All operations are scoped to the authenticated
+ * user's ID (`request.auth.uid`), ensuring that no user can read, write, or delete
+ * another user's information.
+ *
+ * Data Structure:
+ * All user-specific data, including profiles and game statistics, is nested under a top-level
+ * `/users/{userId}` collection. This path-based ownership is the foundation of the security model,
+ * making authorization checks simple, fast, and secure.
+ *
+ * Key Security Decisions:
+ * - User Enumeration is Disabled: Listing the top-level `/users` collection is explicitly forbidden
+ *   to protect user privacy and prevent data scraping.
+ * - Strict Ownership: All documents and subcollections under `/users/{userId}` can only be accessed
+ *   by the user whose UID matches `{userId}`.
+ * - Relational Integrity: On creation, documents must contain an internal ID field that matches
+ *   the ID in the path (e.g., a `User` document at `/users/abc` must have `data.id == 'abc'`).
+ *   This field is immutable to prevent re-associating data with a different user.
+ *
+ * Denormalization for Authorization:
+ * The security model relies on path-based authorization. The `{userId}` in the path is the
+ * sole piece of information required to secure the entire data tree for a user. This avoids
+ * slow and costly `get()` calls to other documents for authorization checks.
+ *
+ * Structural Segregation:
+ * User profiles (`/users/{userId}`) and their statistics (`/users/{userId}/playerStatistics/...`)
+ * are in separate document/collection structures. While all are private to the user, this
+ * separation allows for distinct security and data modeling as the app evolves.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for DRY and readable rules.
+
+    /**
+     * Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently authenticated user is the owner of the resource.
+     * @param userId The UID of the user to check against.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks if the user is the owner AND the document already exists.
+     * Used for safe update and delete operations.
+     * @param userId The UID of the user to check against.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * Validates required relational fields for a new User document.
+     * Ensures the document's internal ID matches the document ID in the path.
+     * @param userId The UID from the path parameter.
+     */
+    function isValidUserCreate(userId) {
+      return request.resource.data.id == userId;
+    }
+
+    /**
+     * Validates immutability constraints for a User document update.
+     * The internal user ID cannot be changed after creation.
+     */
+    function isValidUserUpdate() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    /**
+     * Validates required relational fields for a new PlayerStatistic document.
+     * Ensures the statistic is explicitly linked to the parent user.
+     * @param userId The UID from the path parameter.
+     */
+    function isValidPlayerStatisticCreate(userId) {
+      return request.resource.data.userId == userId;
+    }
+
+    /**
+     * Validates immutability constraints for a PlayerStatistic document update.
+     * The link to the parent user ID cannot be changed.
+     */
+    function isValidPlayerStatisticUpdate() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+
+    /**
+     * @description Manages user profile documents. Only the owner can access their own document.
+     * @path /users/{userId}
+     * @allow (get, create, update, delete) A signed-in user with auth.uid 'user123' accessing '/users/user123'.
+     * @deny (get, list, create, update, delete) Any user trying to access another user's document, e.g., auth.uid 'user456' accessing '/users/user123'. Also denies listing all users.
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidUserCreate(userId);
+      allow update: if isExistingOwner(userId) && isValidUserUpdate();
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Manages a user's game statistics. Only the owner can access their own stats.
+       * @path /users/{userId}/playerStatistics/{playerStatisticId}
+       * @allow (get, list, create, update, delete) A signed-in user with auth.uid 'user123' accessing their own statistics under '/users/user123/playerStatistics/...'.
+       * @deny (get, list, create, update, delete) Any user trying to access another user's statistics.
+       * @principle Enforces document ownership for all operations, inherited from the parent path.
+       */
+      match /playerStatistics/{playerStatisticId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidPlayerStatisticCreate(userId);
+        allow update: if isExistingOwner(userId) && isValidPlayerStatisticUpdate();
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+  }
+}
