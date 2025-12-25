@@ -3,19 +3,19 @@
     {
       "id": "portrait-1",
       "description": "Portrait of Alex Johnson",
-      "imageUrl": "https://images.unsplash.com/photo-1656407900470-05e57070903a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1598550872633-b4a350e090f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzE5NDMyOTg3fDA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "footballer portrait"
     },
     {
       "id": "portrait-2",
       "description": "Portrait of Ben Carter",
-      "imageUrl": "https://images.unsplash.com/photo-1764842262144-e58d386299ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1552058544-f2b08422138a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdHxlbnwwfHx8fDE3MTk0MzMwMTJ8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "footballer portrait"
     },
     {
       "id": "portrait-3",
       "description": "Portrait of Chris Lee",
-      "imageUrl": "https://images.unsplash.com/photo-1764842262144-e58d386299ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwb3J0cmFpdCUyMG1hbGV8ZW58MHx8fHwxNzE5NDMzMDI4fDA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "footballer portrait"
     },
     {
@@ -57,18 +57,18 @@
     {
       "id": "portrait-10",
       "description": "Portrait of Ronaldo Nazario",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ronaldo_Naz%C3%A1rio_de_Lima_at_the_2018_FIFA_World_Cup.jpg",
-      "imageHint": "ronaldo portrait"
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Ronaldo_in_2018.jpg",
+      "imageHint": "ronaldo nazario"
     },
     {
       "id": "portrait-11",
       "description": "Portrait of Ronaldinho",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Ronaldinho_in_2017.jpg/800px-Ronaldinho_in_2017.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Ronaldinho_13_November_2018.jpg",
       "imageHint": "ronaldinho portrait"
     },
     {
       "id": "portrait-12",
-      "description": "Portrait of Pele",
+      "description": "Portrait of Pelé",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Pel%C3%A9_in_New_York_in_1976.jpg",
       "imageHint": "pele portrait"
     },
@@ -87,7 +87,7 @@
     {
       "id": "portrait-15",
       "description": "Portrait of Franz Beckenbauer",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Franz_Beckenbauer_1973.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Franz_Beckenbauer_1973_original.jpg",
       "imageHint": "beckenbauer portrait"
     },
     {
@@ -99,7 +99,7 @@
     {
       "id": "portrait-17",
       "description": "Portrait of Gerd Müller",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Gerd_M%C3%BCller_1974.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Gerd_M%C3%BCller_1970s.jpg",
       "imageHint": "muller portrait"
     },
     {
@@ -147,20 +147,20 @@
     {
       "id": "portrait-25",
       "description": "Portrait of Franco Baresi",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Franco_Baresi_1988.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Franco_Baresi_1990.jpg",
       "imageHint": "baresi portrait"
     },
     {
       "id": "portrait-26",
       "description": "Portrait of Cafu",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Cafu_2007.jpg",
-      "imageHint": "cafu portrait"
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/2002_FIFA_World_Cup_Final_Line-up_of_Brazil.jpg",
+      "imageHint": "cafu worldcup"
     },
     {
       "id": "portrait-27",
       "description": "Portrait of Roberto Carlos",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Roberto_Carlos_2006.jpg",
-      "imageHint": "carlos portrait"
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Roberto_Carlos_2017.jpg",
+      "imageHint": "roberto carlos"
     },
     {
       "id": "portrait-28",
@@ -183,7 +183,7 @@
     {
       "id": "portrait-31",
       "description": "Portrait of Patrick Vieira",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Patrick_Vieira_2006.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Patrick_Vieira_at_the_2018_FIFA_World_Cup.jpg",
       "imageHint": "vieira portrait"
     },
     {
@@ -195,13 +195,13 @@
     {
       "id": "portrait-33",
       "description": "Portrait of Paul Scholes",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Paul_Scholes_2011.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Paul_Scholes_2013.jpg",
       "imageHint": "scholes portrait"
     },
     {
       "id": "portrait-34",
       "description": "Portrait of Ryan Giggs",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Ryan_Giggs_2011.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Ryan_Giggs_at_Soccer_Aid_2012.jpg",
       "imageHint": "giggs portrait"
     },
     {
@@ -243,7 +243,7 @@
     {
       "id": "portrait-41",
       "description": "Portrait of Xavi Hernandez",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Xavi_Hern%C3%A1ndez_2011.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Xavi_at_the_2018_FIFA_World_Cup.jpg",
       "imageHint": "xavi portrait"
     },
     {
@@ -285,13 +285,13 @@
     {
       "id": "portrait-48",
       "description": "Portrait of Gianluigi Buffon",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Gianluigi_Buffon_2017.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Gianluigi_Buffon_2018.jpg",
       "imageHint": "buffon portrait"
     },
     {
       "id": "portrait-49",
       "description": "Portrait of Oliver Kahn",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Oliver_Kahn_2010.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Oliver_Kahn_2017.jpg",
       "imageHint": "kahn portrait"
     },
     {

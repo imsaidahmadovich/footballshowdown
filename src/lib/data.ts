@@ -1,3 +1,4 @@
+
 export type Stat = {
     label: 'Height' | 'Weight' | 'Career Goals' | 'Club';
     value: string | number;
@@ -19,6 +20,7 @@ export type PlayerStatistic = {
   purchasedThemes?: string[];
   purchasedAvatars?: string[];
   purchasedClues?: number;
+  totalWins?: number;
 };
 
 export type UserProfile = {
@@ -41,98 +43,18 @@ export type Footballer = {
 };
 
 export const footballers: Footballer[] = [
-  {
-    id: 1,
-    name: 'Alex Johnson',
-    stats: {
-      height: '185cm',
-      weight: '80kg',
-      careerGoals: 250,
-      club: 'FC Dynamos',
-    },
-    portraitImageUrlId: 'portrait-1',
-  },
-  {
-    id: 2,
-    name: 'Ben Carter',
-    stats: {
-      height: '178cm',
-      weight: '75kg',
-      careerGoals: 180,
-      club: 'United Strikers',
-    },
-    portraitImageUrlId: 'portrait-2',
-  },
-  {
-    id: 3,
-    name: 'Chris Lee',
-    stats: {
-      height: '192cm',
-      weight: '88kg',
-      careerGoals: 95,
-      club: 'Titans FC',
-    },
-    portraitImageUrlId: 'portrait-3',
-  },
-  {
-    id: 4,
-    name: 'Lionel Messi',
-    stats: {
-      height: '170cm',
-      weight: '72kg',
-      careerGoals: 837,
-      club: 'Inter Miami',
-    },
-    portraitImageUrlId: 'portrait-4',
-  },
-  {
-    id: 5,
-    name: 'Cristiano Ronaldo',
-    stats: {
-      height: '187cm',
-      weight: '83kg',
-      careerGoals: 895,
-      club: 'Al Nassr',
-    },
-    portraitImageUrlId: 'portrait-5',
-  },
-  {
-    id: 6,
-    name: 'Neymar Jr',
-    stats: {
-      height: '175cm',
-      weight: '68kg',
-      careerGoals: 439,
-      club: 'Al Hilal',
-    },
-    portraitImageUrlId: 'portrait-6',
-  },
-  {
-    id: 7,
-    name: 'Kylian Mbappé',
-    stats: {
-      height: '178cm',
-      weight: '73kg',
-      careerGoals: 330,
-      club: 'Real Madrid',
-    },
-    portraitImageUrlId: 'portrait-7',
-  },
-  {
-    id: 8,
-    name: 'Mohamed Salah',
-    stats: {
-      height: '175cm',
-      weight: '71kg',
-      careerGoals: 357,
-      club: 'Liverpool',
-    },
-    portraitImageUrlId: 'portrait-8',
-  },
+  { id: 1, name: 'Alex Johnson', stats: { height: '185cm', weight: '80kg', careerGoals: 250, club: 'FC Dynamos' }, portraitImageUrlId: 'portrait-1' },
+  { id: 2, name: 'Ben Carter', stats: { height: '178cm', weight: '75kg', careerGoals: 180, club: 'United Strikers' }, portraitImageUrlId: 'portrait-2' },
+  { id: 3, name: 'Chris Lee', stats: { height: '192cm', weight: '88kg', careerGoals: 95, club: 'Titans FC' }, portraitImageUrlId: 'portrait-3' },
+  { id: 4, name: 'Lionel Messi', stats: { height: '170cm', weight: '72kg', careerGoals: 837, club: 'Inter Miami' }, portraitImageUrlId: 'portrait-4' },
+  { id: 5, name: 'Cristiano Ronaldo', stats: { height: '187cm', weight: '83kg', careerGoals: 895, club: 'Al Nassr' }, portraitImageUrlId: 'portrait-5' },
+  { id: 6, name: 'Neymar Jr', stats: { height: '175cm', weight: '68kg', careerGoals: 439, club: 'Al Hilal' }, portraitImageUrlId: 'portrait-6' },
+  { id: 7, name: 'Kylian Mbappé', stats: { height: '178cm', weight: '73kg', careerGoals: 330, club: 'Real Madrid' }, portraitImageUrlId: 'portrait-7' },
+  { id: 8, name: 'Mohamed Salah', stats: { height: '175cm', weight: '71kg', careerGoals: 357, club: 'Liverpool' }, portraitImageUrlId: 'portrait-8' },
   { id: 9, name: 'Zinedine Zidane', stats: { height: '185cm', weight: '80kg', careerGoals: 125, club: 'Retired' }, portraitImageUrlId: 'portrait-9' },
   { id: 10, name: 'Ronaldo Nazario', stats: { height: '183cm', weight: '90kg', careerGoals: 414, club: 'Retired' }, portraitImageUrlId: 'portrait-10' },
   { id: 11, name: 'Ronaldinho', stats: { height: '181cm', weight: '80kg', careerGoals: 313, club: 'Retired' }, portraitImageUrlId: 'portrait-11' },
-  { id: 12, name: 'Pele', stats: { height: '173cm', weight: '73kg', careerGoals: 767, club: 'Retired' }, portraitImageUrlId: 'portrait-12' },
+  { id: 12, name: 'Pelé', stats: { height: '173cm', weight: '73kg', careerGoals: 767, club: 'Retired' }, portraitImageUrlId: 'portrait-12' },
   { id: 13, name: 'Diego Maradona', stats: { height: '165cm', weight: '70kg', careerGoals: 345, club: 'Retired' }, portraitImageUrlId: 'portrait-13' },
   { id: 14, name: 'Johan Cruyff', stats: { height: '180cm', weight: '75kg', careerGoals: 425, club: 'Retired' }, portraitImageUrlId: 'portrait-14' },
   { id: 15, name: 'Franz Beckenbauer', stats: { height: '181cm', weight: '76kg', careerGoals: 111, club: 'Retired' }, portraitImageUrlId: 'portrait-15' },
@@ -557,3 +479,5 @@ export const translations: {[lang: string]: Translations} = {
         'leaderboard.noPlayers': 'Hozircha reytingda o\'yinchilar yo\'q. Birinchi bo\'ling!',
     },
 };
+
+    
