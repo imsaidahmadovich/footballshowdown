@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "silhouette-1",
+      "description": "Silhouette of a footballer celebrating a goal",
+      "imageUrl": "https://images.unsplash.com/photo-1757494516307-810b3ead1dbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmb290YmFsbGVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NjgwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footballer silhouette"
+    },
+    {
+      "id": "portrait-1",
+      "description": "Portrait of a smiling male footballer",
+      "imageUrl": "https://images.unsplash.com/photo-1656407900470-05e57070903a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footballer portrait"
+    },
+    {
+      "id": "silhouette-2",
+      "description": "Silhouette of a footballer running with the ball",
+      "imageUrl": "https://images.unsplash.com/photo-1759247180209-dea57a22fefc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb290YmFsbGVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NjgwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footballer silhouette"
+    },
+    {
+      "id": "portrait-2",
+      "description": "Portrait of a focused male footballer",
+      "imageUrl": "https://images.unsplash.com/photo-1764842262144-e58d386299ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footballer portrait"
+    },
+    {
+      "id": "silhouette-3",
+      "description": "Silhouette of a footballer kicking a ball",
+      "imageUrl": "https://images.unsplash.com/photo-1592433776813-4fa76c975cc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmb290YmFsbGVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NjgwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footballer silhouette"
+    },
+    {
+      "id": "portrait-3",
+      "description": "Portrait of a confident male footballer",
+      "imageUrl": "https://images.unsplash.com/photo-1764842262144-e58d386299ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footballer portrait"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Avatar for player 1",
+      "imageUrl": "https://images.unsplash.com/photo-1623582854588-d60de57fa33f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzY2NjMwMTY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person avatar"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Avatar for player 2",
+      "imageUrl": "https://images.unsplash.com/photo-1724435811349-32d27f4d5806?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzY2NjMwMTY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person avatar"
+    },
+    {
+      "id": "user-avatar",
+      "description": "Avatar for the main user profile",
+      "imageUrl": "https://images.unsplash.com/photo-1641288883869-c463bc6c2a58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzY2NjMwMTY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person avatar"
+    }
+  ]
 }
