@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -28,10 +29,10 @@ import {
 import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import { withAuth } from '@/components/auth/with-auth';
-import { useAuth, useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
+import { useAuth, useFirestore, useUser, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import { collection } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import type { PlayerStatistic } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
 
@@ -66,14 +67,13 @@ function ProfilePage() {
   const { t, language, setLanguage } = useLanguage();
 
 
-  const playerStatsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return collection(firestore, 'users', user.uid, 'playerStatistics');
+  const playerStatDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'playerStatistics', user.uid);
   }, [firestore, user]);
 
-  const { data: playerStats, isLoading: isStatsLoading } = useCollection<PlayerStatistic>(playerStatsQuery);
+  const { data: userStat, isLoading: isStatsLoading } = useDoc<PlayerStatistic>(playerStatDocRef);
 
-  const userStat = playerStats?.[0] ?? null;
 
   const handleSignOut = async () => {
     await signOut(auth);
