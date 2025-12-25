@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -52,7 +53,7 @@ function LeaderboardPage() {
 
     const processedStats = topStats.map(stat => ({
         ...stat,
-        totalWins: (stat.silhouetteSoccerGamesWon || 0) + (stat.statDetectiveGamesWon || 0) + (stat.footballerFaceoffGamesWon || 0),
+        totalWins: (stat.clubGuessrGamesWon || 0) + (stat.statDetectiveGamesWon || 0) + (stat.footballerFaceoffGamesWon || 0),
     }));
 
     let sortedData;
