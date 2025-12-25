@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Loader2, Award, Star, Trophy } from 'lucide-react';
+import { ArrowLeft, Loader2, Star, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -13,66 +13,28 @@ import type { PlayerStatistic } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
 import { withAuth } from '@/components/auth/with-auth';
 import { cn } from '@/lib/utils';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type LeaderboardPlayer = PlayerStatistic & {
   rank: number;
-  totalWins: number;
 };
 
-type SortBy = 'coins' | 'totalWins';
 
 function LeaderboardPage() {
   const { t } = useLanguage();
   const firestore = useFirestore();
-  const [leaderboard, setLeaderboard] = useState<LeaderboardPlayer[]>([]);
-  const [sortBy, setSortBy] = useState<SortBy>('coins');
-
-  // Memoize query based on sortBy state
+  
   const statsQuery = useMemoFirebase(() => {
     if (!firestore) return null;
     const statCollection = collection(firestore, 'playerStatistics');
-    
-    // For totalWins, we need to fetch, derive the value, and sort on the client.
-    // For coins, we can sort directly in Firestore.
-    if (sortBy === 'coins') {
-        return query(statCollection, orderBy('coins', 'desc'), limit(10));
-    }
-    // Fetch a larger set for client-side sorting of total wins
-    return query(statCollection, limit(50));
-    
-  }, [firestore, sortBy]);
+    return query(statCollection, orderBy('coins', 'desc'), limit(10));
+  }, [firestore]);
 
   const { data: topStats, isLoading } = useCollection<PlayerStatistic>(statsQuery);
 
-   useEffect(() => {
-    if (!topStats) {
-      setLeaderboard([]);
-      return;
-    };
-
-    const processedStats = topStats.map(stat => ({
-        ...stat,
-        totalWins: (stat.clubGuessrGamesWon || 0) + (stat.statDetectiveGamesWon || 0) + (stat.footballerFaceoffGamesWon || 0),
-    }));
-
-    let sortedData;
-    if (sortBy === 'totalWins') {
-        // Sort by totalWins on the client-side
-        sortedData = processedStats.sort((a, b) => b.totalWins - a.totalWins);
-    } else {
-        // Data is already sorted by coins from the Firestore query
-        sortedData = processedStats;
-    }
-
-    const finalLeaderboard = sortedData.slice(0, 10).map((player, index) => ({
-        ...player,
-        rank: index + 1,
-    }));
-  
-    setLeaderboard(finalLeaderboard);
-    
-  }, [topStats, sortBy]);
+  const leaderboard: LeaderboardPlayer[] = (topStats || []).map((player, index) => ({
+    ...player,
+    rank: index + 1,
+  }));
 
 
   return (
@@ -86,15 +48,8 @@ function LeaderboardPage() {
         </Button>
         <h1 className="font-headline text-xl font-bold">{t('leaderboard.title')}</h1>
       </header>
-       <div className="p-4">
-          <Tabs value={sortBy} onValueChange={(value) => setSortBy(value as SortBy)} className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="coins">{t('leaderboard.coins')}</TabsTrigger>
-              <TabsTrigger value="totalWins">{t('leaderboard.wins')}</TabsTrigger>
-            </TabsList>
-          </Tabs>
-      </div>
-      <main className="flex-1 overflow-y-auto px-4">
+       
+      <main className="flex-1 overflow-y-auto p-4">
         {isLoading ? (
           <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -132,15 +87,9 @@ function LeaderboardPage() {
                 <div className="flex-1">
                   <p className="font-bold">{player.displayName}</p>
                 </div>
-                <div className="flex flex-col items-end text-sm">
-                   <div className="flex items-center gap-1 font-bold">
-                        <Star className="h-4 w-4 text-yellow-500" />
-                        <span>{player.coins || 0}</span>
-                    </div>
-                  <div className="flex items-center gap-1 text-muted-foreground">
-                    <Award className="h-4 w-4" />
-                    <span>{player.totalWins} {t('leaderboard.wins')}</span>
-                  </div>
+                <div className="flex items-center gap-1 font-bold text-lg">
+                    <Star className="h-5 w-5 text-yellow-500" />
+                    <span>{player.coins || 0}</span>
                 </div>
               </Card>
             ))}
