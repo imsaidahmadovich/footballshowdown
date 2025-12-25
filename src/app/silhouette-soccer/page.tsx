@@ -114,13 +114,13 @@ function SilhouetteSoccerPage() {
 
       <main className="flex-1 overflow-y-auto p-4">
         <Card className="overflow-hidden">
-          <div className="relative aspect-[3/4] w-full bg-muted">
+          <div className="relative aspect-[3/4] w-full bg-gradient-to-br from-primary/10 to-primary/30">
             <Image
               src={silhouetteImage.imageUrl}
               alt="Silhouette of a footballer"
               data-ai-hint={silhouetteImage.imageHint}
               fill
-              className="object-cover brightness-0"
+              className="object-contain brightness-0 invert-[.15] drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]"
               priority
             />
           </div>
