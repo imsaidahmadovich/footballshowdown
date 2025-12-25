@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 
 type LeaderboardPlayer = PlayerStatistic & {
   rank: number;
+  totalWins: number;
 };
 
 
@@ -31,10 +32,14 @@ function LeaderboardPage() {
 
   const { data: topStats, isLoading } = useCollection<PlayerStatistic>(statsQuery);
 
-  const leaderboard: LeaderboardPlayer[] = (topStats || []).map((player, index) => ({
-    ...player,
-    rank: index + 1,
-  }));
+  const leaderboard: LeaderboardPlayer[] = (topStats || []).map((player, index) => {
+    const totalWins = (player.clubGuessrGamesWon || 0) + (player.statDetectiveGamesWon || 0) + (player.footballerFaceoffGamesWon || 0);
+    return {
+      ...player,
+      rank: index + 1,
+      totalWins,
+    };
+  });
 
 
   return (
@@ -87,9 +92,15 @@ function LeaderboardPage() {
                 <div className="flex-1">
                   <p className="font-bold">{player.displayName}</p>
                 </div>
-                <div className="flex items-center gap-1 font-bold text-lg">
-                    <Star className="h-5 w-5 text-yellow-500" />
-                    <span>{player.coins || 0}</span>
+                <div className="flex items-end gap-4">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                        <Trophy className="h-4 w-4 text-primary/70" />
+                        <span>{player.totalWins}</span>
+                    </div>
+                    <div className="flex items-center gap-1 font-bold text-lg">
+                        <Star className="h-5 w-5 text-yellow-500" />
+                        <span>{player.coins || 0}</span>
+                    </div>
                 </div>
               </Card>
             ))}
