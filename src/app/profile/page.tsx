@@ -91,7 +91,7 @@ function ProfilePage() {
   const userStats = [
     { name: t('profile.totalWins'), value: getTotalWins(userStat), icon: Award },
     { name: t('profile.winRate'), value: calculateWinRate(userStat), icon: BarChart2 },
-    { name: t('profile.totalScore'), value: userStat?.totalScore?.toString() ?? '0', icon: Star },
+    { name: t('profile.coins'), value: userStat?.coins?.toString() ?? '0', icon: Star },
   ];
 
   const performanceData = [

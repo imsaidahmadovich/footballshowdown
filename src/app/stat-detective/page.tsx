@@ -15,7 +15,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ArrowLeft, Lightbulb, Loader2, Weight, Ruler, Club, Target } from 'lucide-react';
-import type { Footballer, Stat } from '@/lib/data';
+import type { Footballer, Stat, PlayerStatistic } from '@/lib/data';
 import { getRandomFootballer, footballers } from '@/lib/data';
 import { getSmartClueAction } from '@/app/actions';
 import type { SmartClueOutput } from '@/ai/flows/smart-clue-generation';
@@ -24,6 +24,9 @@ import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, doc, increment, setDoc, updateDoc } from 'firebase/firestore';
+
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
@@ -32,6 +35,8 @@ const formSchema = z.object({
 const MAX_ATTEMPTS = 6;
 
 function StatDetectivePage() {
+  const { user } = useUser();
+  const firestore = useFirestore();
   const [footballer, setFootballer] = useState<Footballer | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [guesses, setGuesses] = useState<string[]>([]);
@@ -43,12 +48,39 @@ function StatDetectivePage() {
   const { toast } = useToast();
   const { t } = useLanguage();
 
+  const playerStatsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return collection(firestore, 'users', user.uid, 'playerStatistics');
+  }, [firestore, user]);
+  const { data: playerStats } = useCollection<PlayerStatistic>(playerStatsQuery);
+  const userStat = playerStats?.[0] ?? null;
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { guess: '' },
   });
 
   const guessValue = form.watch('guess');
+
+  const handleNewGameStatUpdate = async () => {
+    if (!user) return;
+   
+   // Check if stats document exists
+   if (!userStat) {
+     const statRef = doc(collection(firestore, 'users', user.uid, 'playerStatistics'));
+     await setDoc(statRef, { 
+       id: statRef.id,
+       userId: user.uid,
+       statDetectiveGamesPlayed: 1,
+       coins: 0,
+      });
+   } else {
+     const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+     await updateDoc(statRef, {
+       statDetectiveGamesPlayed: increment(1),
+     });
+   }
+ }
 
   const setupNewGame = () => {
     const newFootballer = getRandomFootballer(footballer?.id);
@@ -68,10 +100,22 @@ function StatDetectivePage() {
     ];
     const randomStatIndex = Math.floor(Math.random() * allStats.length);
     setRevealedStats([allStats[randomStatIndex]]);
+    handleNewGameStatUpdate();
   };
 
   useEffect(() => {
-    setupNewGame();
+    const newFootballer = getRandomFootballer();
+    setFootballer(newFootballer);
+    // Reveal one random stat to start
+    const allStats = [
+        { label: 'Height', value: newFootballer.stats.height, icon: Ruler },
+        { label: 'Weight', value: newFootballer.stats.weight, icon: Weight },
+        { label: 'Club', value: newFootballer.stats.club, icon: Club },
+        { label: 'Career Goals', value: newFootballer.stats.careerGoals, icon: Target },
+    ];
+    const randomStatIndex = Math.floor(Math.random() * allStats.length);
+    setRevealedStats([allStats[randomStatIndex]]);
+    handleNewGameStatUpdate();
   }, []);
   
   useEffect(() => {
@@ -91,11 +135,12 @@ function StatDetectivePage() {
   };
 
   const revealNextStat = () => {
+    if (!footballer) return;
     const allStats: Stat[] = [
-      { label: 'Height', value: footballer!.stats.height, icon: Ruler },
-      { label: 'Weight', value: footballer!.stats.weight, icon: Weight },
-      { label: 'Club', value: footballer!.stats.club, icon: Club },
-      { label: 'Career Goals', value: footballer!.stats.careerGoals, icon: Target },
+      { label: 'Height', value: footballer.stats.height, icon: Ruler },
+      { label: 'Weight', value: footballer.stats.weight, icon: Weight },
+      { label: 'Club', value: footballer.stats.club, icon: Club },
+      { label: 'Career Goals', value: footballer.stats.careerGoals, icon: Target },
     ];
 
     const unrevealedStats = allStats.filter(
@@ -107,6 +152,25 @@ function StatDetectivePage() {
     }
   };
 
+  const handleCorrectGuess = async () => {
+    if (!user || !userStat) return;
+    const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+    
+    updateDoc(statRef, {
+      statDetectiveGamesWon: increment(1),
+      coins: increment(10)
+    });
+
+    toast({
+        title: t('stat.correctToast.title'),
+        description: t('stat.correctToast.description', { playerName: footballer!.name }),
+      });
+      toast({
+        title: t('stat.coinsAdded'),
+        description: '',
+      });
+  }
+
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     if (!footballer) return;
@@ -115,10 +179,7 @@ function StatDetectivePage() {
     
     if (values.guess.toLowerCase() === footballer.name.toLowerCase()) {
       setIsCorrect(true);
-      toast({
-        title: t('stat.correctToast.title'),
-        description: t('stat.correctToast.description', { playerName: footballer.name }),
-      });
+      handleCorrectGuess();
     } else {
       toast({
         variant: 'destructive',
@@ -289,7 +350,7 @@ function StatDetectivePage() {
         </AnimatePresence>
 
         <div className="mt-6 space-y-4">
-           {guesses.length > 0 && (
+           {guesses.length > 0 && !isGameOver && (
             <Card>
                 <CardHeader className="pb-2">
                     <CardTitle className="text-lg font-headline">{t('stat.yourGuesses')}</CardTitle>

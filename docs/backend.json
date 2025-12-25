@@ -75,9 +75,9 @@
           "type": "number",
           "description": "Number of footballer face-off games won by the user."
         },
-        "totalScore": {
+        "coins": {
           "type": "number",
-          "description": "The user's total score across all game modes."
+          "description": "The user's total coins earned from winning games."
         }
       },
       "required": [

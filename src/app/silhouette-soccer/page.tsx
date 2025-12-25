@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { z } from 'zod';
@@ -21,13 +21,16 @@ import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Lightbulb, Loader2, Weight, Ruler, Club, Target } from 'lucide-react';
-import type { Footballer, Stat } from '@/lib/data';
+import type { Footballer, Stat, PlayerStatistic } from '@/lib/data';
 import { getRandomFootballer, footballers } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, doc, increment, setDoc, updateDoc } from 'firebase/firestore';
+
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
@@ -36,6 +39,8 @@ const formSchema = z.object({
 const MAX_ATTEMPTS = 6;
 
 function SilhouetteSoccerPage() {
+  const { user } = useUser();
+  const firestore = useFirestore();
   const [footballer, setFootballer] = useState<Footballer | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [guesses, setGuesses] = useState<string[]>([]);
@@ -43,6 +48,13 @@ function SilhouetteSoccerPage() {
   const [revealedStats, setRevealedStats] = useState<Stat[]>([]);
   const { toast } = useToast();
   const { t } = useLanguage();
+
+  const playerStatsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return collection(firestore, 'users', user.uid, 'playerStatistics');
+  }, [firestore, user]);
+  const { data: playerStats } = useCollection<PlayerStatistic>(playerStatsQuery);
+  const userStat = playerStats?.[0] ?? null;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -98,6 +110,49 @@ function SilhouetteSoccerPage() {
     }
   };
 
+  const handleCorrectGuess = async () => {
+    if (!user || !userStat) return;
+    const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+    
+    updateDoc(statRef, {
+      silhouetteSoccerGamesWon: increment(1),
+      coins: increment(10)
+    });
+
+    toast({
+        title: t('silhouette.correctToast.title'),
+        description: t('silhouette.correctToast.description', { playerName: footballer!.name }),
+      });
+      toast({
+        title: t('silhouette.coinsAdded'),
+        description: '',
+      });
+  }
+
+  const handleNewGameStatUpdate = async () => {
+     if (!user) return;
+    
+    // Check if stats document exists
+    if (!userStat) {
+      const statRef = doc(collection(firestore, 'users', user.uid, 'playerStatistics'));
+      await setDoc(statRef, { 
+        id: statRef.id,
+        userId: user.uid,
+        silhouetteSoccerGamesPlayed: 1,
+        coins: 0,
+       });
+    } else {
+      const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+      await updateDoc(statRef, {
+        silhouetteSoccerGamesPlayed: increment(1),
+      });
+    }
+  }
+
+  useEffect(() => {
+    handleNewGameStatUpdate();
+  }, [footballer]);
+
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     if (!footballer) return;
     const currentGuesses = [...guesses, values.guess];
@@ -105,10 +160,7 @@ function SilhouetteSoccerPage() {
     
     if (values.guess.toLowerCase() === footballer.name.toLowerCase()) {
       setIsCorrect(true);
-      toast({
-        title: t('silhouette.correctToast.title'),
-        description: t('silhouette.correctToast.description', { playerName: footballer.name }),
-      });
+      handleCorrectGuess();
     } else {
       toast({
         variant: 'destructive',
@@ -174,7 +226,7 @@ function SilhouetteSoccerPage() {
               alt="Silhouette of a footballer"
               data-ai-hint={silhouetteImage.imageHint}
               fill
-              className="object-contain saturate-0 brightness-50 contrast-150 drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]"
+              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] contrast-[0.1] brightness-0"
               priority
             />
           </div>
@@ -285,7 +337,7 @@ function SilhouetteSoccerPage() {
             disabled={isGameOver || revealedStats.length >= 4}
           >
             <Lightbulb className="mr-2 h-4 w-4" />
-            {t('silhouette.getClue', { clueLevel: revealedStats.length + 1 })}
+            {t('silhouette.getClue')}
           </Button>
         </div>
       </main>
