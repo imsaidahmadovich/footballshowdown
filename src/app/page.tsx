@@ -37,12 +37,12 @@ export default function Home() {
       router.replace('/login');
     }
   }, [user, isUserLoading, router]);
-  
+
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-background/80 backdrop-blur-sm">
       <header className="flex flex-col items-center justify-center p-8 text-center">
-        <AppLogo className="mb-4 h-20 w-20" />
-        <h1 className="font-headline text-4xl font-bold tracking-tighter">
+        <AppLogo className="mb-4 h-20 w-20 text-primary" />
+        <h1 className="font-headline text-4xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
           {t('app.title')}
         </h1>
       </header>
@@ -52,12 +52,12 @@ export default function Home() {
           {gameModes.map((mode) => (
             <Card
               key={mode.title}
-              className="group transform-gpu transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20"
+              className="group transform-gpu transition-all duration-300 ease-out border-primary/20 bg-secondary/30 hover:border-primary/60 hover:bg-secondary/60 hover:shadow-lg hover:shadow-primary/20"
             >
               <Link href={mode.href} className="block h-full">
                 <CardHeader className="flex flex-row items-center justify-center gap-4 p-6 text-center">
-                  {mode.icon}
-                  <CardTitle className="font-headline text-2xl">
+                  <div className="transition-transform duration-300 group-hover:scale-110">{mode.icon}</div>
+                  <CardTitle className="font-headline text-2xl text-foreground">
                     {mode.title}
                   </CardTitle>
                 </CardHeader>
