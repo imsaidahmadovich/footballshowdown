@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Swords, User } from 'lucide-react';
+import { Home, Swords, User, Store } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/context/language-context';
 
@@ -13,6 +13,7 @@ export function BottomNav() {
   const navItems = [
     { href: '/', label: t('bottomNav.home'), icon: Home },
     { href: '/face-off', label: t('bottomNav.faceOff'), icon: Swords },
+    { href: '/shop', label: t('bottomNav.shop'), icon: Store },
     { href: '/profile', label: t('bottomNav.profile'), icon: User },
   ];
 

@@ -14,6 +14,7 @@ export type PlayerStatistic = {
   footballerFaceoffGamesPlayed?: number;
   footballerFaceoffGamesWon?: number;
   coins?: number;
+  purchasedThemes?: string[];
 };
 
 
@@ -268,6 +269,7 @@ export const translations: {[lang: string]: Translations} = {
         'bottomNav.home': 'Home',
         'bottomNav.faceOff': 'Face-off',
         'bottomNav.profile': 'Profile',
+        'bottomNav.shop': 'Shop',
         'faceOff.title': 'Footballer Face-off',
         'faceOff.vs': 'VS',
         'faceOff.score': 'Score',
@@ -317,6 +319,14 @@ export const translations: {[lang: string]: Translations} = {
         'lang.en': 'English',
         'lang.ru': 'Russian',
         'lang.uz': 'Uzbek',
+        'shop.title': 'Shop',
+        'shop.themes': 'Themes',
+        'shop.theme.golden': 'Golden Goal Theme',
+        'shop.buy': 'Buy',
+        'shop.equip': 'Equip',
+        'shop.equipped': 'Equipped',
+        'shop.insufficientCoins': 'Insufficient coins!',
+        'shop.purchaseSuccess': 'Theme purchased successfully!',
     },
     ru: {
         'app.title': 'Пиксельный Футбольный Поединок',
@@ -344,6 +354,7 @@ export const translations: {[lang: string]: Translations} = {
         'bottomNav.home': 'Главная',
         'bottomNav.faceOff': 'Поединок',
         'bottomNav.profile': 'Профиль',
+        'bottomNav.shop': 'Магазин',
         'faceOff.title': 'Футбольный поединок',
         'faceOff.vs': 'ПРОТИВ',
         'faceOff.score': 'Счет',
@@ -393,6 +404,14 @@ export const translations: {[lang: string]: Translations} = {
         'lang.en': 'Английский',
         'lang.ru': 'Русский',
         'lang.uz': 'Узбекский',
+        'shop.title': 'Магазин',
+        'shop.themes': 'Темы',
+        'shop.theme.golden': 'Тема "Золотой гол"',
+        'shop.buy': 'Купить',
+        'shop.equip': 'Применить',
+        'shop.equipped': 'Применено',
+        'shop.insufficientCoins': 'Недостаточно монет!',
+        'shop.purchaseSuccess': 'Тема успешно куплена!',
     },
     uz: {
         'app.title': 'Piksel Futbol To\'qnashuvi',
@@ -420,6 +439,7 @@ export const translations: {[lang: string]: Translations} = {
         'bottomNav.home': 'Bosh sahifa',
         'bottomNav.faceOff': 'Jang',
         'bottomNav.profile': 'Profil',
+        'bottomNav.shop': 'Do\'kon',
         'faceOff.title': 'Futbolchilar Janggi',
         'faceOff.vs': 'VS',
         'faceOff.score': 'Hisob',
@@ -469,5 +489,13 @@ export const translations: {[lang: string]: Translations} = {
         'lang.en': 'Inglizcha',
         'lang.ru': 'Ruscha',
         'lang.uz': 'O\'zbekcha',
+        'shop.title': 'Do\'kon',
+        'shop.themes': 'Mavzular',
+        'shop.theme.golden': '"Oltin To\'p" mavzusi',
+        'shop.buy': 'Sotib olish',
+        'shop.equip': 'Qo\'llash',
+        'shop.equipped': 'Qo\'llanilgan',
+        'shop.insufficientCoins': 'Tangalar yetarli emas!',
+        'shop.purchaseSuccess': 'Mavzu muvaffaqiyatli sotib olindi!',
     },
 };

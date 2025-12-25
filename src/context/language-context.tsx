@@ -5,6 +5,14 @@ import { translations, Translations } from '@/lib/data';
 
 type Language = 'en' | 'ru' | 'uz';
 
+interface ThemeContextType {
+  theme: string;
+  setTheme: (theme: string) => void;
+}
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+
+
 interface LanguageContextType {
   language: Language;
   setLanguage: (language: Language) => void;
@@ -13,13 +21,21 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function AppProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>('uz'); // Default to Uzbek
+  const [theme, setThemeState] = useState('dark');
 
   useEffect(() => {
     const storedLanguage = localStorage.getItem('language') as Language;
     if (storedLanguage && ['en', 'ru', 'uz'].includes(storedLanguage)) {
       setLanguageState(storedLanguage);
+    }
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme) {
+      setThemeState(storedTheme);
+      document.documentElement.classList.add(storedTheme);
+    } else {
+        document.documentElement.classList.add('dark');
     }
   }, []);
 
@@ -27,6 +43,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLanguageState(lang);
     localStorage.setItem('language', lang);
   };
+
+  const setTheme = (themeName: string) => {
+    // remove all theme classes
+    document.documentElement.classList.remove('theme-golden-goal');
+
+    if (themeName !== 'dark' && themeName !== 'light') {
+        document.documentElement.classList.add(themeName);
+    }
+    setThemeState(themeName);
+    localStorage.setItem('theme', themeName);
+  }
 
   const t = (key: string, params?: {[key: string]: string | number}): string => {
     const langTranslations = translations[language] || translations.uz;
@@ -61,7 +88,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
+      <ThemeContext.Provider value={{ theme, setTheme }}>
+        {children}
+      </ThemeContext.Provider>
     </LanguageContext.Provider>
   );
 }
@@ -72,4 +101,12 @@ export function useLanguage() {
     throw new Error('useLanguage must be used within a LanguageProvider');
   }
   return context;
+}
+
+export function useTheme() {
+    const context = useContext(ThemeContext);
+    if (context === undefined) {
+      throw new Error('useTheme must be used within a ThemeProvider');
+    }
+    return context;
 }
