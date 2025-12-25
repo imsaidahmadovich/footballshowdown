@@ -119,7 +119,7 @@
           "schema": {
             "$ref": "#/backend/entities/User"
           },
-          "description": "Stores user profile information.  The 'userId' path segment explicitly defines the user, enabling secure access via rules like `request.auth.uid == userId`. This enforces ownership and ensures only the authenticated user can access their own profile.",
+          "description": "Stores user profile information. Publicly readable for leaderboards, but only the authenticated user can modify their own profile.",
           "params": [
             {
               "name": "userId",
@@ -135,7 +135,7 @@
           "schema": {
             "$ref": "#/backend/entities/PlayerStatistic"
           },
-          "description": "Stores player statistics related to a specific user.  The 'userId' segment ensures that only the owning user can access the statistics. The 'playerStatisticId' is included for future expandability.",
+          "description": "Stores player statistics related to a specific user. Publicly readable for leaderboards, but only the owning user can write to their statistics.",
           "params": [
             {
               "name": "userId",
@@ -147,8 +147,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "/playerStatistics/{playerStatisticId}",
+        "definition": {
+          "entityName": "PlayerStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/PlayerStatistic"
+          },
+          "description": "A denormalized, top-level collection of all player statistics, optimized for efficient querying of leaderboards. This collection is publicly readable by all authenticated users but should only be written to via trusted server-side logic to ensure data consistency and prevent tampering. The `userId` field links back to the user's main profile.",
+          "params": [
+            {
+              "name": "playerStatisticId",
+              "description": "The unique identifier of the statistic document, often matching the `userId`."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "This Firestore data structure is designed to support the Pixel Soccer Showdown app, focusing on user authentication, player statistics, and scalability. The structure prioritizes Authorization Independence and supports the required Queryability, Atomicity, and Predictability (QAPs). It adheres to the principles of DBAC (Database Authenticated Credentials) by avoiding custom claims and relying solely on `request.auth.uid` for authorization.  \n\n**Authorization Independence (Denormalization):**\n\n*   User data and player statistics are structured under `/users/{userId}`. This establishes clear ownership and avoids the need to `get()` parent documents for authorization. All necessary data for authorization is either contained within the document or derived from the path.\n\n**Structural Segregation:**\n\n*   User profiles and player stats are kept separate, even though there's a 1:1 relationship. This allows for potentially different security rules in the future, if needed.\n\n**Access Modeling:**\n\n*   Private Data: User and PlayerStatistic are placed under `/users/{userId}`. This implements Path-Based ownership, providing strong security with simple rules. User statistics are directly tied to the user's document, reinforcing the 1:1 relationship and simplifying data retrieval and security.\n\n**QAPs (Rules are not Filters):**\n\n*   The data structure supports secure `list` operations because access control is embedded in the path structure. Rules can easily restrict access to `/users/{userId}` based on `request.auth.uid == userId`.\n\n**Invariants:**\n\n*   Ownership is enforced by the path. Timestamps (creationTimestamp in User) can be enforced in rules. Denormalized data (if any were present) would be updated via server-side functions or transactions to maintain consistency."
+    "reasoning": "This Firestore data structure is designed to support the Pixel Soccer Showdown app, focusing on user authentication, player statistics, and a scalable leaderboard. The structure prioritizes Authorization Independence and supports the required Queryability, Atomicity, and Predictability (QAPs). \n\n**Authorization & Access:**\n\n*   **User Data (`/users/{userId}`):** User profiles are publicly readable to fetch display names and avatars for the leaderboard. However, write access is strictly limited to the user themselves (`isOwner(userId)`), ensuring data privacy and integrity.\n*   **Statistics (`/users/{userId}/playerStatistics`):** A user's own stats are nested under their profile. This maintains a clear ownership structure. Like user profiles, these are publicly readable for direct lookups if needed, but only the owner can write to them.\n*   **Leaderboard Collection (`/playerStatistics`):** A denormalized, top-level collection `playerStatistics` has been added specifically for the leaderboard. This is crucial for performance and security. It allows for efficient, indexed queries (`orderBy('coins').limit(10)`) without needing to scan all user documents. This collection is publicly readable by any authenticated user but is not directly writable by clients, preventing cheating. Data in this collection would ideally be updated via a Cloud Function that triggers when a user's stats in `/users/{userId}/playerStatistics` change, ensuring consistency.\n\n**QAPs (Rules are not Filters):**\n\n*   The top-level `playerStatistics` collection is designed for secure `list` operations. Security rules can allow any signed-in user to `read` this collection, and the queries for the top 10 players are efficient and don't require filtering sensitive data.\n\n**Invariants:**\n\n*   Ownership is enforced by the path for all write operations. The denormalized `playerStatistics` collection relies on trusted server logic (to be implemented, e.g., Cloud Functions) to maintain its integrity based on the primary data in `/users/{userId}/playerStatistics`."
   }
 }

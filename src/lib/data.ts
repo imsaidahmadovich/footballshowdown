@@ -19,6 +19,12 @@ export type PlayerStatistic = {
   purchasedClues?: number;
 };
 
+export type UserProfile = {
+  id: string;
+  displayName: string;
+  photoURL: string;
+};
+
 
 export type Footballer = {
   id: number;
@@ -274,6 +280,7 @@ export const translations: {[lang: string]: Translations} = {
         'bottomNav.faceOff': 'Face-off',
         'bottomNav.profile': 'Profile',
         'bottomNav.shop': 'Shop',
+        'bottomNav.leaderboard': 'Leaderboard',
         'faceOff.title': 'Footballer Face-off',
         'faceOff.vs': 'VS',
         'faceOff.score': 'Score',
@@ -337,6 +344,13 @@ export const translations: {[lang: string]: Translations} = {
         'shop.equipped': 'Equipped',
         'shop.insufficientCoins': 'Insufficient coins!',
         'shop.purchaseSuccess': 'Purchase successful!',
+        'leaderboard.title': 'Leaderboard',
+        'leaderboard.rank': 'Rank',
+        'leaderboard.player': 'Player',
+        'leaderboard.wins': 'Wins',
+        'leaderboard.coins': 'Coins',
+        'leaderboard.loading': 'Loading top players...',
+        'leaderboard.noPlayers': 'No players on the leaderboard yet. Be the first!',
     },
     ru: {
         'app.title': 'Пиксельный Футбольный Поединок',
@@ -366,6 +380,7 @@ export const translations: {[lang: string]: Translations} = {
         'bottomNav.faceOff': 'Поединок',
         'bottomNav.profile': 'Профиль',
         'bottomNav.shop': 'Магазин',
+        'bottomNav.leaderboard': 'Рейтинг',
         'faceOff.title': 'Футбольный поединок',
         'faceOff.vs': 'ПРОТИВ',
         'faceOff.score': 'Счет',
@@ -429,6 +444,13 @@ export const translations: {[lang: string]: Translations} = {
         'shop.equipped': 'Применено',
         'shop.insufficientCoins': 'Недостаточно монет!',
         'shop.purchaseSuccess': 'Покупка совершена успешно!',
+        'leaderboard.title': 'Рейтинг',
+        'leaderboard.rank': 'Ранг',
+        'leaderboard.player': 'Игрок',
+        'leaderboard.wins': 'Победы',
+        'leaderboard.coins': 'Монеты',
+        'leaderboard.loading': 'Загрузка лучших игроков...',
+        'leaderboard.noPlayers': 'В рейтинге пока нет игроков. Будьте первым!',
     },
     uz: {
         'app.title': 'Piksel Futbol To\'qnashuvi',
@@ -458,6 +480,7 @@ export const translations: {[lang: string]: Translations} = {
         'bottomNav.faceOff': 'Jang',
         'bottomNav.profile': 'Profil',
         'bottomNav.shop': 'Do\'kon',
+        'bottomNav.leaderboard': 'Reyting',
         'faceOff.title': 'Futbolchilar Janggi',
         'faceOff.vs': 'VS',
         'faceOff.score': 'Hisob',
@@ -521,5 +544,12 @@ export const translations: {[lang: string]: Translations} = {
         'shop.equipped': 'Qo\'llanilgan',
         'shop.insufficientCoins': 'Tangalar yetarli emas!',
         'shop.purchaseSuccess': 'Muvaffaqiyatli xarid qilindi!',
+        'leaderboard.title': 'Reyting',
+        'leaderboard.rank': 'O\'rin',
+        'leaderboard.player': 'O\'yinchi',
+        'leaderboard.wins': 'G\'alabalar',
+        'leaderboard.coins': 'Tangalar',
+        'leaderboard.loading': 'Eng yaxshi o\'yinchilar yuklanmoqda...',
+        'leaderboard.noPlayers': 'Hozircha reytingda o\'yinchilar yo\'q. Birinchi bo\'ling!',
     },
 };

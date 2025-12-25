@@ -108,30 +108,42 @@ service cloud.firestore {
 
 
     /**
-     * @description Manages user profile documents. Only the owner can access their own document.
+     * @description Manages user profile documents. Allows public read for leaderboards.
      * @path /users/{userId}
-     * @allow (get, create, update, delete) A signed-in user with auth.uid 'user123' accessing '/users/user123'.
-     * @deny (get, list, create, update, delete) Any user trying to access another user's document, e.g., auth.uid 'user456' accessing '/users/user123'. Also denies listing all users.
-     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     * @allow (get, list) Any signed-in user for leaderboard functionality.
+     * @allow (create, update) Only the owner of the profile.
+     * @deny (delete) Deleting user profiles is disallowed.
+     * @principle Balances public data for leaderboards with private write access.
      */
     match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false;
+      allow read: if isSignedIn();
       allow create: if isOwner(userId) && isValidUserCreate(userId);
       allow update: if isExistingOwner(userId) && isValidUserUpdate();
       // Deleting user profiles is disallowed to maintain data integrity.
       allow delete: if false;
 
       /**
-       * @description Manages a user's game statistics. Only the owner can access their own stats.
+       * @description Manages a user's game statistics. Allows public read for leaderboards.
        * @path /users/{userId}/playerStatistics/{playerStatisticId}
-       * @allow (get, list, create, update, delete) A signed-in user with auth.uid 'user123' accessing their own statistics under '/users/user123/playerStatistics/...'.
-       * @deny (get, list, create, update, delete) Any user trying to access another user's statistics.
-       * @principle Enforces document ownership for all operations, inherited from the parent path.
+       * @allow (read) Any signed-in user for leaderboard functionality.
+       * @allow (write) Only the owner of the statistics.
+       * @principle Enforces public read for rankings while restricting writes to the user.
        */
       match /playerStatistics/{playerStatisticId} {
-        allow read, write: if isOwner(userId);
+        allow read: if isSignedIn();
+        allow write: if isOwner(userId);
       }
     }
+
+    /**
+     * @description Publicly readable collection of all player statistics for building the leaderboard.
+     * @path /playerStatistics/{statisticId}
+     * @allow (read) Any signed-in user can read the statistics for the leaderboard.
+     * @deny (write) Direct writes are denied; this collection is managed by backend logic.
+     */
+     match /playerStatistics/{statisticId} {
+        allow read: if isSignedIn();
+        allow write: if false; // Should be managed by a function or specific user role
+     }
   }
 }
