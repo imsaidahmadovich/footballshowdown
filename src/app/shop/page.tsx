@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage, useTheme } from '@/context/language-context';
 import { withAuth } from '@/components/auth/with-auth';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useCollection, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { collection, doc, updateDoc, arrayUnion, increment, setDoc } from 'firebase/firestore';
 import type { PlayerStatistic } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
@@ -107,10 +108,17 @@ function ShopPage() {
             updates.purchasedClues = increment(item.amount || 0);
         }
 
-        await updateDoc(statRef, updates);
-
-        toast({
-            title: t('shop.purchaseSuccess'),
+        updateDoc(statRef, updates).then(() => {
+            toast({
+                title: t('shop.purchaseSuccess'),
+            });
+        }).catch(async (error) => {
+             const permissionError = new FirestorePermissionError({
+                path: statRef.path,
+                operation: 'update',
+                requestResourceData: updates
+            });
+            errorEmitter.emit('permission-error', permissionError);
         });
     };
 
@@ -120,11 +128,19 @@ function ShopPage() {
         if(item.type === 'theme') {
             setTheme(item.id);
         } else if (item.type === 'avatar' && item.imageUrl) {
-            await updateDoc(userQuery, {
+            updateDoc(userQuery, {
                 photoURL: item.imageUrl
-            });
-             toast({
-                title: 'Profile picture updated!',
+            }).then(() => {
+                 toast({
+                    title: 'Profile picture updated!',
+                });
+            }).catch(async (error) => {
+                const permissionError = new FirestorePermissionError({
+                    path: userQuery.path,
+                    operation: 'update',
+                    requestResourceData: { photoURL: item.imageUrl }
+                });
+                errorEmitter.emit('permission-error', permissionError);
             });
         }
     };

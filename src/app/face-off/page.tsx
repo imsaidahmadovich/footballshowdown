@@ -21,7 +21,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 import { footballers, getRandomFootballer, type Footballer, type PlayerStatistic } from '@/lib/data';
 import { withAuth } from '@/components/auth/with-auth';
-import { useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { useLanguage } from '@/context/language-context';
 import { doc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
 
@@ -98,31 +98,34 @@ function FaceOffPage() {
     setGameStage('playing');
 
     if (user && firestore && playerStatDocRef) {
-      try {
-        await runTransaction(firestore, async (transaction) => {
-            const statDoc = await transaction.get(playerStatDocRef);
-            if (!statDoc.exists()) {
-                transaction.set(playerStatDocRef, {
-                    userId: user.uid,
-                    displayName: user.displayName,
-                    photoURL: user.photoURL,
-                    statDetectiveGamesPlayed: 0,
-                    statDetectiveGamesWon: 0,
-                    footballerFaceoffGamesPlayed: 1,
-                    footballerFaceoffGamesWon: 0,
-                    clubGuessrGamesPlayed: 0,
-                    clubGuessrGamesWon: 0,
-                    coins: 0,
-                });
-            } else {
-                transaction.update(playerStatDocRef, {
-                    footballerFaceoffGamesPlayed: increment(1)
-                });
-            }
-        });
-      } catch (e) {
-        console.error("Transaction failed: ", e);
-      }
+      runTransaction(firestore, async (transaction) => {
+          const statDoc = await transaction.get(playerStatDocRef);
+          const initialData = {
+              userId: user.uid,
+              displayName: user.displayName,
+              photoURL: user.photoURL,
+              statDetectiveGamesPlayed: 0,
+              statDetectiveGamesWon: 0,
+              footballerFaceoffGamesPlayed: 1,
+              footballerFaceoffGamesWon: 0,
+              clubGuessrGamesPlayed: 0,
+              clubGuessrGamesWon: 0,
+              coins: 0,
+          };
+          if (!statDoc.exists()) {
+              transaction.set(playerStatDocRef, initialData);
+          } else {
+              transaction.update(playerStatDocRef, {
+                  footballerFaceoffGamesPlayed: increment(1)
+              });
+          }
+      }).catch(async (error) => {
+            const permissionError = new FirestorePermissionError({
+                path: playerStatDocRef.path,
+                operation: 'write',
+            });
+            errorEmitter.emit('permission-error', permissionError);
+      });
     }
   };
 
@@ -173,19 +176,25 @@ function FaceOffPage() {
         // Game finished
         setGameStage('finished');
         if (user && firestore && playerStatDocRef && newUserScore > newRivalScore) {
-          try {
-             runTransaction(firestore, async (transaction) => {
-                const statDoc = await transaction.get(playerStatDocRef);
-                if (statDoc.exists()) {
-                     transaction.update(playerStatDocRef, {
-                        footballerFaceoffGamesWon: increment(1),
-                        coins: increment(25),
-                     });
-                }
-             });
-          } catch(e) {
-            console.error("Game win transaction failed: ", e);
-          }
+           runTransaction(firestore, async (transaction) => {
+              const statDoc = await transaction.get(playerStatDocRef);
+              if (statDoc.exists()) {
+                   transaction.update(playerStatDocRef, {
+                      footballerFaceoffGamesWon: increment(1),
+                      coins: increment(25),
+                   });
+              }
+           }).catch(async (error) => {
+                const permissionError = new FirestorePermissionError({
+                    path: playerStatDocRef.path,
+                    operation: 'update',
+                    requestResourceData: {
+                      footballerFaceoffGamesWon: increment(1),
+                      coins: increment(25),
+                    }
+                });
+                errorEmitter.emit('permission-error', permissionError);
+           });
         }
       }
       setIsSubmitting(false);

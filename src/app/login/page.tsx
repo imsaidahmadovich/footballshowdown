@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -16,7 +17,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { AppLogo } from '@/components/icons';
-import { useAuth, useFirestore, useUser } from '@/firebase';
+import { useAuth, useFirestore, useUser, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 
@@ -43,17 +44,26 @@ export default function LoginPage() {
 
       // Create a user document in Firestore
       const userRef = doc(firestore, 'users', user.uid);
-      await setDoc(
+      const userData = {
+        id: user.uid,
+        displayName: user.displayName,
+        email: user.email,
+        photoURL: user.photoURL,
+        creationTimestamp: serverTimestamp(),
+      };
+      
+      setDoc(
         userRef,
-        {
-          id: user.uid,
-          displayName: user.displayName,
-          email: user.email,
-          photoURL: user.photoURL,
-          creationTimestamp: serverTimestamp(),
-        },
+        userData,
         { merge: true }
-      );
+      ).catch(async (error) => {
+        const permissionError = new FirestorePermissionError({
+            path: userRef.path,
+            operation: 'write',
+            requestResourceData: userData
+        });
+        errorEmitter.emit('permission-error', permissionError);
+      });
 
       router.replace('/');
     } catch (error) {

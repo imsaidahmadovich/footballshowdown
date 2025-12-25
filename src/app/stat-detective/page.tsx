@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
-import { useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { doc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
 
 
@@ -58,31 +58,34 @@ function StatDetectivePage() {
   const handleNewGameStatUpdate = async () => {
     if (!user || !firestore || !playerStatDocRef) return;
     
-    try {
-        await runTransaction(firestore, async (transaction) => {
-            const statDoc = await transaction.get(playerStatDocRef);
-            if (!statDoc.exists()) {
-                transaction.set(playerStatDocRef, {
-                    userId: user.uid,
-                    displayName: user.displayName,
-                    photoURL: user.photoURL,
-                    statDetectiveGamesPlayed: 1,
-                    statDetectiveGamesWon: 0,
-                    footballerFaceoffGamesPlayed: 0,
-                    footballerFaceoffGamesWon: 0,
-                    clubGuessrGamesPlayed: 0,
-                    clubGuessrGamesWon: 0,
-                    coins: 0,
-                });
-            } else {
-                transaction.update(playerStatDocRef, {
-                    statDetectiveGamesPlayed: increment(1)
-                });
-            }
+    runTransaction(firestore, async (transaction) => {
+        const statDoc = await transaction.get(playerStatDocRef);
+        const initialData = {
+            userId: user.uid,
+            displayName: user.displayName,
+            photoURL: user.photoURL,
+            statDetectiveGamesPlayed: 1,
+            statDetectiveGamesWon: 0,
+            footballerFaceoffGamesPlayed: 0,
+            footballerFaceoffGamesWon: 0,
+            clubGuessrGamesPlayed: 0,
+            clubGuessrGamesWon: 0,
+            coins: 0,
+        };
+        if (!statDoc.exists()) {
+            transaction.set(playerStatDocRef, initialData);
+        } else {
+            transaction.update(playerStatDocRef, {
+                statDetectiveGamesPlayed: increment(1)
+            });
+        }
+    }).catch(async (error) => {
+        const permissionError = new FirestorePermissionError({
+            path: playerStatDocRef.path,
+            operation: 'write',
         });
-    } catch (e) {
-        console.error("Transaction failed: ", e);
-    }
+        errorEmitter.emit('permission-error', permissionError);
+    });
  };
 
   const setupNewGame = () => {
@@ -154,29 +157,31 @@ function StatDetectivePage() {
   const handleCorrectGuess = async () => {
     if (!user || !firestore || !playerStatDocRef) return;
     
-    try {
-        await runTransaction(firestore, async (transaction) => {
-            const statDoc = await transaction.get(playerStatDocRef);
-             if (!statDoc.exists()) {
-                transaction.set(playerStatDocRef, {
-                    userId: user.uid,
-                    displayName: user.displayName,
-                    photoURL: user.photoURL,
-                    statDetectiveGamesPlayed: 1,
-                    statDetectiveGamesWon: 1,
-                    footballerFaceoffGamesPlayed: 0,
-                    footballerFaceoffGamesWon: 0,
-                    clubGuessrGamesPlayed: 0,
-                    clubGuessrGamesWon: 0,
-                    coins: 10,
-                });
-             } else {
-                transaction.update(playerStatDocRef, {
-                    statDetectiveGamesWon: increment(1),
-                    coins: increment(10)
-                });
-             }
-        });
+    runTransaction(firestore, async (transaction) => {
+        const statDoc = await transaction.get(playerStatDocRef);
+        const initialData = {
+            userId: user.uid,
+            displayName: user.displayName,
+            photoURL: user.photoURL,
+            statDetectiveGamesPlayed: 1,
+            statDetectiveGamesWon: 1,
+            footballerFaceoffGamesPlayed: 0,
+            footballerFaceoffGamesWon: 0,
+            clubGuessrGamesPlayed: 0,
+            clubGuessrGamesWon: 0,
+            coins: 10,
+        };
+        const updateData = {
+            statDetectiveGamesWon: increment(1),
+            coins: increment(10)
+        };
+
+         if (!statDoc.exists()) {
+            transaction.set(playerStatDocRef, initialData);
+         } else {
+            transaction.update(playerStatDocRef, updateData);
+         }
+    }).then(() => {
         toast({
             title: t('stat.correctToast.title'),
             description: t('stat.correctToast.description', { playerName: footballer!.name }),
@@ -185,18 +190,22 @@ function StatDetectivePage() {
             title: t('stat.coinsAdded'),
             description: '',
         });
-    } catch(e) {
-        console.error("Correct guess transaction failed: ", e);
+    }).catch(async (error) => {
+        const permissionError = new FirestorePermissionError({
+            path: playerStatDocRef.path,
+            operation: 'write',
+        });
+        errorEmitter.emit('permission-error', permissionError);
          toast({
             variant: "destructive",
             title: "Error",
             description: "Could not update your stats.",
         });
-    }
+    });
   }
 
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
+  const onSubmit = (values: z.infer<typeof formSchema>>) => {
     if (!footballer) return;
     const currentGuesses = [...guesses, values.guess];
     setGuesses(currentGuesses);
