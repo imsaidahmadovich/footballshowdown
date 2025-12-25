@@ -4,6 +4,19 @@ export type Stat = {
     icon: React.ComponentType<{ className?: string }>;
 };
 
+export type PlayerStatistic = {
+  id: string;
+  userId: string;
+  silhouetteSoccerGamesPlayed?: number;
+  silhouetteSoccerGamesWon?: number;
+  statDetectiveGamesPlayed?: number;
+  statDetectiveGamesWon?: number;
+  footballerFaceoffGamesPlayed?: number;
+  footballerFaceoffGamesWon?: number;
+  totalScore?: number;
+};
+
+
 export type Footballer = {
   id: number;
   name: string;

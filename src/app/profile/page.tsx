@@ -18,29 +18,52 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { ArrowLeft, BarChart2, Award, Star, LogOut } from 'lucide-react';
+import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { withAuth } from '@/components/auth/with-auth';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
+import { collection } from 'firebase/firestore';
+import type { PlayerStatistic } from '@/lib/data';
 
-const userStats = [
-  { name: 'Total Wins', value: '128', icon: Award },
-  { name: 'Win Rate', value: '62%', icon: BarChart2 },
-  { name: 'Current Rank', value: '#1,204', icon: Star },
-];
+const calculateWinRate = (stats: PlayerStatistic | null) => {
+  if (!stats) return '0%';
+  const totalPlayed =
+    (stats.silhouetteSoccerGamesPlayed || 0) +
+    (stats.statDetectiveGamesPlayed || 0) +
+    (stats.footballerFaceoffGamesPlayed || 0);
+  const totalWins =
+    (stats.silhouetteSoccerGamesWon || 0) +
+    (stats.statDetectiveGamesWon || 0) +
+    (stats.footballerFaceoffGamesWon || 0);
+  if (totalPlayed === 0) return '0%';
+  return `${Math.round((totalWins / totalPlayed) * 100)}%`;
+};
 
-const performanceData = [
-  { name: 'Silhouette', wins: 40 },
-  { name: 'Stat Detective', wins: 65 },
-  { name: 'Face-off', wins: 23 },
-];
+const getTotalWins = (stats: PlayerStatistic | null) => {
+  if (!stats) return '0';
+  return (
+    (stats.silhouetteSoccerGamesWon || 0) +
+    (stats.statDetectiveGamesWon || 0) +
+    (stats.footballerFaceoffGamesWon || 0)
+  ).toString();
+};
 
 function ProfilePage() {
   const { user } = useUser();
   const auth = useAuth();
+  const firestore = useFirestore();
   const router = useRouter();
+
+  const playerStatsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return collection(firestore, 'users', user.uid, 'playerStatistics');
+  }, [firestore, user]);
+
+  const { data: playerStats, isLoading: isStatsLoading } = useCollection<PlayerStatistic>(playerStatsQuery);
+
+  const userStat = playerStats?.[0] ?? null;
 
   const handleSignOut = async () => {
     await signOut(auth);
@@ -54,7 +77,18 @@ function ProfilePage() {
     }
     return '';
   };
+  
+  const userStats = [
+    { name: 'Total Wins', value: getTotalWins(userStat), icon: Award },
+    { name: 'Win Rate', value: calculateWinRate(userStat), icon: BarChart2 },
+    { name: 'Total Score', value: userStat?.totalScore?.toString() ?? '0', icon: Star },
+  ];
 
+  const performanceData = [
+    { name: 'Silhouette', wins: userStat?.silhouetteSoccerGamesWon || 0 },
+    { name: 'Stat Detective', wins: userStat?.statDetectiveGamesWon || 0 },
+    { name: 'Face-off', wins: userStat?.footballerFaceoffGamesWon || 0 },
+  ];
 
   return (
     <div className="flex h-full flex-col bg-background">
@@ -88,46 +122,50 @@ function ProfilePage() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-3 gap-4">
-          {userStats.map((stat) => (
-            <Card key={stat.name} className="text-center">
-              <CardHeader className="p-4">
-                <stat.icon className="mx-auto h-6 w-6 text-primary" />
-              </CardHeader>
-              <CardContent className="p-4 pt-0">
-                <p className="text-xl font-bold">{stat.value}</p>
-                <p className="text-xs text-muted-foreground">{stat.name}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        {isStatsLoading ? <Loader2 className="mx-auto my-8 h-8 w-8 animate-spin text-primary" /> : (
+        <>
+          <div className="mt-8 grid grid-cols-3 gap-4">
+            {userStats.map((stat) => (
+              <Card key={stat.name} className="text-center">
+                <CardHeader className="p-4">
+                  <stat.icon className="mx-auto h-6 w-6 text-primary" />
+                </CardHeader>
+                <CardContent className="p-4 pt-0">
+                  <p className="text-xl font-bold">{stat.value}</p>
+                  <p className="text-xs text-muted-foreground">{stat.name}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
 
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle className="font-headline">Performance</CardTitle>
-            <CardDescription>Your wins per game mode</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[250px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={performanceData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
-                  <XAxis dataKey="name" stroke="hsl(var(--foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis stroke="hsl(var(--foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    cursor={{ fill: 'hsl(var(--muted))' }}
-                    contentStyle={{
-                      backgroundColor: 'hsl(var(--card))',
-                      borderColor: 'hsl(var(--border))',
-                      borderRadius: 'var(--radius)',
-                    }}
-                  />
-                  <Bar dataKey="wins" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </CardContent>
-        </Card>
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle className="font-headline">Performance</CardTitle>
+              <CardDescription>Your wins per game mode</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="h-[250px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={performanceData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
+                    <XAxis dataKey="name" stroke="hsl(var(--foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis stroke="hsl(var(--foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                    <Tooltip
+                      cursor={{ fill: 'hsl(var(--muted))' }}
+                      contentStyle={{
+                        backgroundColor: 'hsl(var(--card))',
+                        borderColor: 'hsl(var(--border))',
+                        borderRadius: 'var(--radius)',
+                      }}
+                    />
+                    <Bar dataKey="wins" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+        </>
+        )}
       </main>
     </div>
   );
