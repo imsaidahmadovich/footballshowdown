@@ -99,12 +99,12 @@ function FaceOffPage() {
                     userId: user.uid,
                     displayName: user.displayName,
                     photoURL: user.photoURL,
-                    silhouetteSoccerGamesPlayed: 0,
-                    silhouetteSoccerGamesWon: 0,
                     statDetectiveGamesPlayed: 0,
                     statDetectiveGamesWon: 0,
                     footballerFaceoffGamesPlayed: 1,
                     footballerFaceoffGamesWon: 0,
+                    clubGuessrGamesPlayed: 0,
+                    clubGuessrGamesWon: 0,
                     coins: 0,
                 });
             } else {
@@ -187,7 +187,7 @@ function FaceOffPage() {
   const player2Avatar = PlaceHolderImages.find((img) => img.id === 'avatar-2');
   const currentFootballer = questions[currentQuestionIndex];
   const questionImage = currentFootballer
-    ? PlaceHolderImages.find((img) => img.id === currentFootballer.silhouetteImageUrlId)
+    ? PlaceHolderImages.find((img) => img.id === currentFootballer.portraitImageUrlId)
     : null;
 
   if (gameStage === 'starting') {
@@ -283,10 +283,10 @@ function FaceOffPage() {
                   <div className="relative aspect-[4/3] w-full bg-muted">
                      <Image
                       src={questionImage.imageUrl}
-                      alt="Silhouette of a footballer"
+                      alt="Portrait of a footballer"
                       data-ai-hint={questionImage.imageHint}
                       fill
-                      className="object-contain brightness-0 contrast-125"
+                      className="object-contain"
                     />
                   </div>
                 ) : (

@@ -1,0 +1,171 @@
+
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Pixel Soccer Showdown app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity. Matches Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL of the user's profile photo, obtained from google sign in.",
+          "format": "uri"
+        },
+        "creationTimestamp": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "displayName",
+        "creationTimestamp"
+      ]
+    },
+    "PlayerStatistic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PlayerStatistic",
+      "type": "object",
+      "description": "Represents a user's statistics and progress within the game.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PlayerStatistic entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 PlayerStatistic)"
+        },
+        "clubGuessrGamesPlayed": {
+          "type": "number",
+          "description": "Number of Club Guessr games played by the user."
+        },
+        "clubGuessrGamesWon": {
+          "type": "number",
+          "description": "Number of Club Guessr games won by the user."
+        },
+        "statDetectiveGamesPlayed": {
+          "type": "number",
+          "description": "Number of stat detective games played by the user."
+        },
+        "statDetectiveGamesWon": {
+          "type": "number",
+          "description": "Number of stat detective games won by the user."
+        },
+        "footballerFaceoffGamesPlayed": {
+          "type": "number",
+          "description": "Number of footballer face-off games played by the user."
+        },
+        "footballerFaceoffGamesWon": {
+          "type": "number",
+          "description": "Number of footballer face-off games won by the user."
+        },
+        "coins": {
+          "type": "number",
+          "description": "The user's total coins earned from winning games."
+        },
+        "purchasedThemes": {
+            "type": "array",
+            "description": "An array of theme IDs that the user has purchased.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "purchasedAvatars": {
+            "type": "array",
+            "description": "An array of avatar image URLs that the user has purchased.",
+            "items": {
+                "type": "string",
+                "format": "uri"
+            }
+        },
+        "purchasedClues": {
+            "type": "number",
+            "description": "The number of clues the user has purchased and has available."
+        }
+      },
+      "required": [
+        "id",
+        "userId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. Publicly readable for leaderboards, but only the authenticated user can modify their own profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/playerStatistics/{playerStatisticId}",
+        "definition": {
+          "entityName": "PlayerStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/PlayerStatistic"
+          },
+          "description": "Stores player statistics related to a specific user. Publicly readable for leaderboards, but only the owning user can write to their statistics.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "playerStatisticId",
+              "description": "The unique identifier of the statistic document."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/playerStatistics/{playerStatisticId}",
+        "definition": {
+          "entityName": "PlayerStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/PlayerStatistic"
+          },
+          "description": "A denormalized, top-level collection of all player statistics, optimized for efficient querying of leaderboards. This collection is publicly readable by all authenticated users but should only be written to via trusted server-side logic to ensure data consistency and prevent tampering. The `userId` field links back to the user's main profile.",
+          "params": [
+            {
+              "name": "playerStatisticId",
+              "description": "The unique identifier of the statistic document, often matching the `userId`."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore data structure is designed to support the Pixel Soccer Showdown app, focusing on user authentication, player statistics, and a scalable leaderboard. The structure prioritizes Authorization Independence and supports the required Queryability, Atomicity, and Predictability (QAPs). \n\n**Authorization & Access:**\n\n*   **User Data (`/users/{userId}`):** User profiles are publicly readable to fetch display names and avatars for the leaderboard. However, write access is strictly limited to the user themselves (`isOwner(userId)`), ensuring data privacy and integrity.\n*   **Statistics (`/users/{userId}/playerStatistics`):** A user's own stats are nested under their profile. This maintains a clear ownership structure. Like user profiles, these are publicly readable for direct lookups if needed, but only the owner can write to them.\n*   **Leaderboard Collection (`/playerStatistics`):** A denormalized, top-level collection `playerStatistics` has been added specifically for the leaderboard. This is crucial for performance and security. It allows for efficient, indexed queries (`orderBy('coins').limit(10)`) without needing to scan all user documents. This collection is publicly readable by any authenticated user but is not directly writable by clients, preventing cheating. Data in this collection would ideally be updated via a Cloud Function that triggers when a user's stats in `/users/{userId}/playerStatistics` change, ensuring consistency.\n\n**QAPs (Rules are not Filters):**\n\n*   The top-level `playerStatistics` collection is designed for secure `list` operations. Security rules can allow any signed-in user to `read` this collection, and the queries for the top 10 players are efficient and don't require filtering sensitive data.\n\n**Invariants:**\n\n*   Ownership is enforced by the path for all write operations. The denormalized `playerStatistics` collection relies on trusted server logic (to be implemented, e.g., Cloud Functions) to maintain its integrity based on the primary data in `/users/{userId}/playerStatistics`."
+  }
+}

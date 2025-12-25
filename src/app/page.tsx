@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AppLogo } from '@/components/icons';
-import { Image, List, Swords } from 'lucide-react';
+import { HelpCircle, List, Swords } from 'lucide-react';
 import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
@@ -16,10 +16,10 @@ export default function Home() {
 
   const gameModes = [
     {
-      title: t('game.silhouette-soccer.title'),
-      description: t('game.silhouette-soccer.description'),
-      href: '/silhouette-soccer',
-      icon: <Image className="size-8 text-primary" />,
+      title: t('game.club-guessr.title'),
+      description: t('game.club-guessr.description'),
+      href: '/club-guessr',
+      icon: <HelpCircle className="size-8 text-primary" />,
     },
     {
       title: t('game.stat-detective.title'),

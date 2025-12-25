@@ -38,11 +38,11 @@ import { useLanguage } from '@/context/language-context';
 const calculateWinRate = (stats: PlayerStatistic | null) => {
   if (!stats) return '0%';
   const totalPlayed =
-    (stats.silhouetteSoccerGamesPlayed || 0) +
+    (stats.clubGuessrGamesPlayed || 0) +
     (stats.statDetectiveGamesPlayed || 0) +
     (stats.footballerFaceoffGamesPlayed || 0);
   const totalWins =
-    (stats.silhouetteSoccerGamesWon || 0) +
+    (stats.clubGuessrGamesWon || 0) +
     (stats.statDetectiveGamesWon || 0) +
     (stats.footballerFaceoffGamesWon || 0);
   if (totalPlayed === 0) return '0%';
@@ -52,7 +52,7 @@ const calculateWinRate = (stats: PlayerStatistic | null) => {
 const getTotalWins = (stats: PlayerStatistic | null) => {
   if (!stats) return '0';
   return (
-    (stats.silhouetteSoccerGamesWon || 0) +
+    (stats.clubGuessrGamesWon || 0) +
     (stats.statDetectiveGamesWon || 0) +
     (stats.footballerFaceoffGamesWon || 0)
   ).toString();
@@ -96,7 +96,7 @@ function ProfilePage() {
   ];
 
   const performanceData = [
-    { name: t('game.silhouette-soccer.title'), wins: userStat?.silhouetteSoccerGamesWon || 0 },
+    { name: t('game.club-guessr.title'), wins: userStat?.clubGuessrGamesWon || 0 },
     { name: t('game.stat-detective.title'), wins: userStat?.statDetectiveGamesWon || 0 },
     { name: t('game.face-off.title'), wins: userStat?.footballerFaceoffGamesWon || 0 },
   ];

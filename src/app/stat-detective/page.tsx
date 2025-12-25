@@ -60,12 +60,12 @@ function StatDetectivePage() {
                     userId: user.uid,
                     displayName: user.displayName,
                     photoURL: user.photoURL,
-                    silhouetteSoccerGamesPlayed: 0,
-                    silhouetteSoccerGamesWon: 0,
                     statDetectiveGamesPlayed: 1,
                     statDetectiveGamesWon: 0,
                     footballerFaceoffGamesPlayed: 0,
                     footballerFaceoffGamesWon: 0,
+                    clubGuessrGamesPlayed: 0,
+                    clubGuessrGamesWon: 0,
                     coins: 0,
                 });
             } else {
