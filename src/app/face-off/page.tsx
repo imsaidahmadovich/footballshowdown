@@ -20,19 +20,23 @@ import { cn } from '@/lib/utils';
 import { footballers } from '@/lib/data';
 import { withAuth } from '@/components/auth/with-auth';
 import { useUser } from '@/firebase';
+import { useLanguage } from '@/context/language-context';
 
-const PlayerCard = ({ name, score, avatarUrl, isUser, avatarHint }: { name: string; score: number; avatarUrl: string; isUser?: boolean; avatarHint?: string; }) => (
-  <div className={cn("flex items-center gap-3", isUser ? "flex-row-reverse" : "")}>
-    <Avatar>
-      <AvatarImage src={avatarUrl} data-ai-hint={avatarHint} />
-      <AvatarFallback>{name.charAt(0)}</AvatarFallback>
-    </Avatar>
-    <div className={cn("flex flex-col", isUser ? "text-right" : "text-left")}>
-      <p className="font-bold">{name}</p>
-      <p className="text-sm text-muted-foreground">Score: {score}</p>
+const PlayerCard = ({ name, score, avatarUrl, isUser, avatarHint }: { name: string; score: number; avatarUrl: string; isUser?: boolean; avatarHint?: string; }) => {
+  const { t } = useLanguage();
+  return (
+    <div className={cn("flex items-center gap-3", isUser ? "flex-row-reverse" : "")}>
+      <Avatar>
+        <AvatarImage src={avatarUrl} data-ai-hint={avatarHint} />
+        <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+      </Avatar>
+      <div className={cn("flex flex-col", isUser ? "text-right" : "text-left")}>
+        <p className="font-bold">{name}</p>
+        <p className="text-sm text-muted-foreground">{t('faceOff.score')}: {score}</p>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 function FaceOffPage() {
   const { user } = useUser();
@@ -40,13 +44,15 @@ function FaceOffPage() {
   const [messages, setMessages] = useState([
     { text: 'Match starting! First question in 3...', by: 'system' },
   ]);
+  const { t } = useLanguage();
 
   useEffect(() => {
+    setMessages([{ text: t('faceOff.matchStarting'), by: 'system' }])
     const timer = setInterval(() => {
       setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 150);
     return () => clearInterval(timer);
-  }, []);
+  }, [t]);
 
   const player1Avatar = user?.photoURL;
   const player2Avatar = PlaceHolderImages.find((img) => img.id === 'avatar-2');
@@ -61,14 +67,14 @@ function FaceOffPage() {
             <span className="sr-only">Back</span>
           </Link>
         </Button>
-        <h1 className="font-headline text-xl font-bold">Footballer Face-off</h1>
+        <h1 className="font-headline text-xl font-bold">{t('faceOff.title')}</h1>
       </header>
 
       <main className="flex flex-1 flex-col overflow-hidden">
         <div className="p-4">
           <div className="flex items-center justify-between">
             <PlayerCard name={user?.displayName || 'You'} score={120} avatarUrl={player1Avatar || ''} isUser />
-            <p className="font-headline text-2xl text-muted-foreground">VS</p>
+            <p className="font-headline text-2xl text-muted-foreground">{t('faceOff.vs')}</p>
             <PlayerCard name="RivalPlayer" score={100} avatarUrl={player2Avatar?.imageUrl || ''} avatarHint={player2Avatar?.imageHint} />
           </div>
           <Progress value={timeLeft} className="mt-4 h-2" />
@@ -77,7 +83,7 @@ function FaceOffPage() {
         <div className="flex-1 overflow-y-auto p-4">
             <Card className="overflow-hidden">
                 <CardHeader>
-                    <CardTitle className="font-headline text-center">Who is this?</CardTitle>
+                    <CardTitle className="font-headline text-center">{t('faceOff.whoIsThis')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     {questionImage ? (
@@ -100,7 +106,7 @@ function FaceOffPage() {
           <div className="flex items-center gap-2">
             <Input
               type="text"
-              placeholder="Type your guess..."
+              placeholder={t('faceOff.guessPlaceholder')}
               className="flex-1"
             />
             <Button type="submit" size="icon" className="shrink-0 bg-accent hover:bg-accent/90">

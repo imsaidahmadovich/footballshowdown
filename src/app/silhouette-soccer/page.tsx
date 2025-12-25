@@ -27,6 +27,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { getSmartClueAction } from '@/app/actions';
 import type { SmartClueOutput } from '@/ai/flows/smart-clue-generation';
 import { withAuth } from '@/components/auth/with-auth';
+import { useLanguage } from '@/context/language-context';
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
@@ -39,6 +40,7 @@ function SilhouetteSoccerPage() {
   const [clueLevel, setClueLevel] = useState(1);
   const [isClueLoading, startClueTransition] = useTransition();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   useEffect(() => {
     setFootballer(getRandomFootballer());
@@ -61,15 +63,15 @@ function SilhouetteSoccerPage() {
     if (values.guess.toLowerCase() === footballer?.name.toLowerCase()) {
       setIsCorrect(true);
       toast({
-        title: 'Correct!',
-        description: `You guessed ${footballer.name}!`,
+        title: t('silhouette.correctToast.title'),
+        description: t('silhouette.correctToast.description', { playerName: footballer.name }),
       });
     } else {
       setIsCorrect(false);
       toast({
         variant: 'destructive',
-        title: 'Incorrect!',
-        description: 'That\'s not the right player. Try again!',
+        title: t('silhouette.incorrectToast.title'),
+        description: t('silhouette.incorrectToast.description'),
       });
     }
   };
@@ -107,7 +109,7 @@ function SilhouetteSoccerPage() {
             <span className="sr-only">Back</span>
           </Link>
         </Button>
-        <h1 className="font-headline text-xl font-bold">Silhouette Soccer</h1>
+        <h1 className="font-headline text-xl font-bold">{t('silhouette.title')}</h1>
       </header>
 
       <main className="flex-1 overflow-y-auto p-4">
@@ -132,15 +134,15 @@ function SilhouetteSoccerPage() {
                 name="guess"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="sr-only">Your Guess</FormLabel>
+                    <FormLabel className="sr-only">{t('silhouette.guessPlaceholder')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Who is this?" {...field} className="text-center text-lg h-12" />
+                      <Input placeholder={t('silhouette.guessPlaceholder')} {...field} className="text-center text-lg h-12" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" size="lg">Submit Guess</Button>
+              <Button type="submit" className="w-full" size="lg">{t('silhouette.submitGuess')}</Button>
             </form>
           </Form>
         )}
@@ -150,14 +152,14 @@ function SilhouetteSoccerPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">
-                  {isCorrect ? 'You got it!' : 'Nice try!'}
+                  {isCorrect ? t('silhouette.youGotIt') : t('silhouette.niceTry')}
                 </CardTitle>
                 <CardDescription>
-                  The player was {footballer.name}
+                  {t('silhouette.playerWas', { playerName: footballer.name })}
                 </CardDescription>
               </CardHeader>
               <CardFooter>
-                 <Button onClick={handleNextPlayer} className="w-full" size="lg">Next Player</Button>
+                 <Button onClick={handleNextPlayer} className="w-full" size="lg">{t('silhouette.nextPlayer')}</Button>
               </CardFooter>
             </Card>
           </div>
@@ -175,13 +177,13 @@ function SilhouetteSoccerPage() {
             ) : (
               <Lightbulb className="mr-2 h-4 w-4" />
             )}
-            Get a Clue (Level {clueLevel})
+            {t('silhouette.getClue', { clueLevel })}
           </Button>
 
           {clue && (
             <Alert className="bg-accent/5 border-accent/20">
               <Lightbulb className="h-4 w-4 text-accent" />
-              <AlertTitle className="text-accent font-headline">Smart Clue</AlertTitle>
+              <AlertTitle className="text-accent font-headline">{t('clue.smartClue')}</AlertTitle>
               <AlertDescription>
                 {clue.isVisualClue && clue.visualClueDataUri ? (
                   <Image

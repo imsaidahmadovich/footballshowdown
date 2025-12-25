@@ -3,8 +3,6 @@
 import {
   GoogleAuthProvider,
   signInWithPopup,
-  onAuthStateChanged,
-  User,
 } from 'firebase/auth';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
@@ -20,6 +18,7 @@ import {
 import { AppLogo } from '@/components/icons';
 import { useAuth, useFirestore, useUser } from '@/firebase';
 import { Loader2 } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -27,6 +26,7 @@ export default function LoginPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
   const [isSigningIn, setIsSigningIn] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -75,9 +75,9 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <AppLogo className="mx-auto mb-4 h-16 w-16" />
-          <CardTitle className="font-headline text-3xl">Welcome Back!</CardTitle>
+          <CardTitle className="font-headline text-3xl">{t('login.welcome')}</CardTitle>
           <CardDescription>
-            Sign in to continue your soccer journey.
+            {t('login.signInMessage')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -90,7 +90,7 @@ export default function LoginPage() {
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               // You might want to add a Google icon here
-              'Sign In with Google'
+              t('login.signInButton')
             )}
           </Button>
         </CardContent>

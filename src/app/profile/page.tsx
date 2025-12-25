@@ -10,6 +10,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
   BarChart,
   Bar,
   XAxis,
@@ -18,7 +25,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2 } from 'lucide-react';
+import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings } from 'lucide-react';
 import Link from 'next/link';
 import { withAuth } from '@/components/auth/with-auth';
 import { useAuth, useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
@@ -26,6 +33,7 @@ import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { collection } from 'firebase/firestore';
 import type { PlayerStatistic } from '@/lib/data';
+import { useLanguage } from '@/context/language-context';
 
 const calculateWinRate = (stats: PlayerStatistic | null) => {
   if (!stats) return '0%';
@@ -55,6 +63,8 @@ function ProfilePage() {
   const auth = useAuth();
   const firestore = useFirestore();
   const router = useRouter();
+  const { t, language, setLanguage } = useLanguage();
+
 
   const playerStatsQuery = useMemoFirebase(() => {
     if (!user) return null;
@@ -73,21 +83,21 @@ function ProfilePage() {
   const getJoinDate = () => {
     if (user?.metadata.creationTime) {
       const date = new Date(user.metadata.creationTime);
-      return `Joined ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`;
+      return `${t('profile.joined')} ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`;
     }
     return '';
   };
   
   const userStats = [
-    { name: 'Total Wins', value: getTotalWins(userStat), icon: Award },
-    { name: 'Win Rate', value: calculateWinRate(userStat), icon: BarChart2 },
-    { name: 'Total Score', value: userStat?.totalScore?.toString() ?? '0', icon: Star },
+    { name: t('profile.totalWins'), value: getTotalWins(userStat), icon: Award },
+    { name: t('profile.winRate'), value: calculateWinRate(userStat), icon: BarChart2 },
+    { name: t('profile.totalScore'), value: userStat?.totalScore?.toString() ?? '0', icon: Star },
   ];
 
   const performanceData = [
-    { name: 'Silhouette', wins: userStat?.silhouetteSoccerGamesWon || 0 },
-    { name: 'Stat Detective', wins: userStat?.statDetectiveGamesWon || 0 },
-    { name: 'Face-off', wins: userStat?.footballerFaceoffGamesWon || 0 },
+    { name: t('game.silhouette-soccer.title'), wins: userStat?.silhouetteSoccerGamesWon || 0 },
+    { name: t('game.stat-detective.title'), wins: userStat?.statDetectiveGamesWon || 0 },
+    { name: t('game.face-off.title'), wins: userStat?.footballerFaceoffGamesWon || 0 },
   ];
 
   return (
@@ -100,11 +110,11 @@ function ProfilePage() {
               <span className="sr-only">Back</span>
             </Link>
           </Button>
-          <h1 className="font-headline text-xl font-bold">Your Profile</h1>
+          <h1 className="font-headline text-xl font-bold">{t('profile.title')}</h1>
         </div>
-        <Button variant="ghost" size="icon" onClick={handleSignOut}>
+        <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label={t('profile.signOut')}>
           <LogOut />
-          <span className="sr-only">Sign Out</span>
+          <span className="sr-only">{t('profile.signOut')}</span>
         </Button>
       </header>
       <main className="flex-1 overflow-y-auto p-4 md:p-6">
@@ -140,8 +150,8 @@ function ProfilePage() {
 
           <Card className="mt-8">
             <CardHeader>
-              <CardTitle className="font-headline">Performance</CardTitle>
-              <CardDescription>Your wins per game mode</CardDescription>
+              <CardTitle className="font-headline">{t('profile.performance')}</CardTitle>
+              <CardDescription>{t('profile.winsPerGame')}</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[250px] w-full">
@@ -166,6 +176,30 @@ function ProfilePage() {
           </Card>
         </>
         )}
+
+        <Card className="mt-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 font-headline">
+                <Settings className="h-5 w-5" />
+                {t('profile.settings')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="grid gap-2">
+                    <label htmlFor="language-select" className="text-sm font-medium">{t('profile.language')}</label>
+                    <Select value={language} onValueChange={(value) => setLanguage(value as 'en' | 'ru' | 'uz')}>
+                    <SelectTrigger id="language-select" className="w-full">
+                        <SelectValue placeholder={t('profile.language')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="en">{t('lang.en')}</SelectItem>
+                        <SelectItem value="ru">{t('lang.ru')}</SelectItem>
+                        <SelectItem value="uz">{t('lang.uz')}</SelectItem>
+                    </SelectContent>
+                    </Select>
+                </div>
+            </CardContent>
+        </Card>
       </main>
     </div>
   );

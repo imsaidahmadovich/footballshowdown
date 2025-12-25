@@ -4,15 +4,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, Swords, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-const navItems = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/face-off', label: 'Face-off', icon: Swords },
-  { href: '/profile', label: 'Profile', icon: User },
-];
+import { useLanguage } from '@/context/language-context';
 
 export function BottomNav() {
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const navItems = [
+    { href: '/', label: t('bottomNav.home'), icon: Home },
+    { href: '/face-off', label: t('bottomNav.faceOff'), icon: Swords },
+    { href: '/profile', label: t('bottomNav.profile'), icon: User },
+  ];
 
   return (
     <nav className="mt-auto border-t bg-card/80 backdrop-blur-sm">

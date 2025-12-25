@@ -2,37 +2,38 @@
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/icons';
 import { Image, List, Swords } from 'lucide-react';
 import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-
-const gameModes = [
-  {
-    title: 'Silhouette Soccer',
-    description: 'Guess the player from just their shadow.',
-    href: '/silhouette-soccer',
-    icon: <Image className="size-8 text-primary" />,
-  },
-  {
-    title: 'Stat Detective',
-    description: 'Identify the footballer by their stats.',
-    href: '/stat-detective',
-    icon: <List className="size-8 text-primary" />,
-  },
-  {
-    title: 'Footballer Face-off',
-    description: 'Challenge others in a 1v1 showdown.',
-    href: '/face-off',
-    icon: <Swords className="size-8 text-primary" />,
-  },
-];
+import { useLanguage } from '@/context/language-context';
 
 export default function Home() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const { t } = useLanguage();
+
+  const gameModes = [
+    {
+      title: t('game.silhouette-soccer.title'),
+      description: t('game.silhouette-soccer.description'),
+      href: '/silhouette-soccer',
+      icon: <Image className="size-8 text-primary" />,
+    },
+    {
+      title: t('game.stat-detective.title'),
+      description: t('game.stat-detective.description'),
+      href: '/stat-detective',
+      icon: <List className="size-8 text-primary" />,
+    },
+    {
+      title: t('game.face-off.title'),
+      description: t('game.face-off.description'),
+      href: '/face-off',
+      icon: <Swords className="size-8 text-primary" />,
+    },
+  ];
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -45,10 +46,10 @@ export default function Home() {
       <header className="flex flex-col items-center justify-center p-8 text-center">
         <AppLogo className="mb-4 h-20 w-20" />
         <h1 className="font-headline text-4xl font-bold tracking-tighter">
-          Pixel Soccer Showdown
+          {t('app.title')}
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Choose your challenge and prove you're the ultimate fan!
+          {t('app.description')}
         </p>
       </header>
 
@@ -76,7 +77,7 @@ export default function Home() {
       </main>
 
       <footer className="p-4 text-center text-sm text-muted-foreground">
-        <p>Ready to climb the ranks?</p>
+        <p>{t('home.footer')}</p>
       </footer>
     </div>
   );

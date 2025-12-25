@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { MobileContainer } from '@/components/layout/mobile-container';
 import { FirebaseClientProvider } from '@/firebase';
+import { LanguageProvider } from '@/context/language-context';
 
 export const metadata: Metadata = {
   title: 'Pixel Soccer Showdown',
@@ -24,11 +25,13 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <main className="flex min-h-screen w-full flex-col items-center justify-center bg-muted/40 p-4">
-          <FirebaseClientProvider>
-            <MobileContainer>
-              {children}
-            </MobileContainer>
-          </FirebaseClientProvider>
+          <LanguageProvider>
+            <FirebaseClientProvider>
+              <MobileContainer>
+                {children}
+              </MobileContainer>
+            </FirebaseClientProvider>
+          </LanguageProvider>
         </main>
         <Toaster />
       </body>

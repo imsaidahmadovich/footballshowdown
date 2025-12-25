@@ -23,6 +23,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
+import { useLanguage } from '@/context/language-context';
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
@@ -40,6 +41,7 @@ function StatDetectivePage() {
   const [filteredFootballers, setFilteredFootballers] = useState<Footballer[]>([]);
   const [revealedStats, setRevealedStats] = useState<Stat[]>([]);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -114,14 +116,14 @@ function StatDetectivePage() {
     if (values.guess.toLowerCase() === footballer.name.toLowerCase()) {
       setIsCorrect(true);
       toast({
-        title: 'Correct!',
-        description: `You guessed ${footballer.name}!`,
+        title: t('stat.correctToast.title'),
+        description: t('stat.correctToast.description', { playerName: footballer.name }),
       });
     } else {
       toast({
         variant: 'destructive',
-        title: 'Incorrect!',
-        description: 'That\'s not the right player. Try again!',
+        title: t('stat.incorrectToast.title'),
+        description: t('stat.incorrectToast.description'),
       });
        if ((currentGuesses.length) % 1 === 0 && currentGuesses.length < MAX_ATTEMPTS) {
          revealNextStat();
@@ -158,6 +160,15 @@ function StatDetectivePage() {
   const isGameOver = attemptsLeft <= 0 || isCorrect;
   const portraitImage = PlaceHolderImages.find(p => p.id === footballer?.portraitImageUrlId);
 
+  const getStatLabel = (label: 'Height' | 'Weight' | 'Career Goals' | 'Club') => {
+    switch (label) {
+      case 'Height': return t('stat.height');
+      case 'Weight': return t('stat.weight');
+      case 'Career Goals': return t('stat.careerGoals');
+      case 'Club': return t('stat.club');
+    }
+  }
+
 
   if (!footballer) {
     return (
@@ -176,14 +187,14 @@ function StatDetectivePage() {
             <span className="sr-only">Back</span>
           </Link>
         </Button>
-        <h1 className="font-headline text-xl font-bold">Stat Detective</h1>
+        <h1 className="font-headline text-xl font-bold">{t('stat.title')}</h1>
       </header>
 
       <main className="flex-1 overflow-y-auto p-4">
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline text-center text-2xl">Who Am I?</CardTitle>
-            <CardDescription className="text-center">You have {attemptsLeft} {attemptsLeft === 1 ? 'attempt' : 'attempts'} left.</CardDescription>
+            <CardTitle className="font-headline text-center text-2xl">{t('stat.whoAmI')}</CardTitle>
+            <CardDescription className="text-center">{t('stat.attemptsLeft', { attemptsLeft, attempts: attemptsLeft })}</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4">
             <AnimatePresence>
@@ -197,7 +208,7 @@ function StatDetectivePage() {
                 <Card className="flex flex-col items-center justify-center p-4 text-center h-full">
                   <stat.icon className="h-6 w-6 text-primary" />
                   <p className="mt-2 text-lg font-bold">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground">{stat.label}</p>
+                  <p className="text-xs text-muted-foreground">{getStatLabel(stat.label)}</p>
                 </Card>
               </motion.div>
             ))}
@@ -218,9 +229,9 @@ function StatDetectivePage() {
                 name="guess"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="sr-only">Your Guess</FormLabel>
+                    <FormLabel className="sr-only">{t('stat.guessPlaceholder')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter player's name" {...field} className="text-center text-lg h-12" autoComplete="off" />
+                      <Input placeholder={t('stat.guessPlaceholder')} {...field} className="text-center text-lg h-12" autoComplete="off" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -243,7 +254,7 @@ function StatDetectivePage() {
                   </ScrollArea>
                 </Card>
               )}
-              <Button type="submit" className="w-full" size="lg">Submit Guess</Button>
+              <Button type="submit" className="w-full" size="lg">{t('stat.submitGuess')}</Button>
             </form>
           </Form>
         )}
@@ -258,10 +269,10 @@ function StatDetectivePage() {
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">
-                  {isCorrect ? 'You got it!' : 'Game Over!'}
+                  {isCorrect ? t('stat.youGotIt') : t('stat.gameOver')}
                 </CardTitle>
                 <CardDescription>
-                  The player was {footballer.name}
+                  {t('stat.playerWas', { playerName: footballer.name })}
                 </CardDescription>
               </CardHeader>
               {portraitImage && (
@@ -270,7 +281,7 @@ function StatDetectivePage() {
                 </CardContent>
               )}
               <CardFooter>
-                 <Button onClick={handleNextPlayer} className="w-full" size="lg">Play Again</Button>
+                 <Button onClick={handleNextPlayer} className="w-full" size="lg">{t('stat.playAgain')}</Button>
               </CardFooter>
             </Card>
           </motion.div>
@@ -281,7 +292,7 @@ function StatDetectivePage() {
            {guesses.length > 0 && (
             <Card>
                 <CardHeader className="pb-2">
-                    <CardTitle className="text-lg font-headline">Your Guesses</CardTitle>
+                    <CardTitle className="text-lg font-headline">{t('stat.yourGuesses')}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-2">
                     {guesses.map((g, i) => (
@@ -307,13 +318,13 @@ function StatDetectivePage() {
             ) : (
               <Lightbulb className="mr-2 h-4 w-4" />
             )}
-            Get a Clue (Level {clueLevel})
+            {t('stat.getClue', { clueLevel })}
           </Button>
 
           {clue && (
             <Alert className="bg-accent/5 border-accent/20">
               <Lightbulb className="h-4 w-4 text-accent" />
-              <AlertTitle className="text-accent font-headline">Smart Clue</AlertTitle>
+              <AlertTitle className="text-accent font-headline">{t('clue.smartClue')}</AlertTitle>
               <AlertDescription>
                 {clue.isVisualClue && clue.visualClueDataUri ? (
                   <Image
