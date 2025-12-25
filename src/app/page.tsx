@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { AppLogo } from '@/components/icons';
 import { HelpCircle, List, Swords } from 'lucide-react';
 import { useUser } from '@/firebase';
