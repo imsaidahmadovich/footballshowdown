@@ -168,7 +168,7 @@ function ShopPage() {
                              const isEquipped = theme === item.id;
 
                              return(
-                                <Card key={item.id} className={cn("flex flex-col sm:flex-row items-center justify-between p-4 gap-4", isEquipped && "border-primary")}>
+                                <Card key={item.id} className={cn("flex flex-col items-stretch text-center sm:flex-row sm:items-center sm:text-left justify-between p-4 gap-4", isEquipped && "border-primary")}>
                                      <div className="flex items-center gap-4">
                                         <div className={cn("p-3 rounded-lg", item.id === 'theme-golden-goal' ? 'bg-yellow-400/20' : 'bg-muted')}>
                                           <item.icon className={cn("h-8 w-8", item.id === 'theme-golden-goal' ? 'text-yellow-500' : 'text-primary')} />
@@ -182,26 +182,28 @@ function ShopPage() {
                                         </div>
                                     </div>
                                     
-                                    {isPurchased ? (
-                                        isEquipped ? (
-                                            <Button disabled variant="outline" className="w-full sm:w-auto">
-                                                <CheckCircle2 className="mr-2 h-4 w-4" />
-                                                {t('shop.equipped')}
-                                            </Button>
-                                        ) : (
-                                            <Button onClick={() => handleEquip(item)} className="w-full sm:w-auto">
-                                                {t('shop.equip')}
-                                            </Button>
-                                        )
-                                    ) : (
-                                        <Button 
-                                            onClick={() => handlePurchase(item)} 
-                                            disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
-                                            className="w-full sm:w-auto"
-                                        >
-                                            {t('shop.buy')}
-                                        </Button>
-                                    )}
+                                    <div className="shrink-0">
+                                      {isPurchased ? (
+                                          isEquipped ? (
+                                              <Button disabled variant="outline" className="w-full">
+                                                  <CheckCircle2 className="mr-2 h-4 w-4" />
+                                                  {t('shop.equipped')}
+                                              </Button>
+                                          ) : (
+                                              <Button onClick={() => handleEquip(item)} className="w-full">
+                                                  {t('shop.equip')}
+                                              </Button>
+                                          )
+                                      ) : (
+                                          <Button 
+                                              onClick={() => handlePurchase(item)} 
+                                              disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
+                                              className="w-full"
+                                          >
+                                              {t('shop.buy')}
+                                          </Button>
+                                      )}
+                                    </div>
                                 </Card>
                              )
                         })}
@@ -214,7 +216,7 @@ function ShopPage() {
                            <User className="h-6 w-6" /> {t('shop.avatars')}
                         </CardTitle>
                     </CardHeader>
-                    <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <CardContent className="grid grid-cols-2 gap-4">
                         {shopItems.filter(i => i.type === 'avatar').map((item) => {
                              const isPurchased = userStat?.purchasedAvatars?.includes(item.imageUrl!);
                              const isEquipped = user?.photoURL === item.imageUrl;
@@ -265,26 +267,28 @@ function ShopPage() {
                     <CardContent className="grid gap-4">
                         {shopItems.filter(i => i.type === 'consumable').map((item) => {
                              return(
-                                <Card key={item.id} className="flex flex-col sm:flex-row items-center justify-between p-4 gap-4">
+                                <Card key={item.id} className="flex flex-col items-stretch text-center sm:flex-row sm:items-center sm:text-left justify-between p-4 gap-4">
                                      <div className="flex items-center gap-4">
                                         <div className="p-3 rounded-lg bg-accent/10">
                                           <item.icon className="h-8 w-8 text-accent" />
                                         </div>
                                         <div>
                                             <p className="font-bold">{item.name}</p>
-                                            <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                                            <div className="flex items-center justify-center sm:justify-start gap-1 text-sm text-muted-foreground">
                                                 <Star className="h-4 w-4 text-yellow-500" />
                                                 <span>{item.price}</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <Button 
-                                        onClick={() => handlePurchase(item)} 
-                                        disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
-                                        className="w-full sm:w-auto"
-                                    >
-                                        {t('shop.buy')}
-                                    </Button>
+                                    <div className="shrink-0">
+                                      <Button 
+                                          onClick={() => handlePurchase(item)} 
+                                          disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
+                                          className="w-full"
+                                      >
+                                          {t('shop.buy')}
+                                      </Button>
+                                    </div>
                                 </Card>
                              )
                         })}
