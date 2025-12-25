@@ -266,9 +266,9 @@ function ShopPage() {
                         {shopItems.filter(i => i.type === 'consumable').map((item) => {
                              return(
                                 <Card key={item.id} className="flex flex-col sm:flex-row items-center justify-between p-4 gap-4">
-                                    <div className="flex items-center gap-4">
+                                     <div className="flex items-center gap-4">
                                         <div className="p-3 rounded-lg bg-accent/10">
-                                            <item.icon className="h-8 w-8 text-accent" />
+                                          <item.icon className="h-8 w-8 text-accent" />
                                         </div>
                                         <div>
                                             <p className="font-bold">{item.name}</p>

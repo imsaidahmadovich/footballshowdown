@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Card, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AppLogo } from '@/components/icons';
 import { HelpCircle, List, Swords } from 'lucide-react';
 import { useUser } from '@/firebase';
@@ -37,11 +37,11 @@ export default function Home() {
       router.replace('/login');
     }
   }, [user, isUserLoading, router]);
-
+  
   return (
-    <div className="flex h-full flex-col bg-background/80 backdrop-blur-sm">
+    <div className="flex h-full flex-col">
       <header className="flex flex-col items-center justify-center p-8 text-center">
-        <AppLogo className="mb-4 h-20 w-20 text-primary" />
+        <AppLogo className="mb-4 h-20 w-20" />
         <h1 className="font-headline text-4xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
           {t('app.title')}
         </h1>
@@ -66,7 +66,6 @@ export default function Home() {
           ))}
         </div>
       </main>
-
     </div>
   );
 }
