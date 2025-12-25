@@ -229,12 +229,13 @@ export const footballers: Footballer[] = [
   { id: 108, name: 'Erling Haaland', stats: { height: '194cm', weight: '88kg', careerGoals: 260, club: 'Manchester City' }, silhouetteImageUrlId: 'silhouette-108', portraitImageUrlId: 'portrait-108' },
 ];
 
-export function getRandomFootballer(excludeId?: number): Footballer {
-  const available = footballers.filter((f) => f.id !== excludeId);
+export function getRandomFootballer(excludeIds: number[] = []): Footballer {
+  const available = footballers.filter((f) => !excludeIds.includes(f.id));
   if (available.length === 0) return footballers[0];
   const randomIndex = Math.floor(Math.random() * available.length);
   return available[randomIndex];
 }
+
 
 export type Translations = {
     [key: string]: string;
@@ -272,7 +273,13 @@ export const translations: {[lang: string]: Translations} = {
         'faceOff.score': 'Score',
         'faceOff.whoIsThis': 'Who is this?',
         'faceOff.guessPlaceholder': 'Type your guess...',
-        'faceOff.matchStarting': 'Match starting! First question in 3...',
+        'faceOff.matchStarting': 'Finding opponent... Match will begin shortly!',
+        'faceOff.pointYou': 'Point for you!',
+        'faceOff.pointRival': 'Point for the rival!',
+        'faceOff.pointBoth': 'You both got it!',
+        'faceOff.draw': 'It\'s a Draw!',
+        'faceOff.wins': 'wins',
+        'faceOff.finalScore': 'Final Score',
         'silhouette.title': 'Silhouette Soccer',
         'silhouette.guessPlaceholder': 'Who is this?',
         'silhouette.submitGuess': 'Submit Guess',
@@ -342,7 +349,13 @@ export const translations: {[lang: string]: Translations} = {
         'faceOff.score': 'Счет',
         'faceOff.whoIsThis': 'Кто это?',
         'faceOff.guessPlaceholder': 'Введите вашу догадку...',
-        'faceOff.matchStarting': 'Матч начинается! Первый вопрос через 3...',
+        'faceOff.matchStarting': 'Поиск соперника... Матч скоро начнется!',
+        'faceOff.pointYou': 'Очко вам!',
+        'faceOff.pointRival': 'Очко сопернику!',
+        'faceOff.pointBoth': 'Вы оба угадали!',
+        'faceOff.draw': 'Ничья!',
+        'faceOff.wins': 'победил',
+        'faceOff.finalScore': 'Итоговый счет',
         'silhouette.title': 'Силуэт-футбол',
         'silhouette.guessPlaceholder': 'Кто это?',
         'silhouette.submitGuess': 'Отправить догадку',
@@ -412,7 +425,13 @@ export const translations: {[lang: string]: Translations} = {
         'faceOff.score': 'Hisob',
         'faceOff.whoIsThis': 'Bu kim?',
         'faceOff.guessPlaceholder': 'Taxminingizni yozing...',
-        'faceOff.matchStarting': 'O\'yin boshlanmoqda! Birinchi savol 3 soniyadan so\'ng...',
+        'faceOff.matchStarting': 'Raqib qidirilmoqda... O\'yin tez orada boshlanadi!',
+        'faceOff.pointYou': 'Ochko sizga!',
+        'faceOff.pointRival': 'Ochko raqibga!',
+        'faceOff.pointBoth': 'Ikkalangiz ham topdingiz!',
+        'faceOff.draw': 'Durrang!',
+        'faceOff.wins': 'g\'alaba qozondi',
+        'faceOff.finalScore': 'Yakuniy hisob',
         'silhouette.title': 'Siluet Futboli',
         'silhouette.guessPlaceholder': 'Bu kim?',
         'silhouette.submitGuess': 'Taxminni yuborish',
