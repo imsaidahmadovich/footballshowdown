@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,78 +20,128 @@ import {
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { ArrowLeft, Lightbulb, Loader2 } from 'lucide-react';
-import type { Footballer } from '@/lib/data';
-import { getRandomFootballer } from '@/lib/data';
+import { ArrowLeft, Lightbulb, Loader2, Weight, Ruler, Club, Target } from 'lucide-react';
+import type { Footballer, Stat } from '@/lib/data';
+import { getRandomFootballer, footballers } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { getSmartClueAction } from '@/app/actions';
-import type { SmartClueOutput } from '@/ai/flows/smart-clue-generation';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
+import { cn } from '@/lib/utils';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
 });
 
+const MAX_ATTEMPTS = 6;
+
 function SilhouetteSoccerPage() {
   const [footballer, setFootballer] = useState<Footballer | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
-  const [clue, setClue] = useState<SmartClueOutput | null>(null);
-  const [clueLevel, setClueLevel] = useState(1);
-  const [isClueLoading, startClueTransition] = useTransition();
+  const [guesses, setGuesses] = useState<string[]>([]);
+  const [filteredFootballers, setFilteredFootballers] = useState<Footballer[]>([]);
+  const [revealedStats, setRevealedStats] = useState<Stat[]>([]);
   const { toast } = useToast();
   const { t } = useLanguage();
-
-  useEffect(() => {
-    setFootballer(getRandomFootballer());
-  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { guess: '' },
   });
 
-  const handleNextPlayer = () => {
+  const guessValue = form.watch('guess');
+
+  const setupNewGame = () => {
+    const newFootballer = getRandomFootballer(footballer?.id);
+    setFootballer(newFootballer);
     setIsCorrect(null);
-    setClue(null);
-    setClueLevel(1);
     form.reset();
-    setFootballer(getRandomFootballer(footballer?.id));
+    setGuesses([]);
+    setRevealedStats([]);
+  };
+
+  useEffect(() => {
+    setupNewGame();
+  }, []);
+
+  useEffect(() => {
+    if (guessValue && guessValue.length > 0) {
+      setFilteredFootballers(
+        footballers.filter((f) =>
+          f.name.toLowerCase().includes(guessValue.toLowerCase())
+        )
+      );
+    } else {
+      setFilteredFootballers([]);
+    }
+  }, [guessValue]);
+
+  const handleNextPlayer = () => {
+    setupNewGame();
+  };
+  
+  const revealNextStatAsClue = () => {
+    if (!footballer) return;
+    const allStats: Stat[] = [
+      { label: 'Club', value: footballer.stats.club, icon: Club },
+      { label: 'Height', value: footballer.stats.height, icon: Ruler },
+      { label: 'Weight', value: footballer.stats.weight, icon: Weight },
+      { label: 'Career Goals', value: footballer.stats.careerGoals, icon: Target },
+    ];
+
+    const unrevealedStats = allStats.filter(
+      (stat) => !revealedStats.some((rs) => rs.label === stat.label)
+    );
+
+    if (unrevealedStats.length > 0) {
+      setRevealedStats((prev) => [...prev, unrevealedStats[0]]);
+    }
   };
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    if (values.guess.toLowerCase() === footballer?.name.toLowerCase()) {
+    if (!footballer) return;
+    const currentGuesses = [...guesses, values.guess];
+    setGuesses(currentGuesses);
+    
+    if (values.guess.toLowerCase() === footballer.name.toLowerCase()) {
       setIsCorrect(true);
       toast({
         title: t('silhouette.correctToast.title'),
         description: t('silhouette.correctToast.description', { playerName: footballer.name }),
       });
     } else {
-      setIsCorrect(false);
       toast({
         variant: 'destructive',
         title: t('silhouette.incorrectToast.title'),
         description: t('silhouette.incorrectToast.description'),
       });
+      if (currentGuesses.length >= MAX_ATTEMPTS) {
+        setIsCorrect(false); // Game over
+      }
     }
+    setFilteredFootballers([]);
+    form.reset();
   };
-  
-  const handleGetClue = () => {
-    if (!footballer) return;
-    startClueTransition(async () => {
-      const knownStats = `The player's name is ${footballer.name}. Height: ${footballer.stats.height}, Weight: ${footballer.stats.weight}, Club: ${footballer.stats.club}, Goals: ${footballer.stats.careerGoals}.`;
-      const newClue = await getSmartClueAction({
-        knownStats,
-        clueLevel,
-        footballerName: footballer.name,
-      });
-      setClue(newClue);
-      setClueLevel((prev) => prev + 1);
-    });
+
+  const handleSuggestionClick = (name: string) => {
+    form.setValue('guess', name);
+    form.handleSubmit(onSubmit)();
   };
 
   const silhouetteImage = PlaceHolderImages.find(img => img.id === footballer?.silhouetteImageUrlId);
+  const portraitImage = PlaceHolderImages.find(p => p.id === footballer?.portraitImageUrlId);
+
+  const attemptsLeft = MAX_ATTEMPTS - guesses.length;
+  const isGameOver = attemptsLeft <= 0 || isCorrect === true;
+
+  const getStatLabel = (label: 'Height' | 'Weight' | 'Career Goals' | 'Club') => {
+    switch (label) {
+      case 'Height': return t('stat.height');
+      case 'Weight': return t('stat.weight');
+      case 'Career Goals': return t('stat.careerGoals');
+      case 'Club': return t('stat.club');
+    }
+  }
 
   if (!footballer || !silhouetteImage) {
     return (
@@ -109,7 +160,10 @@ function SilhouetteSoccerPage() {
             <span className="sr-only">Back</span>
           </Link>
         </Button>
-        <h1 className="font-headline text-xl font-bold">{t('silhouette.title')}</h1>
+        <div className="flex-1">
+            <h1 className="font-headline text-xl font-bold">{t('silhouette.title')}</h1>
+            {!isGameOver && <p className="text-sm text-muted-foreground">{t('stat.attemptsLeft', { attemptsLeft, attempts: attemptsLeft })}</p>}
+        </div>
       </header>
 
       <main className="flex-1 overflow-y-auto p-4">
@@ -126,7 +180,34 @@ function SilhouetteSoccerPage() {
           </div>
         </Card>
 
-        {isCorrect === null && (
+        {isGameOver ? (
+          <AnimatePresence>
+            <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mt-6 text-center"
+            >
+                <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">
+                    {isCorrect ? t('silhouette.youGotIt') : t('stat.gameOver')}
+                    </CardTitle>
+                    <CardDescription>
+                    {t('silhouette.playerWas', { playerName: footballer.name })}
+                    </CardDescription>
+                </CardHeader>
+                {portraitImage && (
+                    <CardContent>
+                    <Image src={portraitImage.imageUrl} alt={footballer.name} width={150} height={200} className="mx-auto rounded-lg shadow-lg" data-ai-hint={portraitImage.imageHint} />
+                    </CardContent>
+                )}
+                <CardFooter>
+                    <Button onClick={handleNextPlayer} className="w-full" size="lg">{t('silhouette.nextPlayer')}</Button>
+                </CardFooter>
+                </Card>
+            </motion.div>
+          </AnimatePresence>
+        ) : (
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4">
               <FormField
@@ -136,69 +217,76 @@ function SilhouetteSoccerPage() {
                   <FormItem>
                     <FormLabel className="sr-only">{t('silhouette.guessPlaceholder')}</FormLabel>
                     <FormControl>
-                      <Input placeholder={t('silhouette.guessPlaceholder')} {...field} className="text-center text-lg h-12" />
+                      <Input placeholder={t('silhouette.guessPlaceholder')} {...field} className="text-center text-lg h-12" autoComplete="off" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+              {filteredFootballers.length > 0 && (
+                <Card>
+                  <ScrollArea className="h-40">
+                    <CardContent className="p-2">
+                      {filteredFootballers.map((f) => (
+                        <div
+                          key={f.id}
+                          className="cursor-pointer rounded-md p-2 hover:bg-muted"
+                          onClick={() => handleSuggestionClick(f.name)}
+                        >
+                          {f.name}
+                        </div>
+                      ))}
+                    </CardContent>
+                  </ScrollArea>
+                </Card>
+              )}
               <Button type="submit" className="w-full" size="lg">{t('silhouette.submitGuess')}</Button>
             </form>
           </Form>
         )}
 
-        {isCorrect !== null && (
-          <div className="mt-6 text-center">
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-headline text-2xl">
-                  {isCorrect ? t('silhouette.youGotIt') : t('silhouette.niceTry')}
-                </CardTitle>
-                <CardDescription>
-                  {t('silhouette.playerWas', { playerName: footballer.name })}
-                </CardDescription>
-              </CardHeader>
-              <CardFooter>
-                 <Button onClick={handleNextPlayer} className="w-full" size="lg">{t('silhouette.nextPlayer')}</Button>
-              </CardFooter>
-            </Card>
-          </div>
-        )}
-
         <div className="mt-6 space-y-4">
+          <AnimatePresence>
+            {revealedStats.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-2 gap-4">
+                {revealedStats.map((stat) => (
+                  <Card key={stat.label} className="flex flex-col items-center justify-center p-4 text-center h-full bg-accent/10 border-accent/20">
+                    <stat.icon className="h-6 w-6 text-accent" />
+                    <p className="mt-2 text-lg font-bold">{stat.value}</p>
+                    <p className="text-xs text-muted-foreground">{getStatLabel(stat.label)}</p>
+                  </Card>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {guesses.length > 0 && !isGameOver && (
+            <Card>
+                <CardHeader className="pb-2">
+                    <CardTitle className="text-lg font-headline">{t('stat.yourGuesses')}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-2">
+                    {guesses.map((g, i) => (
+                        <div key={i} className={cn(
+                            "px-3 py-1 rounded-full text-sm font-medium",
+                             g.toLowerCase() === footballer.name.toLowerCase() ? 'bg-green-500/20 text-green-200' : 'bg-destructive/20 text-destructive-foreground'
+                        )}>
+                            {g}
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+           )}
+
           <Button
             variant="outline"
             className="w-full border-accent text-accent-foreground hover:bg-accent/10 hover:text-accent-foreground"
-            onClick={handleGetClue}
-            disabled={isClueLoading || isCorrect !== null}
+            onClick={revealNextStatAsClue}
+            disabled={isGameOver || revealedStats.length >= 4}
           >
-            {isClueLoading ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              <Lightbulb className="mr-2 h-4 w-4" />
-            )}
-            {t('silhouette.getClue', { clueLevel })}
+            <Lightbulb className="mr-2 h-4 w-4" />
+            {t('silhouette.getClue', { clueLevel: revealedStats.length + 1 })}
           </Button>
-
-          {clue && (
-            <Alert className="bg-accent/5 border-accent/20">
-              <Lightbulb className="h-4 w-4 text-accent" />
-              <AlertTitle className="text-accent font-headline">{t('clue.smartClue')}</AlertTitle>
-              <AlertDescription>
-                {clue.isVisualClue && clue.visualClueDataUri ? (
-                  <Image
-                    src={clue.visualClueDataUri}
-                    alt="Visual Clue"
-                    width={300}
-                    height={300}
-                    className="mt-2 rounded-md"
-                  />
-                ) : (
-                  clue.clue
-                )}
-              </AlertDescription>
-            </Alert>
-          )}
         </div>
       </main>
     </div>
