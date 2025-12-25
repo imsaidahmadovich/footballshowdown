@@ -15,9 +15,10 @@ import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ArrowLeft, Lightbulb, Loader2, Weight, Ruler, Club, Target } from 'lucide-react';
 import type { Footballer } from '@/lib/data';
-import { getRandomFootballer } from '@/lib/data';
+import { getRandomFootballer, footballers } from '@/lib/data';
 import { getSmartClueAction } from '@/app/actions';
 import type { SmartClueOutput } from '@/ai/flows/smart-clue-generation';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
@@ -29,16 +30,31 @@ export default function StatDetectivePage() {
   const [clue, setClue] = useState<SmartClueOutput | null>(null);
   const [clueLevel, setClueLevel] = useState(1);
   const [isClueLoading, startClueTransition] = useTransition();
+  const [filteredFootballers, setFilteredFootballers] = useState<Footballer[]>([]);
   const { toast } = useToast();
-
-  useEffect(() => {
-    setFootballer(getRandomFootballer());
-  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { guess: '' },
   });
+
+  const guessValue = form.watch('guess');
+
+  useEffect(() => {
+    setFootballer(getRandomFootballer());
+  }, []);
+
+  useEffect(() => {
+    if (guessValue && guessValue.length > 0) {
+      setFilteredFootballers(
+        footballers.filter((f) =>
+          f.name.toLowerCase().includes(guessValue.toLowerCase())
+        )
+      );
+    } else {
+      setFilteredFootballers([]);
+    }
+  }, [guessValue]);
 
   const handleNextPlayer = () => {
     setIsCorrect(null);
@@ -63,6 +79,12 @@ export default function StatDetectivePage() {
         description: 'That\'s not the right player. Try again!',
       });
     }
+    setFilteredFootballers([]);
+  };
+
+  const handleSuggestionClick = (name: string) => {
+    form.setValue('guess', name);
+    form.handleSubmit(onSubmit)();
   };
   
   const handleGetClue = () => {
@@ -132,12 +154,29 @@ export default function StatDetectivePage() {
                   <FormItem>
                     <FormLabel className="sr-only">Your Guess</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter player's name" {...field} className="text-center text-lg h-12" />
+                      <Input placeholder="Enter player's name" {...field} className="text-center text-lg h-12" autoComplete="off" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+               {filteredFootballers.length > 0 && (
+                <Card>
+                  <ScrollArea className="h-40">
+                    <CardContent className="p-2">
+                      {filteredFootballers.map((f) => (
+                        <div
+                          key={f.id}
+                          className="cursor-pointer rounded-md p-2 hover:bg-muted"
+                          onClick={() => handleSuggestionClick(f.name)}
+                        >
+                          {f.name}
+                        </div>
+                      ))}
+                    </CardContent>
+                  </ScrollArea>
+                </Card>
+              )}
               <Button type="submit" className="w-full" size="lg">Submit Guess</Button>
             </form>
           </Form>
