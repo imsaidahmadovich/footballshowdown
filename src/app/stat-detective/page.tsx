@@ -48,41 +48,27 @@ function StatDetectivePage() {
   const { toast } = useToast();
   const { t } = useLanguage();
 
-  const playerStatsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return collection(firestore, 'users', user.uid, 'playerStatistics');
-  }, [firestore, user]);
-  const { data: playerStats } = useCollection<PlayerStatistic>(playerStatsQuery);
-  const userStat = playerStats?.[0] ?? null;
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { guess: '' },
-  });
-
-  const guessValue = form.watch('guess');
-
   const handleNewGameStatUpdate = async () => {
     if (!user || !firestore) return;
-
-    const userStatCollectionRef = collection(firestore, 'users', user.uid, 'playerStatistics');
-    const userStatDocRef = doc(userStatCollectionRef); // Let Firestore generate ID
-    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized for leaderboard
-
+    
+    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
     try {
         await runTransaction(firestore, async (transaction) => {
-        // Update nested user stat
-        transaction.set(userStatDocRef, {
-            id: userStatDocRef.id,
-            userId: user.uid,
-            statDetectiveGamesPlayed: increment(1)
-        }, { merge: true });
-
-        // Update top-level stat for leaderboard
-        transaction.set(topLevelStatRef, {
-            userId: user.uid,
-            statDetectiveGamesPlayed: increment(1)
-        }, { merge: true });
+            const topLevelStatDoc = await transaction.get(topLevelStatRef);
+            if (!topLevelStatDoc.exists()) {
+                transaction.set(topLevelStatRef, {
+                    userId: user.uid,
+                    displayName: user.displayName,
+                    photoURL: user.photoURL,
+                    statDetectiveGamesPlayed: 1,
+                    statDetectiveGamesWon: 0,
+                    coins: 0,
+                });
+            } else {
+                transaction.update(topLevelStatRef, {
+                    statDetectiveGamesPlayed: increment(1)
+                });
+            }
         });
     } catch (e) {
         console.error("Transaction failed: ", e);
@@ -111,20 +97,16 @@ function StatDetectivePage() {
   };
 
   useEffect(() => {
-    const newFootballer = getRandomFootballer();
-    setFootballer(newFootballer);
-    // Reveal one random stat to start
-    const allStats = [
-        { label: 'Height', value: newFootballer.stats.height, icon: Ruler },
-        { label: 'Weight', value: newFootballer.stats.weight, icon: Weight },
-        { label: 'Club', value: newFootballer.stats.club, icon: Club },
-        { label: 'Career Goals', value: newFootballer.stats.careerGoals, icon: Target },
-    ];
-    const randomStatIndex = Math.floor(Math.random() * allStats.length);
-    setRevealedStats([allStats[randomStatIndex]]);
-    handleNewGameStatUpdate();
+    setupNewGame();
   }, []);
   
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: { guess: '' },
+  });
+
+  const guessValue = form.watch('guess');
+
   useEffect(() => {
     if (guessValue && guessValue.length > 0) {
       setFilteredFootballers(
@@ -160,16 +142,11 @@ function StatDetectivePage() {
   };
 
   const handleCorrectGuess = async () => {
-    if (!user || !userStat) return;
-    const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
-    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized ref
+    if (!user || !firestore) return;
+    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
     
     try {
         await runTransaction(firestore, async (transaction) => {
-            transaction.update(statRef, {
-                statDetectiveGamesWon: increment(1),
-                coins: increment(10)
-            });
             transaction.update(topLevelStatRef, {
                 statDetectiveGamesWon: increment(1),
                 coins: increment(10)

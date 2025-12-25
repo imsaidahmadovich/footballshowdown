@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Award, Star, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import type { PlayerStatistic, UserProfile } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
 import { withAuth } from '@/components/auth/with-auth';
 import { cn } from '@/lib/utils';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type LeaderboardPlayer = {
   rank: number;
@@ -20,51 +21,77 @@ type LeaderboardPlayer = {
   totalWins: number;
 };
 
+type SortBy = 'coins' | 'totalWins';
+
 function LeaderboardPage() {
   const { t } = useLanguage();
   const firestore = useFirestore();
   const [leaderboard, setLeaderboard] = useState<LeaderboardPlayer[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [sortBy, setSortBy] = useState<SortBy>('coins');
+  const [users, setUsers] = useState<UserProfile[]>([]);
 
   // Memoize queries
   const usersQuery = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
   const statsQuery = useMemoFirebase(() => {
     if (!firestore) return null;
-    return query(
-      collection(firestore, 'playerStatistics'),
-      orderBy('coins', 'desc'),
-      limit(10)
-    );
-  }, [firestore]);
+    const statCollection = collection(firestore, 'playerStatistics');
+    if (sortBy === 'coins') {
+        return query(statCollection, orderBy('coins', 'desc'), limit(10));
+    }
+    // For totalWins, we fetch and sort on the client as it's a derived value
+    return query(statCollection, limit(50)); // Fetch more to sort accurately
+  }, [firestore, sortBy]);
 
-
-  const { data: users, isLoading: usersLoading } = useCollection<UserProfile>(usersQuery);
+  const { data: userDocs, isLoading: usersLoading } = useCollection<UserProfile>(usersQuery);
   const { data: topStats, isLoading: statsLoading } = useCollection<PlayerStatistic>(statsQuery);
 
-  useEffect(() => {
-    if (!usersLoading && !statsLoading && users && topStats) {
-      const combinedData = topStats.map(stat => {
-        const user = users.find(u => u.id === stat.userId);
-        const totalWins = (stat.silhouetteSoccerGamesWon || 0) + (stat.statDetectiveGamesWon || 0) + (stat.footballerFaceoffGamesWon || 0);
-        return { user, stat, totalWins };
-      }).filter(item => item.user); // Filter out stats without a matching user
+   useEffect(() => {
+    if (userDocs) {
+      setUsers(userDocs);
+    }
+  }, [userDocs]);
 
-      const sortedLeaderboard = combinedData
-        // The data is already sorted by coins from the query, we just need to add rank
-        .map((item, index) => ({
-          rank: index + 1,
-          user: item.user as UserProfile,
-          stats: item.stat,
-          totalWins: item.totalWins,
+  useEffect(() => {
+    const calculateLeaderboard = () => {
+        if (!topStats || !users.length) {
+            setLeaderboard([]);
+            setIsLoading(false);
+            return;
+        };
+
+        const combinedData = topStats.map(stat => {
+            const user = users.find(u => u.id === stat.userId);
+            const totalWins = (stat.silhouetteSoccerGamesWon || 0) + (stat.statDetectiveGamesWon || 0) + (stat.footballerFaceoffGamesWon || 0);
+            return { user, stat, totalWins };
+        }).filter(item => !!item.user);
+
+        let sortedData;
+        if (sortBy === 'totalWins') {
+            sortedData = combinedData.sort((a, b) => b.totalWins - a.totalWins).slice(0, 10);
+        } else {
+            // Data is already sorted by coins from the Firestore query
+            sortedData = combinedData;
+        }
+
+        const finalLeaderboard = sortedData.map((item, index) => ({
+            rank: index + 1,
+            user: item.user as UserProfile,
+            stats: item.stat,
+            totalWins: item.totalWins,
         }));
       
-      setLeaderboard(sortedLeaderboard as LeaderboardPlayer[]);
-      setIsLoading(false);
-    } else if (!usersLoading && !statsLoading) {
-      // Handle case where there might be no data
-      setIsLoading(false);
+        setLeaderboard(finalLeaderboard as LeaderboardPlayer[]);
+        setIsLoading(false);
     }
-  }, [users, topStats, usersLoading, statsLoading]);
+    
+    setIsLoading(usersLoading || statsLoading);
+    if(!usersLoading && !statsLoading) {
+        calculateLeaderboard();
+    }
+    
+  }, [users, topStats, usersLoading, statsLoading, sortBy]);
+
 
   return (
     <div className="flex h-full flex-col">
@@ -77,7 +104,15 @@ function LeaderboardPage() {
         </Button>
         <h1 className="font-headline text-xl font-bold">{t('leaderboard.title')}</h1>
       </header>
-      <main className="flex-1 overflow-y-auto p-4">
+       <div className="p-4">
+          <Tabs value={sortBy} onValueChange={(value) => setSortBy(value as SortBy)} className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="coins">{t('leaderboard.coins')}</TabsTrigger>
+              <TabsTrigger value="totalWins">{t('leaderboard.wins')}</TabsTrigger>
+            </TabsList>
+          </Tabs>
+      </div>
+      <main className="flex-1 overflow-y-auto px-4">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center gap-4 text-center">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />

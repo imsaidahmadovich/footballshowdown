@@ -100,21 +100,24 @@ function FaceOffPage() {
     setGameStage('playing');
 
     if (user && firestore) {
-      const userStatRef = doc(collection(firestore, 'users', user.uid, 'playerStatistics'));
-      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized for leaderboard
-      
+      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
       try {
         await runTransaction(firestore, async (transaction) => {
-           transaction.set(userStatRef, {
-                id: userStatRef.id,
-                userId: user.uid,
-                footballerFaceoffGamesPlayed: increment(1)
-            }, { merge: true });
-
-            transaction.set(topLevelStatRef, {
-                userId: user.uid,
-                footballerFaceoffGamesPlayed: increment(1)
-            }, { merge: true });
+            const topLevelStatDoc = await transaction.get(topLevelStatRef);
+            if (!topLevelStatDoc.exists()) {
+                transaction.set(topLevelStatRef, {
+                    userId: user.uid,
+                    displayName: user.displayName,
+                    photoURL: user.photoURL,
+                    footballerFaceoffGamesPlayed: 1,
+                    footballerFaceoffGamesWon: 0,
+                    coins: 0,
+                });
+            } else {
+                transaction.update(topLevelStatRef, {
+                    footballerFaceoffGamesPlayed: increment(1)
+                });
+            }
         });
       } catch (e) {
         console.error("Transaction failed: ", e);
@@ -129,7 +132,7 @@ function FaceOffPage() {
       }
     }, 3000);
     return () => clearTimeout(timer);
-  }, [gameStage, user, firestore]);
+  }, [gameStage]);
 
   const handleGuessSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,15 +171,10 @@ function FaceOffPage() {
       } else {
         // Game finished
         setGameStage('finished');
-        if (user && newUserScore > newRivalScore) {
-          const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+        if (user && firestore && newUserScore > newRivalScore) {
           const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
           try {
              runTransaction(firestore, async (transaction) => {
-                 transaction.update(statRef, {
-                    footballerFaceoffGamesWon: increment(1),
-                    coins: increment(25),
-                 });
                  transaction.update(topLevelStatRef, {
                     footballerFaceoffGamesWon: increment(1),
                     coins: increment(25),
@@ -294,7 +292,7 @@ function FaceOffPage() {
                       alt="Silhouette of a footballer"
                       data-ai-hint={questionImage.imageHint}
                       fill
-                      className="object-contain brightness-[0.1] contrast-125"
+                      className="object-contain brightness-0 contrast-125"
                     />
                   </div>
                 ) : (

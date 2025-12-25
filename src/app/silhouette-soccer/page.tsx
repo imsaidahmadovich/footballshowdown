@@ -49,20 +49,6 @@ function SilhouetteSoccerPage() {
   const { toast } = useToast();
   const { t } = useLanguage();
 
-  const playerStatsQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return collection(firestore, 'users', user.uid, 'playerStatistics');
-  }, [firestore, user]);
-  const { data: playerStats } = useCollection<PlayerStatistic>(playerStatsQuery);
-  const userStat = playerStats?.[0] ?? null;
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { guess: '' },
-  });
-
-  const guessValue = form.watch('guess');
-
   const setupNewGame = async () => {
     const newFootballer = getRandomFootballer(footballer?.id);
     setFootballer(newFootballer);
@@ -71,24 +57,24 @@ function SilhouetteSoccerPage() {
     setGuesses([]);
     setRevealedStats([]);
      if (user && firestore) {
-      const userStatCollectionRef = collection(firestore, 'users', user.uid, 'playerStatistics');
-      const userStatDocRef = doc(userStatCollectionRef); // Create a new doc ref for user-specific stats
-      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized for leaderboard
-
+      const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
       try {
         await runTransaction(firestore, async (transaction) => {
-          // Update nested user stat
-          transaction.set(userStatDocRef, { 
-            id: userStatDocRef.id,
-            userId: user.uid,
-            silhouetteSoccerGamesPlayed: increment(1) 
-          }, { merge: true });
-
-          // Update top-level stat for leaderboard
-          transaction.set(topLevelStatRef, { 
-            userId: user.uid,
-            silhouetteSoccerGamesPlayed: increment(1) 
-          }, { merge: true });
+            const topLevelStatDoc = await transaction.get(topLevelStatRef);
+            if (!topLevelStatDoc.exists()) {
+                transaction.set(topLevelStatRef, {
+                    userId: user.uid,
+                    displayName: user.displayName,
+                    photoURL: user.photoURL,
+                    silhouetteSoccerGamesPlayed: 1,
+                    silhouetteSoccerGamesWon: 0,
+                    coins: 0,
+                });
+            } else {
+                transaction.update(topLevelStatRef, {
+                    silhouetteSoccerGamesPlayed: increment(1)
+                });
+            }
         });
       } catch (e) {
         console.error("Transaction failed: ", e);
@@ -111,6 +97,13 @@ function SilhouetteSoccerPage() {
       setFilteredFootballers([]);
     }
   }, [guessValue]);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: { guess: '' },
+  });
+
+  const guessValue = form.watch('guess');
 
   const handleNextPlayer = () => {
     setupNewGame();
@@ -135,16 +128,11 @@ function SilhouetteSoccerPage() {
   };
 
   const handleCorrectGuess = async () => {
-    if (!user || !userStat) return;
-    const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
-    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid); // Denormalized ref
+    if (!user || !firestore) return;
+    const topLevelStatRef = doc(firestore, 'playerStatistics', user.uid);
     
     try {
         await runTransaction(firestore, async (transaction) => {
-            transaction.update(statRef, {
-                silhouetteSoccerGamesWon: increment(1),
-                coins: increment(10)
-            });
              transaction.update(topLevelStatRef, {
                 silhouetteSoccerGamesWon: increment(1),
                 coins: increment(10)
@@ -247,7 +235,7 @@ function SilhouetteSoccerPage() {
               alt="Silhouette of a footballer"
               data-ai-hint={silhouetteImage.imageHint}
               fill
-              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] brightness-[0.1] contrast-125"
+              className="object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)] brightness-0 contrast-125"
               priority
             />
           </div>

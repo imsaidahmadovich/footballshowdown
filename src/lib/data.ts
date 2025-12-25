@@ -7,6 +7,8 @@ export type Stat = {
 export type PlayerStatistic = {
   id: string;
   userId: string;
+  displayName?: string;
+  photoURL?: string;
   silhouetteSoccerGamesPlayed?: number;
   silhouetteSoccerGamesWon?: number;
   statDetectiveGamesPlayed?: number;
@@ -349,6 +351,7 @@ export const translations: {[lang: string]: Translations} = {
         'leaderboard.player': 'Player',
         'leaderboard.wins': 'Wins',
         'leaderboard.coins': 'Coins',
+        'leaderboard.totalWins': 'Total Wins',
         'leaderboard.loading': 'Loading top players...',
         'leaderboard.noPlayers': 'No players on the leaderboard yet. Be the first!',
     },
@@ -449,6 +452,7 @@ export const translations: {[lang: string]: Translations} = {
         'leaderboard.player': 'Игрок',
         'leaderboard.wins': 'Победы',
         'leaderboard.coins': 'Монеты',
+        'leaderboard.totalWins': 'Всего побед',
         'leaderboard.loading': 'Загрузка лучших игроков...',
         'leaderboard.noPlayers': 'В рейтинге пока нет игроков. Будьте первым!',
     },
@@ -549,6 +553,7 @@ export const translations: {[lang: string]: Translations} = {
         'leaderboard.player': 'O\'yinchi',
         'leaderboard.wins': 'G\'alabalar',
         'leaderboard.coins': 'Tangalar',
+        'leaderboard.totalWins': 'Jami G\'alabalar',
         'leaderboard.loading': 'Eng yaxshi o\'yinchilar yuklanmoqda...',
         'leaderboard.noPlayers': 'Hozircha reytingda o\'yinchilar yo\'q. Birinchi bo\'ling!',
     },
