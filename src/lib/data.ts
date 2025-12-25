@@ -1,3 +1,9 @@
+export type Stat = {
+    label: 'Height' | 'Weight' | 'Career Goals' | 'Club';
+    value: string | number;
+    icon: React.ComponentType<{ className?: string }>;
+};
+
 export type Footballer = {
   id: number;
   name: string;

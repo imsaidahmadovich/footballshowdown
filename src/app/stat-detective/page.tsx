@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,23 +15,29 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ArrowLeft, Lightbulb, Loader2, Weight, Ruler, Club, Target } from 'lucide-react';
-import type { Footballer } from '@/lib/data';
+import type { Footballer, Stat } from '@/lib/data';
 import { getRandomFootballer, footballers } from '@/lib/data';
 import { getSmartClueAction } from '@/app/actions';
 import type { SmartClueOutput } from '@/ai/flows/smart-clue-generation';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const formSchema = z.object({
   guess: z.string().min(2, { message: 'Guess must be at least 2 characters.' }),
 });
 
+const MAX_ATTEMPTS = 6;
+
 export default function StatDetectivePage() {
   const [footballer, setFootballer] = useState<Footballer | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const [guesses, setGuesses] = useState<string[]>([]);
   const [clue, setClue] = useState<SmartClueOutput | null>(null);
   const [clueLevel, setClueLevel] = useState(1);
   const [isClueLoading, startClueTransition] = useTransition();
   const [filteredFootballers, setFilteredFootballers] = useState<Footballer[]>([]);
+  const [revealedStats, setRevealedStats] = useState<Stat[]>([]);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -40,10 +47,30 @@ export default function StatDetectivePage() {
 
   const guessValue = form.watch('guess');
 
-  useEffect(() => {
-    setFootballer(getRandomFootballer());
-  }, []);
+  const setupNewGame = () => {
+    const newFootballer = getRandomFootballer(footballer?.id);
+    setFootballer(newFootballer);
+    setIsCorrect(null);
+    setClue(null);
+    setClueLevel(1);
+    form.reset();
+    setGuesses([]);
+    
+    // Reveal one random stat to start
+    const allStats = [
+        { label: 'Height', value: newFootballer.stats.height, icon: Ruler },
+        { label: 'Weight', value: newFootballer.stats.weight, icon: Weight },
+        { label: 'Club', value: newFootballer.stats.club, icon: Club },
+        { label: 'Career Goals', value: newFootballer.stats.careerGoals, icon: Target },
+    ];
+    const randomStatIndex = Math.floor(Math.random() * allStats.length);
+    setRevealedStats([allStats[randomStatIndex]]);
+  };
 
+  useEffect(() => {
+    setupNewGame();
+  }, []);
+  
   useEffect(() => {
     if (guessValue && guessValue.length > 0) {
       setFilteredFootballers(
@@ -57,29 +84,54 @@ export default function StatDetectivePage() {
   }, [guessValue]);
 
   const handleNextPlayer = () => {
-    setIsCorrect(null);
-    setClue(null);
-    setClueLevel(1);
-    form.reset();
-    setFootballer(getRandomFootballer(footballer?.id));
+    setupNewGame();
   };
 
+  const revealNextStat = () => {
+    const allStats: Stat[] = [
+      { label: 'Height', value: footballer!.stats.height, icon: Ruler },
+      { label: 'Weight', value: footballer!.stats.weight, icon: Weight },
+      { label: 'Club', value: footballer!.stats.club, icon: Club },
+      { label: 'Career Goals', value: footballer!.stats.careerGoals, icon: Target },
+    ];
+
+    const unrevealedStats = allStats.filter(
+      (stat) => !revealedStats.some((rs) => rs.label === stat.label)
+    );
+
+    if (unrevealedStats.length > 0) {
+      setRevealedStats((prev) => [...prev, unrevealedStats[0]]);
+    }
+  };
+
+
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    if (values.guess.toLowerCase() === footballer?.name.toLowerCase()) {
+    if (!footballer) return;
+    const currentGuesses = [...guesses, values.guess];
+    setGuesses(currentGuesses);
+    
+    if (values.guess.toLowerCase() === footballer.name.toLowerCase()) {
       setIsCorrect(true);
       toast({
         title: 'Correct!',
         description: `You guessed ${footballer.name}!`,
       });
     } else {
-      setIsCorrect(false);
       toast({
         variant: 'destructive',
         title: 'Incorrect!',
         description: 'That\'s not the right player. Try again!',
       });
+       if ((currentGuesses.length) % 1 === 0 && currentGuesses.length < MAX_ATTEMPTS) {
+         revealNextStat();
+       }
+
+      if (currentGuesses.length >= MAX_ATTEMPTS) {
+        setIsCorrect(false); // Game over
+      }
     }
     setFilteredFootballers([]);
+    form.reset();
   };
 
   const handleSuggestionClick = (name: string) => {
@@ -100,6 +152,11 @@ export default function StatDetectivePage() {
     });
   };
 
+  const attemptsLeft = MAX_ATTEMPTS - guesses.length;
+  const isGameOver = attemptsLeft <= 0 || isCorrect;
+  const portraitImage = PlaceHolderImages.find(p => p.id === footballer?.portraitImageUrlId);
+
+
   if (!footballer) {
     return (
       <div className="flex h-full items-center justify-center">
@@ -107,13 +164,6 @@ export default function StatDetectivePage() {
       </div>
     );
   }
-
-  const stats = [
-    { label: 'Height', value: footballer.stats.height, icon: Ruler },
-    { label: 'Weight', value: footballer.stats.weight, icon: Weight },
-    { label: 'Club', value: footballer.stats.club, icon: Club },
-    { label: 'Career Goals', value: footballer.stats.careerGoals, icon: Target },
-  ];
 
   return (
     <div className="flex h-full flex-col">
@@ -131,20 +181,34 @@ export default function StatDetectivePage() {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-center text-2xl">Who Am I?</CardTitle>
-            <CardDescription className="text-center">Use these stats to identify the player.</CardDescription>
+            <CardDescription className="text-center">You have {attemptsLeft} {attemptsLeft === 1 ? 'attempt' : 'attempts'} left.</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4">
-            {stats.map(stat => (
-              <Card key={stat.label} className="flex flex-col items-center justify-center p-4 text-center">
-                <stat.icon className="h-6 w-6 text-primary" />
-                <p className="mt-2 text-lg font-bold">{stat.value}</p>
-                <p className="text-xs text-muted-foreground">{stat.label}</p>
-              </Card>
+            <AnimatePresence>
+            {revealedStats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="flex flex-col items-center justify-center p-4 text-center h-full">
+                  <stat.icon className="h-6 w-6 text-primary" />
+                  <p className="mt-2 text-lg font-bold">{stat.value}</p>
+                  <p className="text-xs text-muted-foreground">{stat.label}</p>
+                </Card>
+              </motion.div>
+            ))}
+            </AnimatePresence>
+             {Array.from({ length: 4 - revealedStats.length }).map((_, index) => (
+                <Card key={`placeholder-${index}`} className="flex flex-col items-center justify-center p-4 text-center bg-muted/50 border-dashed">
+                  <p className="text-muted-foreground">?</p>
+                </Card>
             ))}
           </CardContent>
         </Card>
         
-        {isCorrect === null && (
+        {!isGameOver && (
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4">
               <FormField
@@ -182,30 +246,59 @@ export default function StatDetectivePage() {
           </Form>
         )}
 
-        {isCorrect !== null && (
-          <div className="mt-6 text-center">
+        <AnimatePresence>
+        {isGameOver && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="mt-6 text-center"
+          >
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">
-                  {isCorrect ? 'You got it!' : 'Nice try!'}
+                  {isCorrect ? 'You got it!' : 'Game Over!'}
                 </CardTitle>
                 <CardDescription>
                   The player was {footballer.name}
                 </CardDescription>
               </CardHeader>
+              {portraitImage && (
+                <CardContent>
+                  <Image src={portraitImage.imageUrl} alt={footballer.name} width={150} height={200} className="mx-auto rounded-lg shadow-lg" data-ai-hint={portraitImage.imageHint} />
+                </CardContent>
+              )}
               <CardFooter>
-                 <Button onClick={handleNextPlayer} className="w-full" size="lg">Next Player</Button>
+                 <Button onClick={handleNextPlayer} className="w-full" size="lg">Play Again</Button>
               </CardFooter>
             </Card>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
 
         <div className="mt-6 space-y-4">
+           {guesses.length > 0 && (
+            <Card>
+                <CardHeader className="pb-2">
+                    <CardTitle className="text-lg font-headline">Your Guesses</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-2">
+                    {guesses.map((g, i) => (
+                        <div key={i} className={cn(
+                            "px-3 py-1 rounded-full text-sm font-medium",
+                             g.toLowerCase() === footballer.name.toLowerCase() ? 'bg-green-500/20 text-green-200' : 'bg-destructive/20 text-destructive-foreground'
+                        )}>
+                            {g}
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+           )}
+
           <Button
             variant="outline"
             className="w-full border-accent text-accent-foreground hover:bg-accent/10 hover:text-accent-foreground"
             onClick={handleGetClue}
-            disabled={isClueLoading || isCorrect !== null}
+            disabled={isClueLoading || isGameOver}
           >
             {isClueLoading ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
