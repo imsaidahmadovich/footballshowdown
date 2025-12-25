@@ -1,1299 +1,651 @@
 {
   "placeholderImages": [
     {
-      "id": "silhouette-1",
-      "description": "Silhouette of a footballer celebrating a goal",
-      "imageUrl": "https://images.unsplash.com/photo-1757494516307-810b3ead1dbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmb290YmFsbGVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NjgwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "footballer silhouette"
-    },
-    {
       "id": "portrait-1",
-      "description": "Portrait of a smiling male footballer",
+      "description": "Portrait of Alex Johnson",
       "imageUrl": "https://images.unsplash.com/photo-1656407900470-05e57070903a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "footballer portrait"
     },
     {
-      "id": "silhouette-2",
-      "description": "Silhouette of a footballer running with the ball",
-      "imageUrl": "https://images.unsplash.com/photo-1759247180209-dea57a22fefc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb290YmFsbGVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NjgwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "footballer silhouette"
-    },
-    {
       "id": "portrait-2",
-      "description": "Portrait of a focused male footballer",
+      "description": "Portrait of Ben Carter",
       "imageUrl": "https://images.unsplash.com/photo-1764842262144-e58d386299ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "footballer portrait"
-    },
-    {
-      "id": "silhouette-3",
-      "description": "Silhouette of a footballer kicking a ball",
-      "imageUrl": "https://images.unsplash.com/photo-1592433776813-4fa76c975cc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmb290YmFsbGVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NjgwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "footballer silhouette"
     },
     {
       "id": "portrait-3",
-      "description": "Portrait of a confident male footballer",
+      "description": "Portrait of Chris Lee",
       "imageUrl": "https://images.unsplash.com/photo-1764842262144-e58d386299ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjEzNTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "footballer portrait"
-    },
-    {
-      "id": "silhouette-4",
-      "description": "Silhouette of Lionel Messi",
-      "imageUrl": "https://images.unsplash.com/photo-1660304755869-325c2ff6f02d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtZXNzaSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcwOTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "messi silhouette"
     },
     {
       "id": "portrait-4",
       "description": "Portrait of Lionel Messi",
-      "imageUrl": "https://images.unsplash.com/photo-1647234069517-4b8b51aea578?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZXNzaSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
       "imageHint": "messi portrait"
-    },
-    {
-      "id": "silhouette-5",
-      "description": "Silhouette of Cristiano Ronaldo",
-      "imageUrl": "https://images.unsplash.com/photo-1765009431694-de003c7f1654?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb25hbGRvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ronaldo silhouette"
     },
     {
       "id": "portrait-5",
       "description": "Portrait of Cristiano Ronaldo",
-      "imageUrl": "https://images.unsplash.com/photo-1630961187036-70c7aa2dca20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb25hbGRvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcwOTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_in_2023.jpg",
       "imageHint": "ronaldo portrait"
-    },
-    {
-      "id": "silhouette-6",
-      "description": "Silhouette of Neymar Jr",
-      "imageUrl": "https://images.unsplash.com/photo-1614790181201-62e045e066d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuZXltYXIlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "neymar silhouette"
     },
     {
       "id": "portrait-6",
       "description": "Portrait of Neymar Jr",
-      "imageUrl": "https://images.unsplash.com/photo-1625486062401-5cb67f70b56d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuZXltYXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Neymar_Jr._with_Al_Hilal_in_2023.jpg",
       "imageHint": "neymar portrait"
-    },
-    {
-      "id": "silhouette-7",
-      "description": "Silhouette of Kylian Mbappé",
-      "imageUrl": "https://images.unsplash.com/photo-1603939065909-dfcd3dc64573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYmFwcGUlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "mbappe silhouette"
     },
     {
       "id": "portrait-7",
       "description": "Portrait of Kylian Mbappé",
-      "imageUrl": "https://images.unsplash.com/photo-1751730740515-5bf81a1a955c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYmFwcGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/2023-03-24_UEFA_Euro_2024_Qualifying_Round_Group_B%2C_France_vs._Netherlands_-_Kylian_Mbapp%C3%A9_-_21.jpg",
       "imageHint": "mbappe portrait"
-    },
-    {
-      "id": "silhouette-8",
-      "description": "Silhouette of Mohamed Salah",
-      "imageUrl": "https://images.unsplash.com/photo-1542507815265-3e0105099f95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzYWxhaCUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcwOTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "salah silhouette"
     },
     {
       "id": "portrait-8",
       "description": "Portrait of Mohamed Salah",
-      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2FsYWglMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mohamed_Salah_2023.jpg",
       "imageHint": "salah portrait"
-    },
-    {
-      "id": "silhouette-9",
-      "description": "Silhouette of Zinedine Zidane",
-      "imageUrl": "https://images.unsplash.com/photo-1763392079938-a50d265d43f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8emlkYW5lJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "zidane silhouette"
     },
     {
       "id": "portrait-9",
       "description": "Portrait of Zinedine Zidane",
-      "imageUrl": "https://images.unsplash.com/photo-1748722144965-6f7a17a87570?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx6aWRhbmUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg",
       "imageHint": "zidane portrait"
-    },
-    {
-      "id": "silhouette-10",
-      "description": "Silhouette of Ronaldo Nazario",
-      "imageUrl": "https://images.unsplash.com/photo-1697806391150-41e6cbceaff4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb25hbGRvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ronaldo silhouette"
     },
     {
       "id": "portrait-10",
       "description": "Portrait of Ronaldo Nazario",
-      "imageUrl": "https://images.unsplash.com/photo-1719404363999-5145022af635?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb25hbGRvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcwOTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ronaldo_Naz%C3%A1rio_de_Lima_at_the_2018_FIFA_World_Cup.jpg",
       "imageHint": "ronaldo portrait"
-    },
-    {
-      "id": "silhouette-11",
-      "description": "Silhouette of Ronaldinho",
-      "imageUrl": "https://images.unsplash.com/photo-1655146475168-aa4fcaeed59a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb25hbGRpbmhvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ronaldinho silhouette"
     },
     {
       "id": "portrait-11",
       "description": "Portrait of Ronaldinho",
-      "imageUrl": "https://images.unsplash.com/photo-1529629468183-b9cddd7be13b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb25hbGRpbmhvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Ronaldinho_in_2017.jpg/800px-Ronaldinho_in_2017.jpg",
       "imageHint": "ronaldinho portrait"
-    },
-    {
-      "id": "silhouette-12",
-      "description": "Silhouette of Pele",
-      "imageUrl": "https://images.unsplash.com/photo-1716292658444-c96a1bb797e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZWxlJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pele silhouette"
     },
     {
       "id": "portrait-12",
       "description": "Portrait of Pele",
-      "imageUrl": "https://images.unsplash.com/photo-1651534400411-eaf227f82ee4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVsZSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Pel%C3%A9_in_New_York_in_1976.jpg",
       "imageHint": "pele portrait"
-    },
-    {
-      "id": "silhouette-13",
-      "description": "Silhouette of Diego Maradona",
-      "imageUrl": "https://images.unsplash.com/photo-1646554623898-db678ceff98e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYXJhZG9uYSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "maradona silhouette"
     },
     {
       "id": "portrait-13",
       "description": "Portrait of Diego Maradona",
-      "imageUrl": "https://images.unsplash.com/photo-1762805026672-7fca71270a97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYXJhZG9uYSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Maradona-Mundial_86_con_la_copa.jpg",
       "imageHint": "maradona portrait"
-    },
-    {
-      "id": "silhouette-14",
-      "description": "Silhouette of Johan Cruyff",
-      "imageUrl": "https://images.unsplash.com/photo-1579043434104-1635b7c10283?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjcnV5ZmYlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cruyff silhouette"
     },
     {
       "id": "portrait-14",
       "description": "Portrait of Johan Cruyff",
-      "imageUrl": "https://images.unsplash.com/photo-1741036379058-cca704d04101?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcnV5ZmYlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Johan_Cruijff_1974c.jpg",
       "imageHint": "cruyff portrait"
-    },
-    {
-      "id": "silhouette-15",
-      "description": "Silhouette of Franz Beckenbauer",
-      "imageUrl": "https://images.unsplash.com/photo-1563166044-661667b14c33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxiZWNrZW5iYXVlciUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "beckenbauer silhouette"
     },
     {
       "id": "portrait-15",
       "description": "Portrait of Franz Beckenbauer",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190461-eeda3ba59bc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWNrZW5iYXVlciUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Franz_Beckenbauer_1973.jpg",
       "imageHint": "beckenbauer portrait"
-    },
-    {
-      "id": "silhouette-16",
-      "description": "Silhouette of Michel Platini",
-      "imageUrl": "https://images.unsplash.com/photo-1764535701534-edb1e0ad317c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwbGF0aW5pJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "platini silhouette"
     },
     {
       "id": "portrait-16",
       "description": "Portrait of Michel Platini",
-      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwbGF0aW5pJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Platini_EURO_1984.jpg",
       "imageHint": "platini portrait"
-    },
-    {
-      "id": "silhouette-17",
-      "description": "Silhouette of Gerd Müller",
-      "imageUrl": "https://images.unsplash.com/photo-1649300824722-c1dc60936ca3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtdWxsZXIlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "muller silhouette"
     },
     {
       "id": "portrait-17",
       "description": "Portrait of Gerd Müller",
-      "imageUrl": "https://images.unsplash.com/photo-1752317591547-745de02a572e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdWxsZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Gerd_M%C3%BCller_1974.jpg",
       "imageHint": "muller portrait"
-    },
-    {
-      "id": "silhouette-18",
-      "description": "Silhouette of Alfredo Di Stéfano",
-      "imageUrl": "https://images.unsplash.com/photo-1741899940455-e73ff4b20e6f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGVmYW5vJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "stefano silhouette"
     },
     {
       "id": "portrait-18",
       "description": "Portrait of Alfredo Di Stéfano",
-      "imageUrl": "https://images.unsplash.com/photo-1689258077068-75eb291e503b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdGVmYW5vJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Alfredo_di_St%C3%A9fano_-_1962.jpg",
       "imageHint": "stefano portrait"
-    },
-    {
-      "id": "silhouette-19",
-      "description": "Silhouette of Ferenc Puskás",
-      "imageUrl": "https://images.unsplash.com/photo-1602465691388-84873dd62ad6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwdXNrYXMlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "puskas silhouette"
     },
     {
       "id": "portrait-19",
       "description": "Portrait of Ferenc Puskás",
-      "imageUrl": "https://images.unsplash.com/photo-1749755417237-1bc0ba8125f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwdXNrYXMlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Puskas_Ferenc_1953.jpg",
       "imageHint": "puskas portrait"
-    },
-    {
-      "id": "silhouette-20",
-      "description": "Silhouette of Lev Yashin",
-      "imageUrl": "https://images.unsplash.com/photo-1703069168820-84657d69a7a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx5YXNoaW4lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "yashin silhouette"
     },
     {
       "id": "portrait-20",
       "description": "Portrait of Lev Yashin",
-      "imageUrl": "https://images.unsplash.com/photo-1698156955011-95251a23ee1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8eWFzaGluJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Lev_Yashin_in_1963.jpg",
       "imageHint": "yashin portrait"
-    },
-    {
-      "id": "silhouette-21",
-      "description": "Silhouette of Eusébio",
-      "imageUrl": "https://images.unsplash.com/photo-1600172454284-934feca24ccd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxldXNlYmlvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "eusebio silhouette"
     },
     {
       "id": "portrait-21",
       "description": "Portrait of Eusébio",
-      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxldXNlYmlvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Eus%C3%A9bio_Benfica_1968.jpg",
       "imageHint": "eusebio portrait"
-    },
-    {
-      "id": "silhouette-22",
-      "description": "Silhouette of George Best",
-      "imageUrl": "https://images.unsplash.com/photo-1562585398-fbf461aec9a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxiZXN0JTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "best silhouette"
     },
     {
       "id": "portrait-22",
       "description": "Portrait of George Best",
-      "imageUrl": "https://images.unsplash.com/photo-1649503116494-b07b8f561c21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZXN0JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/George_Best_in_1973.jpg",
       "imageHint": "best portrait"
-    },
-    {
-      "id": "silhouette-23",
-      "description": "Silhouette of Bobby Charlton",
-      "imageUrl": "https://images.unsplash.com/photo-1759679817294-955edc72cf5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGFybHRvbiUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "charlton silhouette"
     },
     {
       "id": "portrait-23",
       "description": "Portrait of Bobby Charlton",
-      "imageUrl": "https://images.unsplash.com/photo-1750926013469-9d8f680d8aff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaGFybHRvbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Bobby_Charlton_in_1965.jpg",
       "imageHint": "charlton portrait"
-    },
-    {
-      "id": "silhouette-24",
-      "description": "Silhouette of Paolo Maldini",
-      "imageUrl": "https://images.unsplash.com/photo-1563166044-661667b14c33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYWxkaW5pJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "maldini silhouette"
     },
     {
       "id": "portrait-24",
       "description": "Portrait of Paolo Maldini",
-      "imageUrl": "https://images.unsplash.com/photo-1695840358933-16dd7baa6dfb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYWxkaW5pJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Paolo_Maldini_2005.jpg",
       "imageHint": "maldini portrait"
-    },
-    {
-      "id": "silhouette-25",
-      "description": "Silhouette of Franco Baresi",
-      "imageUrl": "https://images.unsplash.com/photo-1684965468365-0aaf94d3cf71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiYXJlc2klMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "baresi silhouette"
     },
     {
       "id": "portrait-25",
       "description": "Portrait of Franco Baresi",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiYXJlc2klMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Franco_Baresi_1988.jpg",
       "imageHint": "baresi portrait"
-    },
-    {
-      "id": "silhouette-26",
-      "description": "Silhouette of Cafu",
-      "imageUrl": "https://images.unsplash.com/photo-1655416393940-75094038c737?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FmdSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cafu silhouette"
     },
     {
       "id": "portrait-26",
       "description": "Portrait of Cafu",
-      "imageUrl": "https://images.unsplash.com/photo-1611575855005-27a52418f554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWZ1JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Cafu_2007.jpg",
       "imageHint": "cafu portrait"
-    },
-    {
-      "id": "silhouette-27",
-      "description": "Silhouette of Roberto Carlos",
-      "imageUrl": "https://images.unsplash.com/photo-1542357411977-726a8931ee8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXJsb3MlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "carlos silhouette"
     },
     {
       "id": "portrait-27",
       "description": "Portrait of Roberto Carlos",
-      "imageUrl": "https://images.unsplash.com/photo-1644871107433-c14f3cf5ec1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXJsb3MlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Roberto_Carlos_2006.jpg",
       "imageHint": "carlos portrait"
-    },
-    {
-      "id": "silhouette-28",
-      "description": "Silhouette of Zlatan Ibrahimović",
-      "imageUrl": "https://images.unsplash.com/photo-1736359783721-1a22f7041556?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx6bGF0YW4lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "zlatan silhouette"
     },
     {
       "id": "portrait-28",
       "description": "Portrait of Zlatan Ibrahimović",
-      "imageUrl": "https://images.unsplash.com/photo-1712145176765-cc1a308331e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx6bGF0YW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Zlatan_Ibrahimovi%C4%87_in_2018.jpg",
       "imageHint": "zlatan portrait"
-    },
-    {
-      "id": "silhouette-29",
-      "description": "Silhouette of Thierry Henry",
-      "imageUrl": "https://images.unsplash.com/photo-1757494516307-810b3ead1dbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoZW5yeSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "henry silhouette"
     },
     {
       "id": "portrait-29",
       "description": "Portrait of Thierry Henry",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190358-aff8c1c1d72a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGVucnklMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Thierry_Henry_2007.jpg",
       "imageHint": "henry portrait"
-    },
-    {
-      "id": "silhouette-30",
-      "description": "Silhouette of Dennis Bergkamp",
-      "imageUrl": "https://images.unsplash.com/photo-1545033691-015d9d4b508d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiZXJna2FtcCUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "bergkamp silhouette"
     },
     {
       "id": "portrait-30",
       "description": "Portrait of Dennis Bergkamp",
-      "imageUrl": "https://images.unsplash.com/photo-1604916932798-c4a82d922004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxiZXJna2FtcCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Dennis_Bergkamp_1998.jpg",
       "imageHint": "bergkamp portrait"
-    },
-    {
-      "id": "silhouette-31",
-      "description": "Silhouette of Patrick Vieira",
-      "imageUrl": "https://picsum.photos/seed/31/600/800",
-      "imageHint": "vieira silhouette"
     },
     {
       "id": "portrait-31",
       "description": "Portrait of Patrick Vieira",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190461-eeda3ba59bc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2aWVpcmElMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Patrick_Vieira_2006.jpg",
       "imageHint": "vieira portrait"
-    },
-    {
-      "id": "silhouette-32",
-      "description": "Silhouette of Roy Keane",
-      "imageUrl": "https://images.unsplash.com/photo-1531592314932-72e9d087e8c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxrZWFuZSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "keane silhouette"
     },
     {
       "id": "portrait-32",
       "description": "Portrait of Roy Keane",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190461-eeda3ba59bc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZWFuZSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Roy_Keane_2005.jpg",
       "imageHint": "keane portrait"
-    },
-    {
-      "id": "silhouette-33",
-      "description": "Silhouette of Paul Scholes",
-      "imageUrl": "https://images.unsplash.com/photo-1716292658444-c96a1bb797e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzY2hvbGVzJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "scholes silhouette"
     },
     {
       "id": "portrait-33",
       "description": "Portrait of Paul Scholes",
-      "imageUrl": "https://images.unsplash.com/photo-1748200100041-3d815ae01dd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2Nob2xlcyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Paul_Scholes_2011.jpg",
       "imageHint": "scholes portrait"
-    },
-    {
-      "id": "silhouette-34",
-      "description": "Silhouette of Ryan Giggs",
-      "imageUrl": "https://images.unsplash.com/photo-1610792935894-66af6c337793?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnaWdncyUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "giggs silhouette"
     },
     {
       "id": "portrait-34",
       "description": "Portrait of Ryan Giggs",
-      "imageUrl": "https://images.unsplash.com/photo-1748288166888-f1bd5d6ef9ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxnaWdncyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Ryan_Giggs_2011.jpg",
       "imageHint": "giggs portrait"
-    },
-    {
-      "id": "silhouette-35",
-      "description": "Silhouette of David Beckham",
-      "imageUrl": "https://images.unsplash.com/photo-1748499426724-0437c83b0ec1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiZWNraGFtJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "beckham silhouette"
     },
     {
       "id": "portrait-35",
       "description": "Portrait of David Beckham",
-      "imageUrl": "https://images.unsplash.com/photo-1642291373702-6fa3f68b08fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWNraGFtJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/David_Beckham_2007.jpg",
       "imageHint": "beckham portrait"
-    },
-    {
-      "id": "silhouette-36",
-      "description": "Silhouette of Steven Gerrard",
-      "imageUrl": "https://images.unsplash.com/photo-1575196661754-9954a88dd833?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnZXJyYXJkJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gerrard silhouette"
     },
     {
       "id": "portrait-36",
       "description": "Portrait of Steven Gerrard",
-      "imageUrl": "https://images.unsplash.com/photo-1705168385825-21c3f89c7074?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnZXJyYXJkJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Steven_Gerrard_2008.jpg",
       "imageHint": "gerrard portrait"
-    },
-    {
-      "id": "silhouette-37",
-      "description": "Silhouette of Frank Lampard",
-      "imageUrl": "https://images.unsplash.com/photo-1495643388881-681f0ff60d27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsYW1wYXJkJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "lampard silhouette"
     },
     {
       "id": "portrait-37",
       "description": "Portrait of Frank Lampard",
-      "imageUrl": "https://images.unsplash.com/photo-1746906921808-f4fada1cab0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYW1wYXJkJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Frank_Lampard_2009.jpg",
       "imageHint": "lampard portrait"
-    },
-    {
-      "id": "silhouette-38",
-      "description": "Silhouette of John Terry",
-      "imageUrl": "https://images.unsplash.com/photo-1716292658444-c96a1bb797e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZXJyeSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "terry silhouette"
     },
     {
       "id": "portrait-38",
       "description": "Portrait of John Terry",
-      "imageUrl": "https://images.unsplash.com/photo-1748723941010-3822af70f9de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZXJyeSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/John_Terry_2011.jpg",
       "imageHint": "terry portrait"
-    },
-    {
-      "id": "silhouette-39",
-      "description": "Silhouette of Didier Drogba",
-      "imageUrl": "https://images.unsplash.com/photo-1748215539880-c92361ba62c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkcm9nYmElMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "drogba silhouette"
     },
     {
       "id": "portrait-39",
       "description": "Portrait of Didier Drogba",
-      "imageUrl": "https://images.unsplash.com/photo-1749755417237-1bc0ba8125f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkcm9nYmElMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Didier_Drogba_2010.jpg",
       "imageHint": "drogba portrait"
-    },
-    {
-      "id": "silhouette-40",
-      "description": "Silhouette of Andrés Iniesta",
-      "imageUrl": "https://images.unsplash.com/photo-1602465691388-84873dd62ad6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbmllc3RhJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "iniesta silhouette"
     },
     {
       "id": "portrait-40",
       "description": "Portrait of Andrés Iniesta",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmllc3RhJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Andr%C3%A9s_Iniesta_2017.jpg",
       "imageHint": "iniesta portrait"
-    },
-    {
-      "id": "silhouette-41",
-      "description": "Silhouette of Xavi Hernandez",
-      "imageUrl": "https://images.unsplash.com/photo-1759352896664-b3f963862b95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx4YXZpJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "xavi silhouette"
     },
     {
       "id": "portrait-41",
       "description": "Portrait of Xavi Hernandez",
-      "imageUrl": "https://images.unsplash.com/photo-1751612428202-5fe081d764ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx4YXZpJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Xavi_Hern%C3%A1ndez_2011.jpg",
       "imageHint": "xavi portrait"
-    },
-    {
-      "id": "silhouette-42",
-      "description": "Silhouette of Carles Puyol",
-      "imageUrl": "https://images.unsplash.com/photo-1603939065909-dfcd3dc64573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwdXlvbCUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "puyol silhouette"
     },
     {
       "id": "portrait-42",
       "description": "Portrait of Carles Puyol",
-      "imageUrl": "https://images.unsplash.com/photo-1734092916521-053b3ffc706b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwdXlvbCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Carles_Puyol_2010.jpg",
       "imageHint": "puyol portrait"
-    },
-    {
-      "id": "silhouette-43",
-      "description": "Silhouette of Sergio Busquets",
-      "imageUrl": "https://images.unsplash.com/photo-1741899940455-e73ff4b20e6f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxidXNxdWV0cyUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "busquets silhouette"
     },
     {
       "id": "portrait-43",
       "description": "Portrait of Sergio Busquets",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190461-eeda3ba59bc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNxdWV0cyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Sergio_Busquets_2019.jpg",
       "imageHint": "busquets portrait"
-    },
-    {
-      "id": "silhouette-44",
-      "description": "Silhouette of Gerard Piqué",
-      "imageUrl": "https://images.unsplash.com/photo-1716292658444-c96a1bb797e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwaXF1ZSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pique silhouette"
     },
     {
       "id": "portrait-44",
       "description": "Portrait of Gerard Piqué",
-      "imageUrl": "https://images.unsplash.com/photo-1618622127587-3261f2b2f553?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaXF1ZSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Gerard_Piqu%C3%A9_2018.jpg",
       "imageHint": "pique portrait"
-    },
-    {
-      "id": "silhouette-45",
-      "description": "Silhouette of Sergio Ramos",
-      "imageUrl": "https://images.unsplash.com/photo-1716959694576-36e87d176230?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyYW1vcyUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ramos silhouette"
     },
     {
       "id": "portrait-45",
       "description": "Portrait of Sergio Ramos",
-      "imageUrl": "https://images.unsplash.com/photo-1713118775384-ad8a2965187b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyYW1vcyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Sergio_Ramos_2018.jpg",
       "imageHint": "ramos portrait"
-    },
-    {
-      "id": "silhouette-46",
-      "description": "Silhouette of Iker Casillas",
-      "imageUrl": "https://images.unsplash.com/photo-1641928680244-cc85ac491c30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXNpbGxhcyUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "casillas silhouette"
     },
     {
       "id": "portrait-46",
       "description": "Portrait of Iker Casillas",
-      "imageUrl": "https://images.unsplash.com/photo-1609930248944-2ebd324b772b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXNpbGxhcyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Iker_Casillas_2017.jpg",
       "imageHint": "casillas portrait"
-    },
-    {
-      "id": "silhouette-47",
-      "description": "Silhouette of Manuel Neuer",
-      "imageUrl": "https://images.unsplash.com/photo-1644843521792-54c459274f4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuZXVlciUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "neuer silhouette"
     },
     {
       "id": "portrait-47",
       "description": "Portrait of Manuel Neuer",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxuZXVlciUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Manuel_Neuer_2018.jpg",
       "imageHint": "neuer portrait"
-    },
-    {
-      "id": "silhouette-48",
-      "description": "Silhouette of Gianluigi Buffon",
-      "imageUrl": "https://images.unsplash.com/photo-1684965468365-0aaf94d3cf71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxidWZmb24lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "buffon silhouette"
     },
     {
       "id": "portrait-48",
       "description": "Portrait of Gianluigi Buffon",
-      "imageUrl": "https://images.unsplash.com/photo-1733669945438-eb98343348d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidWZmb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Gianluigi_Buffon_2017.jpg",
       "imageHint": "buffon portrait"
-    },
-    {
-      "id": "silhouette-49",
-      "description": "Silhouette of Oliver Kahn",
-      "imageUrl": "https://images.unsplash.com/photo-1563166044-661667b14c33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxrYWhuJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "kahn silhouette"
     },
     {
       "id": "portrait-49",
       "description": "Portrait of Oliver Kahn",
-      "imageUrl": "https://images.unsplash.com/photo-1620500152245-e782596b72dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxrYWhuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Oliver_Kahn_2010.jpg",
       "imageHint": "kahn portrait"
-    },
-    {
-      "id": "silhouette-50",
-      "description": "Silhouette of Peter Schmeichel",
-      "imageUrl": "https://images.unsplash.com/photo-1716292658444-c96a1bb797e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2htZWljaGVsJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "schmeichel silhouette"
     },
     {
       "id": "portrait-50",
       "description": "Portrait of Peter Schmeichel",
-      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzY2htZWljaGVsJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Peter_Schmeichel_2008.jpg",
       "imageHint": "schmeichel portrait"
-    },
-    {
-      "id": "silhouette-51",
-      "description": "Silhouette of Edwin van der Sar",
-      "imageUrl": "https://images.unsplash.com/photo-1608364113011-57b9b5497b07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzYXIlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sar silhouette"
     },
     {
       "id": "portrait-51",
       "description": "Portrait of Edwin van der Sar",
-      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Edwin_van_der_Sar_2011.jpg",
       "imageHint": "sar portrait"
-    },
-    {
-      "id": "silhouette-52",
-      "description": "Silhouette of Petr Čech",
-      "imageUrl": "https://images.unsplash.com/photo-1594153785839-009bbb67b8b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjZWNoJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cech silhouette"
     },
     {
       "id": "portrait-52",
       "description": "Portrait of Petr Čech",
-      "imageUrl": "https://picsum.photos/seed/p52/600/800",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Petr_%C4%8Cech_2018.jpg",
       "imageHint": "cech portrait"
-    },
-    {
-      "id": "silhouette-53",
-      "description": "Silhouette of Fabio Cannavaro",
-      "imageUrl": "https://images.unsplash.com/photo-1646238767829-98021b31e307?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYW5uYXZhcm8lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cannavaro silhouette"
     },
     {
       "id": "portrait-53",
       "description": "Portrait of Fabio Cannavaro",
-      "imageUrl": "https://images.unsplash.com/photo-1751730740434-a4bf3d89f984?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYW5uYXZhcm8lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Fabio_Cannavaro_2010.jpg",
       "imageHint": "cannavaro portrait"
-    },
-    {
-      "id": "silhouette-54",
-      "description": "Silhouette of Alessandro Nesta",
-      "imageUrl": "https://images.unsplash.com/photo-1651335944644-33c89ed94cc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuZXN0YSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "nesta silhouette"
     },
     {
       "id": "portrait-54",
       "description": "Portrait of Alessandro Nesta",
-      "imageUrl": "https://picsum.photos/seed/p54/600/800",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Alessandro_Nesta_2007.jpg",
       "imageHint": "nesta portrait"
-    },
-    {
-      "id": "silhouette-55",
-      "description": "Silhouette of Lilian Thuram",
-      "imageUrl": "https://images.unsplash.com/photo-1708572660179-ca6b1bc17be0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0aHVyYW0lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "thuram silhouette"
     },
     {
       "id": "portrait-55",
       "description": "Portrait of Lilian Thuram",
-      "imageUrl": "https://images.unsplash.com/photo-1734092916521-053b3ffc706b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0aHVyYW0lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Lilian_Thuram_2006.jpg",
       "imageHint": "thuram portrait"
-    },
-    {
-      "id": "silhouette-56",
-      "description": "Silhouette of Marcel Desailly",
-      "imageUrl": "https://images.unsplash.com/photo-1759679817294-955edc72cf5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNhaWxseSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "desailly silhouette"
     },
     {
       "id": "portrait-56",
       "description": "Portrait of Marcel Desailly",
-      "imageUrl": "https://images.unsplash.com/photo-1586857071455-1e7fa5cf57fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkZXNhaWxseSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Marcel_Desailly_2008.jpg",
       "imageHint": "desailly portrait"
-    },
-    {
-      "id": "silhouette-57",
-      "description": "Silhouette of Laurent Blanc",
-      "imageUrl": "https://images.unsplash.com/photo-1711209510425-27b9ab4c2ff6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxibGFuYyUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "blanc silhouette"
     },
     {
       "id": "portrait-57",
       "description": "Portrait of Laurent Blanc",
-      "imageUrl": "https://images.unsplash.com/photo-1737877604154-aa50ec65cbb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxibGFuYyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Laurent_Blanc_2012.jpg",
       "imageHint": "blanc portrait"
-    },
-    {
-      "id": "silhouette-58",
-      "description": "Silhouette of Fernando Hierro",
-      "imageUrl": "https://images.unsplash.com/photo-1623245584913-ea3a8a8d6529?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGllcnJvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hierro silhouette"
     },
     {
       "id": "portrait-58",
       "description": "Portrait of Fernando Hierro",
-      "imageUrl": "https://images.unsplash.com/photo-1705168385825-21c3f89c7074?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoaWVycm8lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Fernando_Hierro_2018.jpg",
       "imageHint": "hierro portrait"
-    },
-    {
-      "id": "silhouette-59",
-      "description": "Silhouette of Ruud Gullit",
-      "imageUrl": "https://images.unsplash.com/photo-1759679817294-955edc72cf5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxndWxsaXQlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gullit silhouette"
     },
     {
       "id": "portrait-59",
       "description": "Portrait of Ruud Gullit",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3VsbGl0JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ruud_Gullit_2011.jpg",
       "imageHint": "gullit portrait"
-    },
-    {
-      "id": "silhouette-60",
-      "description": "Silhouette of Marco van Basten",
-      "imageUrl": "https://images.unsplash.com/photo-1708572660179-ca6b1bc17be0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiYXN0ZW4lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "basten silhouette"
     },
     {
       "id": "portrait-60",
       "description": "Portrait of Marco van Basten",
-      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiYXN0ZW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Marco_van_Basten_1988.jpg",
       "imageHint": "basten portrait"
-    },
-    {
-      "id": "silhouette-61",
-      "description": "Silhouette of Frank Rijkaard",
-      "imageUrl": "https://images.unsplash.com/photo-1736359783721-1a22f7041556?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmlqa2FhcmQlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "rijkaard silhouette"
     },
     {
       "id": "portrait-61",
       "description": "Portrait of Frank Rijkaard",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190358-aff8c1c1d72a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyaWprYWFyZCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Frank_Rijkaard_2006.jpg",
       "imageHint": "rijkaard portrait"
-    },
-    {
-      "id": "silhouette-62",
-      "description": "Silhouette of Lothar Matthäus",
-      "imageUrl": "https://picsum.photos/seed/62/600/800",
-      "imageHint": "matthaus silhouette"
     },
     {
       "id": "portrait-62",
       "description": "Portrait of Lothar Matthäus",
-      "imageUrl": "https://images.unsplash.com/photo-1741336649522-f0652dfdab1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYXR0aGF1cyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Lothar_Matth%C3%A4us_2018.jpg",
       "imageHint": "matthaus portrait"
-    },
-    {
-      "id": "silhouette-63",
-      "description": "Silhouette of Jürgen Klinsmann",
-      "imageUrl": "https://images.unsplash.com/photo-1683710761537-0d2a0c8674cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxrbGluc21hbm4lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "klinsmann silhouette"
     },
     {
       "id": "portrait-63",
       "description": "Portrait of Jürgen Klinsmann",
-      "imageUrl": "https://images.unsplash.com/photo-1743267216980-a5ffe3766818?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrbGluc21hbm4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/J%C3%BCrgen_Klinsmann_2018.jpg",
       "imageHint": "klinsmann portrait"
-    },
-    {
-      "id": "silhouette-64",
-      "description": "Silhouette of Karl-Heinz Rummenigge",
-      "imageUrl": "https://images.unsplash.com/photo-1638005101665-18d79f49bc07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxydW1tZW5pZ2dlJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "rummenigge silhouette"
     },
     {
       "id": "portrait-64",
       "description": "Portrait of Karl-Heinz Rummenigge",
-      "imageUrl": "https://images.unsplash.com/photo-1751730740515-5bf81a1a955c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cnVtbWVuaWdnZSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Karl-Heinz_Rummenigge_2018.jpg",
       "imageHint": "rummenigge portrait"
-    },
-    {
-      "id": "silhouette-65",
-      "description": "Silhouette of Hristo Stoichkov",
-      "imageUrl": "https://images.unsplash.com/photo-1701615895911-f1e8e4bf0229?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdG9pY2hrb3YlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "stoichkov silhouette"
     },
     {
       "id": "portrait-65",
       "description": "Portrait of Hristo Stoichkov",
-      "imageUrl": "https://images.unsplash.com/photo-1748288166888-f1bd5d6ef9ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdG9pY2hrb3YlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Hristo_Stoichkov_2010.jpg",
       "imageHint": "stoichkov portrait"
-    },
-    {
-      "id": "silhouette-66",
-      "description": "Silhouette of Gheorghe Hagi",
-      "imageUrl": "https://images.unsplash.com/photo-1646554623898-db678ceff98e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoYWdpJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hagi silhouette"
     },
     {
       "id": "portrait-66",
       "description": "Portrait of Gheorghe Hagi",
-      "imageUrl": "https://images.unsplash.com/photo-1718863948491-563344eb8be9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYWdpJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Gheorghe_Hagi_2018.jpg",
       "imageHint": "hagi portrait"
-    },
-    {
-      "id": "silhouette-67",
-      "description": "Silhouette of Michael Laudrup",
-      "imageUrl": "https://images.unsplash.com/photo-1563166044-661667b14c33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYXVkcnVwJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "laudrup silhouette"
     },
     {
       "id": "portrait-67",
       "description": "Portrait of Michael Laudrup",
-      "imageUrl": "https://images.unsplash.com/photo-1731343887062-6c99daf5287e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsYXVkcnVwJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Michael_Laudrup_2012.jpg",
       "imageHint": "laudrup portrait"
-    },
-    {
-      "id": "silhouette-68",
-      "description": "Silhouette of Brian Laudrup",
-      "imageUrl": "https://images.unsplash.com/photo-1602465691388-84873dd62ad6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsYXVkcnVwJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "laudrup silhouette"
     },
     {
       "id": "portrait-68",
       "description": "Portrait of Brian Laudrup",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsYXVkcnVwJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Brian_Laudrup_2011.jpg",
       "imageHint": "laudrup portrait"
-    },
-    {
-      "id": "silhouette-69",
-      "description": "Silhouette of Roberto Baggio",
-      "imageUrl": "https://images.unsplash.com/photo-1615209223231-866f059fa7cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWdnaW8lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "baggio silhouette"
     },
     {
       "id": "portrait-69",
       "description": "Portrait of Roberto Baggio",
-      "imageUrl": "https://images.unsplash.com/photo-1733586361735-cc9bfd228503?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxiYWdnaW8lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Roberto_Baggio_2001.jpg",
       "imageHint": "baggio portrait"
-    },
-    {
-      "id": "silhouette-70",
-      "description": "Silhouette of Alessandro Del Piero",
-      "imageUrl": "https://images.unsplash.com/photo-1689771727227-594248dd20e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwaWVybyUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "piero silhouette"
     },
     {
       "id": "portrait-70",
       "description": "Portrait of Alessandro Del Piero",
-      "imageUrl": "https://images.unsplash.com/photo-1750926013072-46193ef513f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwaWVybyUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Alessandro_Del_Piero_2012.jpg",
       "imageHint": "piero portrait"
-    },
-    {
-      "id": "silhouette-71",
-      "description": "Silhouette of Francesco Totti",
-      "imageUrl": "https://images.unsplash.com/photo-1716292658444-c96a1bb797e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0b3R0aSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "totti silhouette"
     },
     {
       "id": "portrait-71",
       "description": "Portrait of Francesco Totti",
-      "imageUrl": "https://picsum.photos/seed/p71/600/800",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Francesco_Totti_2012.jpg",
       "imageHint": "totti portrait"
-    },
-    {
-      "id": "silhouette-72",
-      "description": "Silhouette of Gabriel Batistuta",
-      "imageUrl": "https://images.unsplash.com/photo-1655903583928-2f18ff82642d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmF0aXN0dXRhJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "batistuta silhouette"
     },
     {
       "id": "portrait-72",
       "description": "Portrait of Gabriel Batistuta",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190358-aff8c1c1d72a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiYXRpc3R1dGElMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gabriel_Batistuta_2011.jpg",
       "imageHint": "batistuta portrait"
-    },
-    {
-      "id": "silhouette-73",
-      "description": "Silhouette of Hernán Crespo",
-      "imageUrl": "https://images.unsplash.com/photo-1683564766990-74ab5353d9c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3Jlc3BvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "crespo silhouette"
     },
     {
       "id": "portrait-73",
       "description": "Portrait of Hernán Crespo",
-      "imageUrl": "https://images.unsplash.com/photo-1743267216980-a5ffe3766818?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjcmVzcG8lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Hern%C3%A1n_Crespo_2011.jpg",
       "imageHint": "crespo portrait"
-    },
-    {
-      "id": "silhouette-74",
-      "description": "Silhouette of Pavel Nedvěd",
-      "imageUrl": "https://images.unsplash.com/photo-1584600284083-d91e33a83b5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuZWR2ZWQlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "nedved silhouette"
     },
     {
       "id": "portrait-74",
       "description": "Portrait of Pavel Nedvěd",
-      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuZWR2ZWQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Pavel_Nedv%C4%9Bd_2012.jpg",
       "imageHint": "nedved portrait"
-    },
-    {
-      "id": "silhouette-75",
-      "description": "Silhouette of Andriy Shevchenko",
-      "imageUrl": "https://images.unsplash.com/photo-1627140396257-cd24aa8173ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzaGV2Y2hlbmtvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "shevchenko silhouette"
     },
     {
       "id": "portrait-75",
       "description": "Portrait of Andriy Shevchenko",
-      "imageUrl": "https://images.unsplash.com/photo-1751058127276-2b27ddd959fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzaGV2Y2hlbmtvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Andriy_Shevchenko_2012.jpg",
       "imageHint": "shevchenko portrait"
-    },
-    {
-      "id": "silhouette-76",
-      "description": "Silhouette of Kaká",
-      "imageUrl": "https://picsum.photos/seed/76/600/800",
-      "imageHint": "kaka silhouette"
     },
     {
       "id": "portrait-76",
       "description": "Portrait of Kaká",
-      "imageUrl": "https://images.unsplash.com/photo-1581352672926-56ce85529aa5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxrYWthJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Kak%C3%A1_2012.jpg",
       "imageHint": "kaka portrait"
-    },
-    {
-      "id": "silhouette-77",
-      "description": "Silhouette of Luís Figo",
-      "imageUrl": "https://images.unsplash.com/photo-1757494516307-810b3ead1dbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmaWdvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "figo silhouette"
     },
     {
       "id": "portrait-77",
       "description": "Portrait of Luís Figo",
-      "imageUrl": "https://images.unsplash.com/photo-1610316526263-b811be6cd6d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmaWdvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Lu%C3%ADs_Figo_2012.jpg",
       "imageHint": "figo portrait"
-    },
-    {
-      "id": "silhouette-78",
-      "description": "Silhouette of Rui Costa",
-      "imageUrl": "https://images.unsplash.com/photo-1702655358646-9622b269503a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3N0YSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "costa silhouette"
     },
     {
       "id": "portrait-78",
       "description": "Portrait of Rui Costa",
-      "imageUrl": "https://images.unsplash.com/photo-1702655358735-39bef49be5d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb3N0YSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rui_Costa_2012.jpg",
       "imageHint": "costa portrait"
-    },
-    {
-      "id": "silhouette-79",
-      "description": "Silhouette of Deco",
-      "imageUrl": "https://images.unsplash.com/photo-1563166044-661667b14c33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkZWNvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "deco silhouette"
     },
     {
       "id": "portrait-79",
       "description": "Portrait of Deco",
-      "imageUrl": "https://images.unsplash.com/photo-1700605293509-deefb8088c7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZWNvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Deco_2012.jpg",
       "imageHint": "deco portrait"
-    },
-    {
-      "id": "silhouette-80",
-      "description": "Silhouette of Clarence Seedorf",
-      "imageUrl": "https://images.unsplash.com/photo-1715811336307-3927fda8c9b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzZWVkb3JmJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "seedorf silhouette"
     },
     {
       "id": "portrait-80",
       "description": "Portrait of Clarence Seedorf",
-      "imageUrl": "https://images.unsplash.com/photo-1743267216980-a5ffe3766818?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzZWVkb3JmJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Clarence_Seedorf_2012.jpg",
       "imageHint": "seedorf portrait"
-    },
-    {
-      "id": "silhouette-81",
-      "description": "Silhouette of Edgar Davids",
-      "imageUrl": "https://images.unsplash.com/photo-1642031726598-87a912ca42b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGF2aWRzJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "davids silhouette"
     },
     {
       "id": "portrait-81",
       "description": "Portrait of Edgar Davids",
-      "imageUrl": "https://images.unsplash.com/photo-1751574979657-5749d75b8013?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYXZpZHMlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Edgar_Davids_2012.jpg",
       "imageHint": "davids portrait"
-    },
-    {
-      "id": "silhouette-82",
-      "description": "Silhouette of Jaap Stam",
-      "imageUrl": "https://images.unsplash.com/photo-1668941350936-b4f9ad5caead?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RhbSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "stam silhouette"
     },
     {
       "id": "portrait-82",
       "description": "Portrait of Jaap Stam",
-      "imageUrl": "https://images.unsplash.com/photo-1741805190461-eeda3ba59bc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdGFtJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Jaap_Stam_2012.jpg",
       "imageHint": "stam portrait"
-    },
-    {
-      "id": "silhouette-83",
-      "description": "Silhouette of Raúl González",
-      "imageUrl": "https://images.unsplash.com/photo-1736359783721-1a22f7041556?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyYXVsJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "raul silhouette"
     },
     {
       "id": "portrait-83",
       "description": "Portrait of Raúl González",
-      "imageUrl": "https://images.unsplash.com/photo-1743267216980-a5ffe3766818?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyYXVsJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Ra%C3%BAl_Gonz%C3%A1lez_2012.jpg",
       "imageHint": "raul portrait"
-    },
-    {
-      "id": "silhouette-84",
-      "description": "Silhouette of Fernando Morientes",
-      "imageUrl": "https://images.unsplash.com/photo-1563166044-661667b14c33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtb3JpZW50ZXMlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "morientes silhouette"
     },
     {
       "id": "portrait-84",
       "description": "Portrait of Fernando Morientes",
-      "imageUrl": "https://images.unsplash.com/photo-1745176592977-d53b6acbc21f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3JpZW50ZXMlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Fernando_Morientes_2012.jpg",
       "imageHint": "morientes portrait"
-    },
-    {
-      "id": "silhouette-85",
-      "description": "Silhouette of Guti",
-      "imageUrl": "https://images.unsplash.com/photo-1603939065909-dfcd3dc64573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxndXRpJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "guti silhouette"
     },
     {
       "id": "portrait-85",
       "description": "Portrait of Guti",
-      "imageUrl": "https://images.unsplash.com/photo-1733671805770-3161d3e4eb80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxndXRpJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Guti_2012.jpg",
       "imageHint": "guti portrait"
-    },
-    {
-      "id": "silhouette-86",
-      "description": "Silhouette of Míchel Salgado",
-      "imageUrl": "https://images.unsplash.com/photo-1717916063735-c8a9613cb1c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYWxnYWRvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "salgado silhouette"
     },
     {
       "id": "portrait-86",
       "description": "Portrait of Míchel Salgado",
-      "imageUrl": "https://images.unsplash.com/photo-1651904906716-7158a8656ac9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzYWxnYWRvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/M%C3%ADchel_Salgado_2012.jpg",
       "imageHint": "salgado portrait"
-    },
-    {
-      "id": "silhouette-87",
-      "description": "Silhouette of Christian Vieri",
-      "imageUrl": "https://images.unsplash.com/photo-1457125062359-9f09b2ab9c88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2aWVyaSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "vieri silhouette"
     },
     {
       "id": "portrait-87",
       "description": "Portrait of Christian Vieri",
-      "imageUrl": "https://images.unsplash.com/photo-1743181150340-93fa8db4a12b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aWVyaSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Christian_Vieri_2012.jpg",
       "imageHint": "vieri portrait"
-    },
-    {
-      "id": "silhouette-88",
-      "description": "Silhouette of Filippo Inzaghi",
-      "imageUrl": "https://images.unsplash.com/photo-1539717872364-1dfb27cbdd1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbnphZ2hpJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "inzaghi silhouette"
     },
     {
       "id": "portrait-88",
       "description": "Portrait of Filippo Inzaghi",
-      "imageUrl": "https://images.unsplash.com/photo-1766169776624-24399cc458ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbnphZ2hpJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Filippo_Inzaghi_2012.jpg",
       "imageHint": "inzaghi portrait"
-    },
-    {
-      "id": "silhouette-89",
-      "description": "Silhouette of David Trezeguet",
-      "imageUrl": "https://images.unsplash.com/photo-1736151621163-028fcc9beb06?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cmV6ZWd1ZXQlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "trezeguet silhouette"
     },
     {
       "id": "portrait-89",
       "description": "Portrait of David Trezeguet",
-      "imageUrl": "https://images.unsplash.com/photo-1703107663781-dc07b4c3567d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0cmV6ZWd1ZXQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/David_Trezeguet_2012.jpg",
       "imageHint": "trezeguet portrait"
-    },
-    {
-      "id": "silhouette-90",
-      "description": "Silhouette of Michael Owen",
-      "imageUrl": "https://images.unsplash.com/photo-1651335944644-33c89ed94cc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxvd2VuJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "owen silhouette"
     },
     {
       "id": "portrait-90",
       "description": "Portrait of Michael Owen",
-      "imageUrl": "https://images.unsplash.com/photo-1733586361735-cc9bfd228503?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b3dlbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Michael_Owen_2012.jpg",
       "imageHint": "owen portrait"
-    },
-    {
-      "id": "silhouette-91",
-      "description": "Silhouette of Alan Shearer",
-      "imageUrl": "https://images.unsplash.com/photo-1708572660179-ca6b1bc17be0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzaGVhcmVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "shearer silhouette"
     },
     {
       "id": "portrait-91",
       "description": "Portrait of Alan Shearer",
-      "imageUrl": "https://images.unsplash.com/photo-1734092916521-053b3ffc706b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzaGVhcmVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Alan_Shearer_2012.jpg",
       "imageHint": "shearer portrait"
-    },
-    {
-      "id": "silhouette-92",
-      "description": "Silhouette of Ian Wright",
-      "imageUrl": "https://images.unsplash.com/photo-1670052378748-cc5c558c2daa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d3JpZ2h0JTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wright silhouette"
     },
     {
       "id": "portrait-92",
       "description": "Portrait of Ian Wright",
-      "imageUrl": "https://images.unsplash.com/photo-1736366285834-25ad1e00c0fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3cmlnaHQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ian_Wright_2012.jpg",
       "imageHint": "wright portrait"
-    },
-    {
-      "id": "silhouette-93",
-      "description": "Silhouette of Robbie Fowler",
-      "imageUrl": "https://images.unsplash.com/photo-1660568558313-df1209374852?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm93bGVyJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fowler silhouette"
     },
     {
       "id": "portrait-93",
       "description": "Portrait of Robbie Fowler",
-      "imageUrl": "https://images.unsplash.com/photo-1751612428341-15675e9d1355?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmb3dsZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Robbie_Fowler_2012.jpg",
       "imageHint": "fowler portrait"
-    },
-    {
-      "id": "silhouette-94",
-      "description": "Silhouette of Wayne Rooney",
-      "imageUrl": "https://images.unsplash.com/photo-1738980420952-56cc02acd17f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb29uZXklMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "rooney silhouette"
     },
     {
       "id": "portrait-94",
       "description": "Portrait of Wayne Rooney",
-      "imageUrl": "https://images.unsplash.com/photo-1748200100427-52921dec8597?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyb29uZXklMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Wayne_Rooney_2012.jpg",
       "imageHint": "rooney portrait"
-    },
-    {
-      "id": "silhouette-95",
-      "description": "Silhouette of Robin van Persie",
-      "imageUrl": "https://images.unsplash.com/photo-1655081792120-d5f33639b627?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzaWUlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "persie silhouette"
     },
     {
       "id": "portrait-95",
       "description": "Portrait of Robin van Persie",
-      "imageUrl": "https://images.unsplash.com/photo-1681235853905-036b51f11e8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzaWUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Robin_van_Persie_2012.jpg",
       "imageHint": "persie portrait"
-    },
-    {
-      "id": "silhouette-96",
-      "description": "Silhouette of Ruud van Nistelrooy",
-      "imageUrl": "https://images.unsplash.com/photo-1594153785839-009bbb67b8b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuaXN0ZWxyb295JTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "nistelrooy silhouette"
     },
     {
       "id": "portrait-96",
       "description": "Portrait of Ruud van Nistelrooy",
-      "imageUrl": "https://images.unsplash.com/photo-1766169776580-719773aee8a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuaXN0ZWxyb295JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ruud_van_Nistelrooy_2012.jpg",
       "imageHint": "nistelrooy portrait"
-    },
-    {
-      "id": "silhouette-97",
-      "description": "Silhouette of Arjen Robben",
-      "imageUrl": "https://images.unsplash.com/photo-1590396495053-d0bbfbfda381?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyb2JiZW4lMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "robben silhouette"
     },
     {
       "id": "portrait-97",
       "description": "Portrait of Arjen Robben",
-      "imageUrl": "https://images.unsplash.com/photo-1743267216980-a5ffe3766818?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyb2JiZW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Arjen_Robben_2012.jpg",
       "imageHint": "robben portrait"
-    },
-    {
-      "id": "silhouette-98",
-      "description": "Silhouette of Wesley Sneijder",
-      "imageUrl": "https://images.unsplash.com/photo-1762773302196-530d3749e29c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzbmVpamRlciUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sneijder silhouette"
     },
     {
       "id": "portrait-98",
       "description": "Portrait of Wesley Sneijder",
-      "imageUrl": "https://images.unsplash.com/photo-1734967639390-147c8d1eeede?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c25laWpkZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Wesley_Sneijder_2012.jpg",
       "imageHint": "sneijder portrait"
-    },
-    {
-      "id": "silhouette-99",
-      "description": "Silhouette of Andrea Pirlo",
-      "imageUrl": "https://images.unsplash.com/photo-1651335944644-33c89ed94cc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwaXJsbyUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pirlo silhouette"
     },
     {
       "id": "portrait-99",
       "description": "Portrait of Andrea Pirlo",
-      "imageUrl": "https://picsum.photos/seed/p99/600/800",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Andrea_Pirlo_2012.jpg",
       "imageHint": "pirlo portrait"
-    },
-    {
-      "id": "silhouette-100",
-      "description": "Silhouette of Gennaro Gattuso",
-      "imageUrl": "https://images.unsplash.com/photo-1717916063735-c8a9613cb1c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxnYXR0dXNvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gattuso silhouette"
     },
     {
       "id": "portrait-100",
       "description": "Portrait of Gennaro Gattuso",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnYXR0dXNvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gennaro_Gattuso_2012.jpg",
       "imageHint": "gattuso portrait"
-    },
-    {
-      "id": "silhouette-101",
-      "description": "Silhouette of Daniele De Rossi",
-      "imageUrl": "https://images.unsplash.com/photo-1729080562616-3b9758cae13e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb3NzaSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "rossi silhouette"
     },
     {
       "id": "portrait-101",
       "description": "Portrait of Daniele De Rossi",
-      "imageUrl": "https://images.unsplash.com/photo-1643922573848-962e042bb2e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb3NzaSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Daniele_De_Rossi_2012.jpg",
       "imageHint": "rossi portrait"
-    },
-    {
-      "id": "silhouette-102",
-      "description": "Silhouette of Miroslav Klose",
-      "imageUrl": "https://images.unsplash.com/photo-1734459642692-25831228a4a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxrbG9zZSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "klose silhouette"
     },
     {
       "id": "portrait-102",
       "description": "Portrait of Miroslav Klose",
-      "imageUrl": "https://images.unsplash.com/photo-1619241805829-34fb64299391?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxrbG9zZSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Miroslav_Klose_2012.jpg",
       "imageHint": "klose portrait"
-    },
-    {
-      "id": "silhouette-103",
-      "description": "Silhouette of Lukas Podolski",
-      "imageUrl": "https://images.unsplash.com/photo-1577547664907-926044d3fc49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb2RvbHNraSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "podolski silhouette"
     },
     {
       "id": "portrait-103",
       "description": "Portrait of Lukas Podolski",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb2RvbHNraSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Lukas_Podolski_2012.jpg",
       "imageHint": "podolski portrait"
-    },
-    {
-      "id": "silhouette-104",
-      "description": "Silhouette of Bastian Schweinsteiger",
-      "imageUrl": "https://images.unsplash.com/photo-1737020603031-22a5192070e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2h3ZWluc3RlaWdlciUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "schweinsteiger silhouette"
     },
     {
       "id": "portrait-104",
       "description": "Portrait of Bastian Schweinsteiger",
-      "imageUrl": "https://images.unsplash.com/photo-1759197458094-23fec548da4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2h3ZWluc3RlaWdlciUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Bastian_Schweinsteiger_2012.jpg",
       "imageHint": "schweinsteiger portrait"
-    },
-    {
-      "id": "silhouette-105",
-      "description": "Silhouette of Philipp Lahm",
-      "imageUrl": "https://images.unsplash.com/photo-1495643388881-681f0ff60d27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsYWhtJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "lahm silhouette"
     },
     {
       "id": "portrait-105",
       "description": "Portrait of Philipp Lahm",
-      "imageUrl": "https://images.unsplash.com/photo-1748200100199-fed2be4c31eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsYWhtJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Philipp_Lahm_2012.jpg",
       "imageHint": "lahm portrait"
-    },
-    {
-      "id": "silhouette-106",
-      "description": "Silhouette of Thomas Müller",
-      "imageUrl": "https://images.unsplash.com/photo-1583103194734-46d30fe52d97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdWxsZXIlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "muller silhouette"
     },
     {
       "id": "portrait-106",
       "description": "Portrait of Thomas Müller",
-      "imageUrl": "https://images.unsplash.com/photo-1751730740515-5bf81a1a955c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtdWxsZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzE4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Thomas_M%C3%BCller_2012.jpg",
       "imageHint": "muller portrait"
-    },
-    {
-      "id": "silhouette-107",
-      "description": "Silhouette of Robert Lewandowski",
-      "imageUrl": "https://images.unsplash.com/photo-1627140396257-cd24aa8173ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsZXdhbmRvd3NraSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcxODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "lewandowski silhouette"
     },
     {
       "id": "portrait-107",
       "description": "Portrait of Robert Lewandowski",
-      "imageUrl": "https://images.unsplash.com/photo-1750924718670-b7b90abad70a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsZXdhbmRvd3NraSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MTgyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Robert_Lewandowski_2012.jpg",
       "imageHint": "lewandowski portrait"
-    },
-    {
-      "id": "silhouette-108",
-      "description": "Silhouette of Erling Haaland",
-      "imageUrl": "https://images.unsplash.com/photo-1613946576929-3cc54e1cb5ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYWFsYW5kJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzE4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "haaland silhouette"
     },
     {
       "id": "portrait-108",
       "description": "Portrait of Erling Haaland",
-      "imageUrl": "https://images.unsplash.com/photo-1689258077068-75eb291e503b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoYWFsYW5kJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcxODIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Erling_Haaland_2023.jpg",
       "imageHint": "haaland portrait"
     },
     {
