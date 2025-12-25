@@ -37,6 +37,66 @@
       "imageHint": "footballer portrait"
     },
     {
+      "id": "silhouette-4",
+      "description": "Silhouette of Lionel Messi",
+      "imageUrl": "https://images.unsplash.com/photo-1660304755869-325c2ff6f02d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtZXNzaSUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcwOTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "messi silhouette"
+    },
+    {
+      "id": "portrait-4",
+      "description": "Portrait of Lionel Messi",
+      "imageUrl": "https://images.unsplash.com/photo-1647234069517-4b8b51aea578?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZXNzaSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NjY3MDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "messi portrait"
+    },
+    {
+      "id": "silhouette-5",
+      "description": "Silhouette of Cristiano Ronaldo",
+      "imageUrl": "https://images.unsplash.com/photo-1765009431694-de003c7f1654?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb25hbGRvJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ronaldo silhouette"
+    },
+    {
+      "id": "portrait-5",
+      "description": "Portrait of Cristiano Ronaldo",
+      "imageUrl": "https://images.unsplash.com/photo-1630961187036-70c7aa2dca20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb25hbGRvJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY2NjcwOTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ronaldo portrait"
+    },
+    {
+      "id": "silhouette-6",
+      "description": "Silhouette of Neymar Jr",
+      "imageUrl": "https://images.unsplash.com/photo-1614790181201-62e045e066d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuZXltYXIlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neymar silhouette"
+    },
+    {
+      "id": "portrait-6",
+      "description": "Portrait of Neymar Jr",
+      "imageUrl": "https://images.unsplash.com/photo-1625486062401-5cb67f70b56d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuZXltYXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neymar portrait"
+    },
+    {
+      "id": "silhouette-7",
+      "description": "Silhouette of Kylian Mbappé",
+      "imageUrl": "https://images.unsplash.com/photo-1603939065909-dfcd3dc64573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYmFwcGUlMjBzaWxob3VldHRlfGVufDB8fHx8MTc2NjY3MDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mbappe silhouette"
+    },
+    {
+      "id": "portrait-7",
+      "description": "Portrait of Kylian Mbappé",
+      "imageUrl": "https://images.unsplash.com/photo-1751730740515-5bf81a1a955c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYmFwcGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mbappe portrait"
+    },
+    {
+      "id": "silhouette-8",
+      "description": "Silhouette of Mohamed Salah",
+      "imageUrl": "https://images.unsplash.com/photo-1542507815265-3e0105099f95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzYWxhaCUyMHNpbGhvdWV0dGV8ZW58MHx8fHwxNzY2NjcwOTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salah silhouette"
+    },
+    {
+      "id": "portrait-8",
+      "description": "Portrait of Mohamed Salah",
+      "imageUrl": "https://images.unsplash.com/photo-1735835138452-60dad7553022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2FsYWglMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzA5OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salah portrait"
+    },
+    {
       "id": "avatar-1",
       "description": "Avatar for player 1",
       "imageUrl": "https://images.unsplash.com/photo-1623582854588-d60de57fa33f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzY2NjMwMTY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
