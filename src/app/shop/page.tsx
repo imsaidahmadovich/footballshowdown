@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -9,8 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage, useTheme } from '@/context/language-context';
 import { withAuth } from '@/components/auth/with-auth';
-import { useUser, useFirestore, useCollection, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
-import { collection, doc, updateDoc, arrayUnion, increment, setDoc } from 'firebase/firestore';
+import { useUser, useFirestore, useDoc, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
+import { doc, updateDoc, arrayUnion, increment } from 'firebase/firestore';
 import type { PlayerStatistic } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -37,10 +36,9 @@ function ShopPage() {
 
     const playerStatsQuery = useMemoFirebase(() => {
         if (!user) return null;
-        return collection(firestore, 'users', user.uid, 'playerStatistics');
+        return doc(firestore, 'playerStatistics', user.uid);
     }, [firestore, user]);
-    const { data: playerStats, isLoading: isStatsLoading } = useCollection<PlayerStatistic>(playerStatsQuery);
-    const userStat = playerStats?.[0] ?? null;
+    const { data: userStat, isLoading: isStatsLoading } = useDoc<PlayerStatistic>(playerStatsQuery);
 
     const userQuery = useMemoFirebase(() => {
         if(!user) return null;
@@ -84,7 +82,7 @@ function ShopPage() {
     ];
 
     const handlePurchase = async (item: ShopItem) => {
-        if (!user || !userStat || !userQuery) return;
+        if (!user || !userStat || !playerStatsQuery) return;
 
         if ((userStat.coins || 0) < item.price) {
             toast({
@@ -94,7 +92,7 @@ function ShopPage() {
             return;
         }
 
-        const statRef = doc(firestore, 'users', user.uid, 'playerStatistics', userStat.id);
+        const statRef = playerStatsQuery;
         
         let updates: any = {
             coins: increment(-item.price),
@@ -170,7 +168,7 @@ function ShopPage() {
                              const isEquipped = theme === item.id;
 
                              return(
-                                <Card key={item.id} className={cn("flex flex-col md:flex-row items-center justify-between p-4 gap-4", isEquipped && "border-primary")}>
+                                <Card key={item.id} className={cn("flex flex-col sm:flex-row items-center justify-between p-4 gap-4", isEquipped && "border-primary")}>
                                      <div className="flex items-center gap-4">
                                         <div className={cn("p-3 rounded-lg", item.id === 'theme-golden-goal' ? 'bg-yellow-400/20' : 'bg-muted')}>
                                           <item.icon className={cn("h-8 w-8", item.id === 'theme-golden-goal' ? 'text-yellow-500' : 'text-primary')} />
@@ -186,12 +184,12 @@ function ShopPage() {
                                     
                                     {isPurchased ? (
                                         isEquipped ? (
-                                            <Button disabled variant="outline" className="w-full md:w-auto">
+                                            <Button disabled variant="outline" className="w-full sm:w-auto">
                                                 <CheckCircle2 className="mr-2 h-4 w-4" />
                                                 {t('shop.equipped')}
                                             </Button>
                                         ) : (
-                                            <Button onClick={() => handleEquip(item)} className="w-full md:w-auto">
+                                            <Button onClick={() => handleEquip(item)} className="w-full sm:w-auto">
                                                 {t('shop.equip')}
                                             </Button>
                                         )
@@ -199,7 +197,7 @@ function ShopPage() {
                                         <Button 
                                             onClick={() => handlePurchase(item)} 
                                             disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
-                                            className="w-full md:w-auto"
+                                            className="w-full sm:w-auto"
                                         >
                                             {t('shop.buy')}
                                         </Button>
@@ -216,7 +214,7 @@ function ShopPage() {
                            <User className="h-6 w-6" /> {t('shop.avatars')}
                         </CardTitle>
                     </CardHeader>
-                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {shopItems.filter(i => i.type === 'avatar').map((item) => {
                              const isPurchased = userStat?.purchasedAvatars?.includes(item.imageUrl!);
                              const isEquipped = user?.photoURL === item.imageUrl;
@@ -267,7 +265,7 @@ function ShopPage() {
                     <CardContent className="grid gap-4">
                         {shopItems.filter(i => i.type === 'consumable').map((item) => {
                              return(
-                                <Card key={item.id} className="flex flex-col md:flex-row items-center justify-between p-4 gap-4">
+                                <Card key={item.id} className="flex flex-col sm:flex-row items-center justify-between p-4 gap-4">
                                      <div className="flex items-center gap-4">
                                         <div className="p-3 rounded-lg bg-accent/10">
                                           <item.icon className="h-8 w-8 text-accent" />
@@ -283,7 +281,7 @@ function ShopPage() {
                                     <Button 
                                         onClick={() => handlePurchase(item)} 
                                         disabled={isStatsLoading || (userStat?.coins || 0) < item.price}
-                                        className="w-full md:w-auto"
+                                        className="w-full sm:w-auto"
                                     >
                                         {t('shop.buy')}
                                     </Button>
