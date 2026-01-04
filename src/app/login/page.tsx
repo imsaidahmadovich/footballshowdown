@@ -66,8 +66,12 @@ export default function LoginPage() {
       });
 
       router.replace('/');
-    } catch (error) {
-      console.error('Error during Google sign-in:', error);
+    } catch (error: any) {
+      // Gracefully handle the case where the user closes the popup.
+      // This is a normal user action, not an application error.
+      if (error.code !== 'auth/popup-closed-by-user') {
+        console.error('Error during Google sign-in:', error);
+      }
       setIsSigningIn(false);
     }
   };
