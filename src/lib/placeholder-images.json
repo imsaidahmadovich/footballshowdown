@@ -1,24 +1,6 @@
 {
   "placeholderImages": [
     {
-      "id": "portrait-1",
-      "description": "Portrait of Alex Johnson",
-      "imageUrl": "https://images.unsplash.com/photo-1598550872633-b4a350e090f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb290YmFsbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzE5NDMyOTg3fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "footballer portrait"
-    },
-    {
-      "id": "portrait-2",
-      "description": "Portrait of Ben Carter",
-      "imageUrl": "https://images.unsplash.com/photo-1552058544-f2b08422138a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdHxlbnwwfHx8fDE3MTk0MzMwMTJ8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "footballer portrait"
-    },
-    {
-      "id": "portrait-3",
-      "description": "Portrait of Chris Lee",
-      "imageUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwb3J0cmFpdCUyMG1hbGV8ZW58MHx8fHwxNzE5NDMzMDI4fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "footballer portrait"
-    },
-    {
       "id": "portrait-4",
       "description": "Portrait of Lionel Messi",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
@@ -103,12 +85,6 @@
       "imageHint": "van dijk"
     },
     {
-      "id": "portrait-18",
-      "description": "Portrait of Alfredo Di Stéfano",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Alfredo_di_St%C3%A9fano_-_1962.jpg",
-      "imageHint": "stefano portrait"
-    },
-    {
       "id": "portrait-19",
       "description": "Portrait of Jude Bellingham",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Jude_Bellingham_2023.jpg",
@@ -157,12 +133,6 @@
       "imageHint": "son heung-min"
     },
     {
-      "id": "portrait-27",
-      "description": "Portrait of Federico Valverde",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Federico_Valverde_2023.jpg",
-      "imageHint": "valverde portrait"
-    },
-    {
       "id": "portrait-28",
       "description": "Portrait of Zlatan Ibrahimović",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Zlatan_Ibrahimovi%C4%87_in_2018.jpg",
@@ -179,12 +149,6 @@
       "description": "Portrait of Antoine Griezmann",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Antoine_Griezmann_2023.jpg",
       "imageHint": "griezmann portrait"
-    },
-    {
-      "id": "portrait-31",
-      "description": "Portrait of Trent Alexander-Arnold",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Trent_Alexander-Arnold_2023.jpg",
-      "imageHint": "alexander-arnold portrait"
     },
     {
       "id": "portrait-32",
@@ -229,12 +193,6 @@
       "imageHint": "rodri portrait"
     },
     {
-      "id": "portrait-39",
-      "description": "Portrait of Bernardo Silva",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Bernardo_Silva_2023.jpg",
-      "imageHint": "bernardo silva"
-    },
-    {
       "id": "portrait-40",
       "description": "Portrait of Andrés Iniesta",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Andr%C3%A9s_Iniesta_2017.jpg",
@@ -247,34 +205,16 @@
       "imageHint": "xavi portrait"
     },
     {
-      "id": "portrait-42",
-      "description": "Portrait of Carles Puyol",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Carles_Puyol_2010.jpg",
-      "imageHint": "puyol portrait"
-    },
-    {
       "id": "portrait-43",
       "description": "Portrait of Sergio Busquets",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Sergio_Busquets_2019.jpg",
       "imageHint": "busquets portrait"
     },
     {
-      "id": "portrait-44",
-      "description": "Portrait of Gerard Piqué",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Gerard_Piqu%C3%A9_2018.jpg",
-      "imageHint": "pique portrait"
-    },
-    {
       "id": "portrait-45",
       "description": "Portrait of Sergio Ramos",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Sergio_Ramos_2018.jpg",
       "imageHint": "ramos portrait"
-    },
-    {
-      "id": "portrait-46",
-      "description": "Portrait of Iker Casillas",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Iker_Casillas_2017.jpg",
-      "imageHint": "casillas portrait"
     },
     {
       "id": "portrait-47",
@@ -289,118 +229,10 @@
       "imageHint": "buffon portrait"
     },
     {
-      "id": "portrait-49",
-      "description": "Portrait of Gavi",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Gavi_2023.jpg",
-      "imageHint": "gavi portrait"
-    },
-    {
-      "id": "portrait-50",
-      "description": "Portrait of Pedri",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Pedri_2023.jpg",
-      "imageHint": "pedri portrait"
-    },
-    {
-      "id": "portrait-51",
-      "description": "Portrait of Frenkie de Jong",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Frenkie_de_Jong_2023.jpg",
-      "imageHint": "de jong"
-    },
-    {
-      "id": "portrait-52",
-      "description": "Portrait of Petr Čech",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Petr_%C4%8Cech_2018.jpg",
-      "imageHint": "cech portrait"
-    },
-    {
-      "id": "portrait-53",
-      "description": "Portrait of Fabio Cannavaro",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Fabio_Cannavaro_2010.jpg",
-      "imageHint": "cannavaro portrait"
-    },
-    {
-      "id": "portrait-54",
-      "description": "Portrait of Alessandro Nesta",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Alessandro_Nesta_2007.jpg",
-      "imageHint": "nesta portrait"
-    },
-    {
       "id": "portrait-55",
       "description": "Portrait of Lamine Yamal",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Lamine_Yamal_2023.jpg",
       "imageHint": "lamine yamal"
-    },
-    {
-      "id": "portrait-56",
-      "description": "Portrait of Marcel Desailly",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Marcel_Desailly_2008.jpg",
-      "imageHint": "desailly portrait"
-    },
-    {
-      "id": "portrait-57",
-      "description": "Portrait of William Saliba",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/William_Saliba_2023.jpg",
-      "imageHint": "saliba portrait"
-    },
-    {
-      "id": "portrait-58",
-      "description": "Portrait of Fernando Hierro",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Fernando_Hierro_2018.jpg",
-      "imageHint": "hierro portrait"
-    },
-    {
-      "id": "portrait-59",
-      "description": "Portrait of Ruud Gullit",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ruud_Gullit_2011.jpg",
-      "imageHint": "gullit portrait"
-    },
-    {
-      "id": "portrait-60",
-      "description": "Portrait of Marco van Basten",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Marco_van_Basten_1988.jpg",
-      "imageHint": "basten portrait"
-    },
-    {
-      "id": "portrait-61",
-      "description": "Portrait of Frank Rijkaard",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Frank_Rijkaard_2006.jpg",
-      "imageHint": "rijkaard portrait"
-    },
-    {
-      "id": "portrait-62",
-      "description": "Portrait of Lothar Matthäus",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Lothar_Matth%C3%A4us_2018.jpg",
-      "imageHint": "matthaus portrait"
-    },
-    {
-      "id": "portrait-63",
-      "description": "Portrait of Jürgen Klinsmann",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/J%C3%BCrgen_Klinsmann_2018.jpg",
-      "imageHint": "klinsmann portrait"
-    },
-    {
-      "id": "portrait-64",
-      "description": "Portrait of Karl-Heinz Rummenigge",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Karl-Heinz_Rummenigge_2018.jpg",
-      "imageHint": "rummenigge portrait"
-    },
-    {
-      "id": "portrait-65",
-      "description": "Portrait of Hristo Stoichkov",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Hristo_Stoichkov_2010.jpg",
-      "imageHint": "stoichkov portrait"
-    },
-    {
-      "id": "portrait-66",
-      "description": "Portrait of Gheorghe Hagi",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Gheorghe_Hagi_2018.jpg",
-      "imageHint": "hagi portrait"
-    },
-    {
-      "id": "portrait-67",
-      "description": "Portrait of Michael Laudrup",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Michael_Laudrup_2012.jpg",
-      "imageHint": "laudrup portrait"
     },
     {
       "id": "portrait-68",
@@ -427,30 +259,6 @@
       "imageHint": "totti portrait"
     },
     {
-      "id": "portrait-72",
-      "description": "Portrait of Gabriel Batistuta",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gabriel_Batistuta_2011.jpg",
-      "imageHint": "batistuta portrait"
-    },
-    {
-      "id": "portrait-73",
-      "description": "Portrait of Hernán Crespo",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Hern%C3%A1n_Crespo_2011.jpg",
-      "imageHint": "crespo portrait"
-    },
-    {
-      "id": "portrait-74",
-      "description": "Portrait of Pavel Nedvěd",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Pavel_Nedv%C4%9Bd_2012.jpg",
-      "imageHint": "nedved portrait"
-    },
-    {
-      "id": "portrait-75",
-      "description": "Portrait of Andriy Shevchenko",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Andriy_Shevchenko_2012.jpg",
-      "imageHint": "shevchenko portrait"
-    },
-    {
       "id": "portrait-76",
       "description": "Portrait of Kaká",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Kak%C3%A1_2012.jpg",
@@ -461,102 +269,6 @@
       "description": "Portrait of Luís Figo",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Lu%C3%ADs_Figo_2012.jpg",
       "imageHint": "figo portrait"
-    },
-    {
-      "id": "portrait-78",
-      "description": "Portrait of Rui Costa",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rui_Costa_2012.jpg",
-      "imageHint": "costa portrait"
-    },
-    {
-      "id": "portrait-79",
-      "description": "Portrait of Deco",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Deco_2012.jpg",
-      "imageHint": "deco portrait"
-    },
-    {
-      "id": "portrait-80",
-      "description": "Portrait of Clarence Seedorf",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Clarence_Seedorf_2012.jpg",
-      "imageHint": "seedorf portrait"
-    },
-    {
-      "id": "portrait-81",
-      "description": "Portrait of Edgar Davids",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Edgar_Davids_2012.jpg",
-      "imageHint": "davids portrait"
-    },
-    {
-      "id": "portrait-82",
-      "description": "Portrait of Jaap Stam",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Jaap_Stam_2012.jpg",
-      "imageHint": "stam portrait"
-    },
-    {
-      "id": "portrait-83",
-      "description": "Portrait of Raúl González",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Ra%C3%BAl_Gonz%C3%A1lez_2012.jpg",
-      "imageHint": "raul portrait"
-    },
-    {
-      "id": "portrait-84",
-      "description": "Portrait of Marcus Rashford",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Marcus_Rashford_2023.jpg",
-      "imageHint": "rashford portrait"
-    },
-    {
-      "id": "portrait-85",
-      "description": "Portrait of Lautaro Martínez",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Lautaro_Mart%C3%ADnez_2023.jpg",
-      "imageHint": "martinez portrait"
-    },
-    {
-      "id": "portrait-86",
-      "description": "Portrait of Victor Osimhen",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Victor_Osimhen_2023.jpg",
-      "imageHint": "osimhen portrait"
-    },
-    {
-      "id": "portrait-87",
-      "description": "Portrait of Christian Vieri",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Christian_Vieri_2012.jpg",
-      "imageHint": "vieri portrait"
-    },
-    {
-      "id": "portrait-88",
-      "description": "Portrait of Filippo Inzaghi",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Filippo_Inzaghi_2012.jpg",
-      "imageHint": "inzaghi portrait"
-    },
-    {
-      "id": "portrait-89",
-      "description": "Portrait of David Trezeguet",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/David_Trezeguet_2012.jpg",
-      "imageHint": "trezeguet portrait"
-    },
-    {
-      "id": "portrait-90",
-      "description": "Portrait of Michael Owen",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Michael_Owen_2012.jpg",
-      "imageHint": "owen portrait"
-    },
-    {
-      "id": "portrait-91",
-      "description": "Portrait of Alan Shearer",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Alan_Shearer_2012.jpg",
-      "imageHint": "shearer portrait"
-    },
-    {
-      "id": "portrait-92",
-      "description": "Portrait of Ian Wright",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ian_Wright_2012.jpg",
-      "imageHint": "wright portrait"
-    },
-    {
-      "id": "portrait-93",
-      "description": "Portrait of Robbie Fowler",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Robbie_Fowler_2012.jpg",
-      "imageHint": "fowler portrait"
     },
     {
       "id": "portrait-94",
@@ -571,64 +283,16 @@
       "imageHint": "persie portrait"
     },
     {
-      "id": "portrait-96",
-      "description": "Portrait of Ruud van Nistelrooy",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ruud_van_Nistelrooy_2012.jpg",
-      "imageHint": "nistelrooy portrait"
-    },
-    {
       "id": "portrait-97",
       "description": "Portrait of Arjen Robben",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Arjen_Robben_2012.jpg",
       "imageHint": "robben portrait"
     },
     {
-      "id": "portrait-98",
-      "description": "Portrait of Wesley Sneijder",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Wesley_Sneijder_2012.jpg",
-      "imageHint": "sneijder portrait"
-    },
-    {
       "id": "portrait-99",
       "description": "Portrait of Andrea Pirlo",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Andrea_Pirlo_2012.jpg",
       "imageHint": "pirlo portrait"
-    },
-    {
-      "id": "portrait-100",
-      "description": "Portrait of Gennaro Gattuso",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gennaro_Gattuso_2012.jpg",
-      "imageHint": "gattuso portrait"
-    },
-    {
-      "id": "portrait-101",
-      "description": "Portrait of Julián Álvarez",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Juli%C3%A1n_%C3%81lvarez_2023.jpg",
-      "imageHint": "alvarez portrait"
-    },
-    {
-      "id": "portrait-102",
-      "description": "Portrait of Miroslav Klose",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Miroslav_Klose_2012.jpg",
-      "imageHint": "klose portrait"
-    },
-    {
-      "id": "portrait-103",
-      "description": "Portrait of Lukas Podolski",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Lukas_Podolski_2012.jpg",
-      "imageHint": "podolski portrait"
-    },
-    {
-      "id": "portrait-104",
-      "description": "Portrait of Bastian Schweinsteiger",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Bastian_Schweinsteiger_2012.jpg",
-      "imageHint": "schweinsteiger portrait"
-    },
-    {
-      "id": "portrait-105",
-      "description": "Portrait of Philipp Lahm",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Philipp_Lahm_2012.jpg",
-      "imageHint": "lahm portrait"
     },
     {
       "id": "portrait-106",
