@@ -55,7 +55,7 @@ export const footballers: Footballer[] = [
   { id: 13, name: 'Diego Maradona', stats: { height: '165cm', weight: '70kg', careerGoals: 345, club: 'Boca Juniors' }, portraitImageUrlId: 'portrait-13' },
   { id: 14, name: 'Johan Cruyff', stats: { height: '180cm', weight: '75kg', careerGoals: 425, club: 'Feyenoord' }, portraitImageUrlId: 'portrait-14' },
   { id: 15, name: 'Harry Kane', stats: { height: '188cm', weight: '86kg', careerGoals: 400, club: 'Bayern Munich' }, portraitImageUrlId: 'portrait-15' },
-  { id: 16, name: 'Luka Modrić', stats: { height: '172cm', weight: '66kg', careerGoals: 100, club: 'Tottenham Hotspur' }, portraitImageUrlId: 'portrait-16' },
+  { id: 16, name: 'Luka Modrić', stats: { height: '172cm', weight: '66kg', careerGoals: 100, club: 'AC Milan' }, portraitImageUrlId: 'portrait-16' },
   { id: 17, name: 'Virgil van Dijk', stats: { height: '193cm', weight: '92kg', careerGoals: 50, club: 'Liverpool' }, portraitImageUrlId: 'portrait-17' },
   { id: 19, name: 'Jude Bellingham', stats: { height: '186cm', weight: '75kg', careerGoals: 60, club: 'Real Madrid' }, portraitImageUrlId: 'portrait-19' },
   { id: 20, name: 'Lev Yashin', stats: { height: '189cm', weight: '82kg', careerGoals: 0, club: 'Dynamo Moscow' }, portraitImageUrlId: 'portrait-20' },
