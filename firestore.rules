@@ -72,8 +72,7 @@ service cloud.firestore {
       return data.id == userId &&
              data.email == request.auth.token.email &&
              data.displayName == request.auth.token.name &&
-             data.photoURL is string &&
-             request.time == data.creationTimestamp;
+             data.photoURL is string;
     }
 
     /**
