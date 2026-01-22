@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -26,7 +25,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings, Lightbulb } from 'lucide-react';
+import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings, Lightbulb, Shield, Gem, Crown } from 'lucide-react';
 import Link from 'next/link';
 import { withAuth } from '@/components/auth/with-auth';
 import { useAuth, useFirestore, useUser, useDoc, useMemoFirebase } from '@/firebase';
@@ -35,6 +34,7 @@ import { useRouter } from 'next/navigation';
 import { doc } from 'firebase/firestore';
 import type { PlayerStatistic } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
+import type { ElementType } from 'react';
 
 const calculateWinRate = (stats: PlayerStatistic | null) => {
   if (!stats) return '0%';
@@ -58,6 +58,13 @@ const getTotalWins = (stats: PlayerStatistic | null) => {
     (stats.footballerFaceoffGamesWon || 0)
   ).toString();
 };
+
+const badgeIcons: { [key: string]: ElementType } = {
+    'badge-shield': Shield,
+    'badge-gem': Gem,
+    'badge-crown': Crown,
+};
+
 
 function ProfilePage() {
   const { user } = useUser();
@@ -101,6 +108,8 @@ function ProfilePage() {
     { name: t('game.face-off.title'), wins: userStat?.footballerFaceoffGamesWon || 0 },
   ];
 
+  const EquippedBadgeIcon = userStat?.equippedBadge ? badgeIcons[userStat.equippedBadge] : null;
+
   return (
     <div className="flex h-full flex-col bg-background">
       <header className="flex items-center justify-between border-b p-4">
@@ -128,7 +137,10 @@ function ProfilePage() {
             <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
           </Avatar>
           <div className="text-center">
-            <h2 className="font-headline text-2xl font-bold">{user?.displayName}</h2>
+             <h2 className="flex items-center justify-center gap-2 font-headline text-2xl font-bold">
+                {user?.displayName}
+                {EquippedBadgeIcon && <EquippedBadgeIcon className="h-6 w-6 text-primary" />}
+            </h2>
             <p className="text-muted-foreground">{getJoinDate()}</p>
           </div>
         </div>

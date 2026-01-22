@@ -18,7 +18,8 @@ export type PlayerStatistic = {
   footballerFaceoffGamesWon?: number;
   coins?: number;
   purchasedThemes?: string[];
-  purchasedAvatars?: string[];
+  purchasedBadges?: string[];
+  equippedBadge?: string;
   purchasedClues?: number;
   totalWins?: number;
 };
@@ -172,12 +173,13 @@ export const translations: {[lang: string]: Translations} = {
         'lang.uz': 'Uzbek',
         'shop.title': 'Shop',
         'shop.themes': 'Themes',
-        'shop.avatars': 'Profile Pictures',
+        'shop.badges': 'Profile Badges',
+        'shop.badge.shield': 'Starter Shield',
+        'shop.badge.gem': 'Pro Gem',
+        'shop.badge.crown': 'King\'s Crown',
+        'shop.badgeEquipped': 'Badge Equipped!',
         'shop.consumables': 'Consumables',
         'shop.cluePack': 'Clue Pack (5 Clues)',
-        'shop.avatar.pixel': 'Pixelated Pro',
-        'shop.avatar.legend': 'Golden Legend',
-        'shop.avatar.classic': 'Classic Kit',
         'shop.theme.golden': 'Golden Goal Theme',
         'shop.buy': 'Buy',
         'shop.equip': 'Equip',
@@ -276,12 +278,13 @@ export const translations: {[lang: string]: Translations} = {
         'lang.uz': 'Узбекский',
         'shop.title': 'Магазин',
         'shop.themes': 'Темы',
-        'shop.avatars': 'Изображения профиля',
+        'shop.badges': 'Значки профиля',
+        'shop.badge.shield': 'Щит новичка',
+        'shop.badge.gem': 'Кристалл профи',
+        'shop.badge.crown': 'Корона короля',
+        'shop.badgeEquipped': 'Значок установлен!',
         'shop.consumables': 'Расходные материалы',
         'shop.cluePack': 'Набор подсказок (5 шт.)',
-        'shop.avatar.pixel': 'Пиксельный профи',
-        'shop.avatar.legend': 'Золотая легенда',
-        'shop.avatar.classic': 'Классический комплект',
         'shop.theme.golden': 'Тема "Золотой гол"',
         'shop.buy': 'Купить',
         'shop.equip': 'Применить',
@@ -380,12 +383,13 @@ export const translations: {[lang: string]: Translations} = {
         'lang.uz': 'O\'zbekcha',
         'shop.title': 'Do\'kon',
         'shop.themes': 'Mavzular',
-        'shop.avatars': 'Profil Rasmlari',
+        'shop.badges': 'Profil nishonlari',
+        'shop.badge.shield': 'Boshlang\'ich qalqoni',
+        'shop.badge.gem': 'Professional gavhari',
+        'shop.badge.crown': 'Qirol toji',
+        'shop.badgeEquipped': 'Nishon taqildi!',
         'shop.consumables': 'Sarf materiallari',
         'shop.cluePack': 'Maslahatlar to\'plami (5 ta)',
-        'shop.avatar.pixel': 'Piksel Pro',
-        'shop.avatar.legend': 'Oltin Afsona',
-        'shop.avatar.classic': 'Klassik Forma',
         'shop.theme.golden': '"Oltin To\'p" mavzusi',
         'shop.buy': 'Sotib olish',
         'shop.equip': 'Qo\'llash',
