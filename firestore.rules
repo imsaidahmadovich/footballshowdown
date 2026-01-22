@@ -74,6 +74,20 @@ service cloud.firestore {
              data.displayName == request.auth.token.name &&
              data.photoURL is string;
     }
+    
+    /**
+     * Validates required fields for a new chat message.
+     * Ensures the message is linked to the sender and has content.
+     */
+    function isValidMessageCreate() {
+      let data = request.resource.data;
+      return data.userId == request.auth.uid &&
+             data.text is string && data.text.size() > 0 &&
+             data.displayName is string &&
+             data.photoURL is string &&
+             data.createdAt == request.time;
+    }
+
 
     /**
      * Validates immutability constraints for a User document update.
@@ -85,24 +99,6 @@ service cloud.firestore {
       return data.id == existingData.id &&
              data.email == existingData.email &&
              data.creationTimestamp == existingData.creationTimestamp;
-    }
-
-
-    /**
-     * Validates required relational fields for a new PlayerStatistic document.
-     * Ensures the statistic is explicitly linked to the parent user.
-     * @param userId The UID from the path parameter.
-     */
-    function isValidPlayerStatisticCreate(userId) {
-      return request.resource.data.userId == userId;
-    }
-
-    /**
-     * Validates immutability constraints for a PlayerStatistic document update.
-     * The link to the parent user ID cannot be changed.
-     */
-    function isValidPlayerStatisticUpdate() {
-      return request.resource.data.userId == resource.data.userId;
     }
 
 
@@ -120,18 +116,6 @@ service cloud.firestore {
       allow update: if isExistingOwner(userId) && isValidUserUpdate();
       // Deleting user profiles is disallowed to maintain data integrity.
       allow delete: if false;
-
-      /**
-       * @description Manages a user's game statistics. Allows public read for leaderboards.
-       * @path /users/{userId}/playerStatistics/{playerStatisticId}
-       * @allow (read) Any signed-in user for leaderboard functionality.
-       * @allow (write) Only the owner of the statistics.
-       * @principle Enforces public read for rankings while restricting writes to the user.
-       */
-      match /playerStatistics/{playerStatisticId} {
-        allow read: if isSignedIn();
-        allow write: if isOwner(userId);
-      }
     }
 
     /**
@@ -144,5 +128,18 @@ service cloud.firestore {
         allow read: if isSignedIn();
         allow write: if isOwner(statisticId);
      }
+     
+    /**
+     * @description Manages messages in the global chat room.
+     * @path /messages/{messageId}
+     * @allow (read) Any signed-in user can read messages.
+     * @allow (create) An authenticated user can create a message as themselves.
+     * @deny (update, delete) Messages are immutable.
+     */
+    match /messages/{messageId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidMessageCreate();
+      allow update, delete: if false;
+    }
   }
 }

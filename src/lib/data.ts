@@ -1,4 +1,3 @@
-
 export type Stat = {
     label: 'Height' | 'Weight' | 'Career Goals' | 'Club';
     value: string | number;
@@ -28,6 +27,15 @@ export type UserProfile = {
   id: string;
   displayName: string;
   photoURL: string;
+};
+
+export type Message = {
+    id: string;
+    userId: string;
+    displayName: string;
+    photoURL: string;
+    text: string;
+    createdAt: any; // Firestore Timestamp
 };
 
 
@@ -115,10 +123,13 @@ export const translations: {[lang: string]: Translations} = {
         'profile.language': 'Language',
         'profile.purchasedClues': 'Clues',
         'bottomNav.home': 'Home',
-        'bottomNav.faceOff': 'Face-off',
+        'bottomNav.chat': 'Chat',
         'bottomNav.profile': 'Profile',
         'bottomNav.shop': 'Shop',
         'bottomNav.leaderboard': 'Leaderboard',
+        'chat.title': 'Global Chat',
+        'chat.placeholder': 'Type a message...',
+        'chat.send': 'Send',
         'faceOff.title': 'Footballer Face-off',
         'faceOff.vs': 'VS',
         'faceOff.score': 'Score',
@@ -223,10 +234,13 @@ export const translations: {[lang: string]: Translations} = {
         'profile.language': 'Язык',
         'profile.purchasedClues': 'Подсказки',
         'bottomNav.home': 'Главная',
-        'bottomNav.faceOff': 'Поединок',
+        'bottomNav.chat': 'Чат',
         'bottomNav.profile': 'Профиль',
         'bottomNav.shop': 'Магазин',
         'bottomNav.leaderboard': 'Рейтинг',
+        'chat.title': 'Общий чат',
+        'chat.placeholder': 'Введите сообщение...',
+        'chat.send': 'Отправить',
         'faceOff.title': 'Футбольный поединок',
         'faceOff.vs': 'ПРОТИВ',
         'faceOff.score': 'Счет',
@@ -331,10 +345,13 @@ export const translations: {[lang: string]: Translations} = {
         'profile.language': 'Til',
         'profile.purchasedClues': 'Maslahatlar',
         'bottomNav.home': 'Bosh sahifa',
-        'bottomNav.faceOff': 'Jang',
+        'bottomNav.chat': 'Suhbat',
         'bottomNav.profile': 'Profil',
         'bottomNav.shop': 'Do\'kon',
         'bottomNav.leaderboard': 'Reyting',
+        'chat.title': 'Umumiy Suhbat',
+        'chat.placeholder': 'Xabar yozing...',
+        'chat.send': 'Yuborish',
         'faceOff.title': 'Futbolchilar Janggi',
         'faceOff.vs': 'VS',
         'faceOff.score': 'Hisob',

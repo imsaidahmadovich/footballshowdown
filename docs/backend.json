@@ -106,6 +106,47 @@
         "id",
         "userId"
       ]
+    },
+    "Message": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Message",
+      "type": "object",
+      "description": "Represents a single chat message in the global chat room.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Message."
+        },
+        "text": {
+          "type": "string",
+          "description": "The content of the chat message."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the message was sent.",
+          "format": "date-time"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who sent the message."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The display name of the user who sent the message."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "The photo URL of the user who sent the message.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "text",
+        "createdAt",
+        "userId",
+        "displayName",
+        "photoURL"
+      ]
     }
   },
   "auth": {
@@ -120,7 +161,7 @@
         "definition": {
           "entityName": "User",
           "schema": {
-            "$ref": "#/backend/entities/User"
+            "$ref": "#/entities/User"
           },
           "description": "Stores user profile information. Publicly readable for leaderboards, but only the authenticated user can modify their own profile.",
           "params": [
@@ -132,31 +173,11 @@
         }
       },
       {
-        "path": "/users/{userId}/playerStatistics/{playerStatisticId}",
-        "definition": {
-          "entityName": "PlayerStatistic",
-          "schema": {
-            "$ref": "#/backend/entities/PlayerStatistic"
-          },
-          "description": "Stores player statistics related to a specific user. This is now a legacy collection and new data should be written to the top-level playerStatistics collection.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "playerStatisticId",
-              "description": "The unique identifier of the statistic document."
-            }
-          ]
-        }
-      },
-      {
         "path": "/playerStatistics/{playerStatisticId}",
         "definition": {
           "entityName": "PlayerStatistic",
           "schema": {
-            "$ref": "#/backend/entities/PlayerStatistic"
+            "$ref": "#/entities/PlayerStatistic"
           },
           "description": "A denormalized, top-level collection of all player statistics, optimized for efficient querying of leaderboards. This collection is publicly readable by all authenticated users. Each user can only write to their own document within this collection.",
           "params": [
@@ -166,8 +187,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "/messages/{messageId}",
+        "definition": {
+            "entityName": "Message",
+            "schema": {
+                "$ref": "#/entities/Message"
+            },
+            "description": "Stores all chat messages for the global chat room. Publicly readable by all authenticated users, but users can only write messages as themselves.",
+            "params": [
+                {
+                    "name": "messageId",
+                    "description": "The unique identifier of the chat message."
+                }
+            ]
+        }
       }
     ],
-    "reasoning": "This Firestore data structure is designed to support the Pixel Soccer Showdown app, focusing on user authentication, player statistics, and a scalable leaderboard. The structure prioritizes Authorization Independence and supports the required Queryability, Atomicity, and Predictability (QAPs). \n\n**Authorization & Access:**\n\n*   **User Data (`/users/{userId}`):** User profiles are publicly readable to fetch display names and avatars for the leaderboard. However, write access is strictly limited to the user themselves (`isOwner(userId)`), ensuring data privacy and integrity.\n*   **Leaderboard Collection (`/playerStatistics`):** A denormalized, top-level collection `playerStatistics` is the primary source for leaderboard data. This is crucial for performance and security. It allows for efficient, indexed queries (`orderBy('coins').limit(10)`) without needing to scan all user documents. This collection is publicly readable by any authenticated user, but users can only write to their own document (where the document ID matches their UID), preventing cheating.\n\n**QAPs (Rules are not Filters):**\n\n*   The top-level `playerStatistics` collection is designed for secure `list` operations. Security rules can allow any signed-in user to `read` this collection, and the queries for the top 10 players are efficient and don't require filtering sensitive data.\n\n**Invariants:**\n\n*   Ownership is enforced by the path for all write operations in the `/users/{userId}` path. For the `/playerStatistics/{statisticId}` path, ownership is enforced by a rule checking `request.auth.uid == statisticId`."
+    "reasoning": "The data model has been updated to include a top-level `/messages` collection to support a global, real-time chat feature. Each document within this collection represents a single message and contains the sender's information and the message content. This structure is simple and efficient for fetching a chronological list of messages. Security rules ensure that any authenticated user can read the chat, but a user can only create messages on their own behalf, preventing impersonation."
   }
 }
