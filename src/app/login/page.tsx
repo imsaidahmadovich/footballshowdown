@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -20,6 +19,7 @@ import { AppLogo } from '@/components/icons';
 import { useAuth, useFirestore, useUser, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { Loader2 } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -28,6 +28,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [isSigningIn, setIsSigningIn] = useState(false);
   const { t } = useLanguage();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -67,11 +68,17 @@ export default function LoginPage() {
 
       router.replace('/');
     } catch (error: any) {
-      // Gracefully handle the case where the user closes the popup.
-      // This is a normal user action, not an application error.
+      console.error('Error during Google sign-in:', error);
+      
+      // Don't show an error toast if the user simply closed the popup
       if (error.code !== 'auth/popup-closed-by-user') {
-        console.error('Error during Google sign-in:', error);
+          toast({
+              variant: "destructive",
+              title: "Sign-In Failed",
+              description: "Could not sign in. Please ensure your project's domain is authorized in the Firebase console.",
+          });
       }
+
       setIsSigningIn(false);
     }
   };
