@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -24,6 +23,7 @@ import { withAuth } from '@/components/auth/with-auth';
 import { useUser, useFirestore, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { useLanguage } from '@/context/language-context';
 import { doc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 
 const PlayerCard = ({
@@ -75,6 +75,19 @@ function FaceOffPage() {
   const [userGuess, setUserGuess] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [roundResult, setRoundResult] = useState<'user' | 'rival' | 'draw' | 'none'>('none');
+  const [filteredFootballers, setFilteredFootballers] = useState<Footballer[]>([]);
+
+  useEffect(() => {
+    if (userGuess && userGuess.length > 1) {
+      setFilteredFootballers(
+        footballers.filter((f) =>
+          f.name.toLowerCase().includes(userGuess.toLowerCase())
+        )
+      );
+    } else {
+      setFilteredFootballers([]);
+    }
+  }, [userGuess]);
 
     const getPlayerStatDocRef = (userId: string): DocumentReference<PlayerStatistic> | null => {
         if (!firestore || !userId) return null;
@@ -138,13 +151,13 @@ function FaceOffPage() {
     return () => clearTimeout(timer);
   }, [gameStage, user, firestore]);
 
-  const handleGuessSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!userGuess || isSubmitting) return;
+  const processUserGuess = (guess: string) => {
+    if (!guess || isSubmitting) return;
 
     setIsSubmitting(true);
+    setFilteredFootballers([]);
     const currentFootballer = questions[currentQuestionIndex];
-    const isUserCorrect = userGuess.toLowerCase() === currentFootballer.name.toLowerCase();
+    const isUserCorrect = guess.toLowerCase() === currentFootballer.name.toLowerCase();
 
     // Simple AI opponent logic
     const isRivalCorrect = Math.random() > 0.4; // 60% chance of being correct
@@ -200,6 +213,17 @@ function FaceOffPage() {
       setIsSubmitting(false);
     }, 2000);
   };
+  
+  const handleGuessSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    processUserGuess(userGuess);
+  };
+
+  const handleSuggestionClick = (name: string) => {
+    setUserGuess(name);
+    processUserGuess(name);
+  };
+
 
   const player1Avatar = user?.photoURL;
   const player2Avatar = PlaceHolderImages.find((img) => img.id === 'avatar-2');
@@ -254,7 +278,7 @@ function FaceOffPage() {
           <Progress value={((currentQuestionIndex + 1) / GAME_ROUNDS) * 100} className="mt-4 h-2" />
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {gameStage === 'finished' ? (
             <Card className="text-center">
               <CardHeader>
@@ -326,11 +350,29 @@ function FaceOffPage() {
                 placeholder={t('faceOff.guessPlaceholder')}
                 className="flex-1"
                 disabled={isSubmitting}
+                autoComplete='off'
               />
               <Button type="submit" size="icon" className="shrink-0 bg-accent hover:bg-accent/90" disabled={isSubmitting || !userGuess}>
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </Button>
             </form>
+            {filteredFootballers.length > 0 && !isSubmitting && (
+                <Card className="mt-2">
+                  <ScrollArea className="h-40">
+                    <CardContent className="p-2">
+                      {filteredFootballers.map((f) => (
+                        <div
+                          key={f.id}
+                          className="cursor-pointer rounded-md p-2 hover:bg-muted"
+                          onClick={() => handleSuggestionClick(f.name)}
+                        >
+                          {f.name}
+                        </div>
+                      ))}
+                    </CardContent>
+                  </ScrollArea>
+                </Card>
+              )}
           </div>
         )}
       </main>
