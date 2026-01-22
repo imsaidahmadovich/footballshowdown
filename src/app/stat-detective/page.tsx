@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useTransition, useEffect } from 'react';
@@ -25,8 +24,8 @@ import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { withAuth } from '@/components/auth/with-auth';
 import { useLanguage } from '@/context/language-context';
-import { useUser, useFirestore, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
-import { doc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
+import { useUser, useFirestore, useMemoFirebase, useDoc, errorEmitter, FirestorePermissionError } from '@/firebase';
+import { doc, increment, runTransaction, DocumentReference, updateDoc } from 'firebase/firestore';
 
 
 const formSchema = z.object({
@@ -54,6 +53,7 @@ function StatDetectivePage() {
         return doc(firestore, 'playerStatistics', userId) as DocumentReference<PlayerStatistic>;
     };
     const playerStatDocRef = useMemoFirebase(() => getPlayerStatDocRef(user?.uid ?? ''), [firestore, user]);
+    const { data: userStat } = useDoc<PlayerStatistic>(playerStatDocRef);
 
   const handleNewGameStatUpdate = async () => {
     if (!user || !firestore || !playerStatDocRef) return;
@@ -237,16 +237,41 @@ function StatDetectivePage() {
   };
   
   const handleGetClue = () => {
-    if (!footballer) return;
+    if (!footballer || !user || !playerStatDocRef) return;
+
+    if (!userStat || (userStat.purchasedClues || 0) <= 0) {
+        toast({
+            variant: 'destructive',
+            title: t('clue.noClues'),
+            description: t('clue.buyMore'),
+        });
+        return;
+    }
+
+    // Decrement the clue count in Firestore without blocking
+    updateDoc(playerStatDocRef, {
+        purchasedClues: increment(-1)
+    }).catch(async (error) => {
+        const permissionError = new FirestorePermissionError({
+            path: playerStatDocRef.path,
+            operation: 'update',
+            requestResourceData: { purchasedClues: increment(-1) }
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        // This is a non-critical error, the user still gets the clue.
+        console.error("Failed to decrement clue balance:", error);
+    });
+
+    // Fetch the clue
     startClueTransition(async () => {
-      const knownStats = `The player's name is ${footballer.name}. Height: ${footballer.stats.height}, Weight: ${footballer.stats.weight}, Club: ${footballer.stats.club}, Goals: ${footballer.stats.careerGoals}.`;
-      const newClue = await getSmartClueAction({
-        knownStats,
-        clueLevel,
-        footballerName: footballer.name,
-      });
-      setClue(newClue);
-      setClueLevel((prev) => prev + 1);
+        const knownStats = `The player's name is ${footballer.name}. Height: ${footballer.stats.height}, Weight: ${footballer.stats.weight}, Club: ${footballer.stats.club}, Goals: ${footballer.stats.careerGoals}.`;
+        const newClue = await getSmartClueAction({
+            knownStats,
+            clueLevel,
+            footballerName: footballer.name,
+        });
+        setClue(newClue);
+        setClueLevel((prev) => prev + 1);
     });
   };
 
@@ -405,14 +430,14 @@ function StatDetectivePage() {
             variant="outline"
             className="w-full border-accent text-accent-foreground hover:bg-accent/10 hover:text-accent-foreground"
             onClick={handleGetClue}
-            disabled={isClueLoading || isGameOver}
+            disabled={isClueLoading || isGameOver || (userStat?.purchasedClues || 0) <= 0}
           >
             {isClueLoading ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               <Lightbulb className="mr-2 h-4 w-4" />
             )}
-            {t('stat.getClue', { clueLevel })}
+            {t('stat.getClue', { clueLevel })} ({userStat?.purchasedClues || 0} {t('clue.left')})
           </Button>
 
           {clue && (

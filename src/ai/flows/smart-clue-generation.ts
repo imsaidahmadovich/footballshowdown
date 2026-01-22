@@ -62,11 +62,11 @@ export async function generateSmartClue(input: SmartClueInput): Promise<SmartClu
 const smartCluePrompt = ai.definePrompt({
   name: 'smartCluePrompt',
   input: {schema: SmartClueInputSchema},
-  output: {schema: SmartClueOutputSchema},
+  output: {schema: z.object({ clue: z.string() }) },
   tools: [searchFootballerInfo],
   prompt: `You are an AI assistant designed to provide clues about a footballer.
 
-  Based on the known statistics and the requested clue level, generate a helpful clue for the footballer: {{{footballerName}}}.
+  Based on the known statistics and the requested clue level, generate a helpful textual clue for the footballer: {{{footballerName}}}.
 
   Known Stats: {{{knownStats}}}
   Clue Level: {{{clueLevel}}}
@@ -74,11 +74,6 @@ const smartCluePrompt = ai.definePrompt({
   - For clue level 1, provide a vague hint about their play style or position.
   - For clue level 2, use the searchFootballerInfo tool to find an interesting fact.
   - For clue level 3, give a more direct clue about a famous team they played for or a major award they won.
-  - For clue level 4 or higher, you can generate a visual clue. Generate an image of the footballer's national team jersey, but without the name or number. Set isVisualClue to true. If you generate a visual clue, you MUST also set the visualClueDataUri. For the textual clue field, briefly describe the image.
-
-  The output should be structured as follows:
-  - If you generate a visual clue, set isVisualClue to true and provide the image data URI in visualClueDataUri.
-  - If the clue is textual, set isVisualClue to false and provide the clue in the 'clue' field.
   `,
 });
 
@@ -88,33 +83,37 @@ const smartClueGenerationFlow = ai.defineFlow(
     inputSchema: SmartClueInputSchema,
     outputSchema: SmartClueOutputSchema,
   },
-  async input => {
+  async (input): Promise<SmartClueOutput> => {
     if (input.clueLevel < 4) {
-        const {output} = await smartCluePrompt(input);
-        return output!;
-    }
-    
-    // For visual clues, we generate an image
-    const llmResponse = await smartCluePrompt(input);
-    const generationRequest = llmResponse.toolRequest('generateImage');
-
-    if (generationRequest) {
+      // Generate a text-based clue
+      const {output} = await smartCluePrompt(input);
+      return {
+        clue: output!.clue,
+        isVisualClue: false,
+      };
+    } else {
+      // Generate a visual clue
+      const imagePrompt = `A minimalist, clean design of the national team football jersey of ${input.footballerName}. The jersey should be flat, without a player wearing it. Do not include any text, names, or numbers on the jersey. Just the jersey design and colors.`;
+      
       const { media } = await ai.generate({
         model: 'googleai/imagen-4.0-fast-generate-001',
-        prompt: generationRequest.input.prompt,
+        prompt: imagePrompt,
       });
 
-      generationRequest.resolve({
-        media: {
-          url: media.url!,
-          contentType: media.contentType
-        }
-      });
+      if (!media.url) {
+        // Fallback to a text clue if image generation fails
+        const {output} = await smartCluePrompt(input);
+        return {
+            clue: `Image generation failed, but here's a text clue: ${output!.clue}`,
+            isVisualClue: false,
+        };
+      }
       
-      const finalResponse = await llmResponse.continue();
-      return finalResponse.output!;
+      return {
+        clue: `A visual clue: The national team jersey of ${input.footballerName}.`,
+        isVisualClue: true,
+        visualClueDataUri: media.url,
+      };
     }
-
-    return llmResponse.output!;
   }
 );
