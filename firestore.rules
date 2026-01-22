@@ -141,5 +141,19 @@ service cloud.firestore {
       allow create: if isSignedIn() && isValidMessageCreate();
       allow update, delete: if false;
     }
+
+    /**
+     * @description Manages real-time Face-off game sessions.
+     * @path /faceOffGames/{gameId}
+     * @allow (read) Any signed-in user can read games for the lobby.
+     * @allow (create) A signed-in user can create a game, making themselves player 1.
+     * @allow (update) Only a player who is part of the game can update it.
+     */
+     match /faceOffGames/{gameId} {
+        allow read: if isSignedIn();
+        allow create: if isOwner(request.resource.data.playerIds[0]);
+        // Allow updates if the user is one of the players in the game.
+        allow update: if isSignedIn() && request.auth.uid in resource.data.playerIds;
+     }
   }
 }

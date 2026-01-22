@@ -27,7 +27,7 @@ export default function Home() {
     },
     {
       title: t('game.face-off.title'),
-      href: '/face-off',
+      href: '/face-off/lobby',
       icon: <Swords className="size-8 text-primary" />,
     },
   ];

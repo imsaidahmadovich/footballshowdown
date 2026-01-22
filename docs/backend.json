@@ -147,6 +147,79 @@
         "displayName",
         "photoURL"
       ]
+    },
+    "FaceOffGame": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FaceOffGame",
+      "type": "object",
+      "description": "Represents a real-time Footballer Face-off game session between two players.",
+      "properties": {
+        "playerIds": {
+          "type": "array",
+          "description": "An array containing the UIDs of the two players in the game.",
+          "items": { "type": "string" }
+        },
+        "players": {
+          "type": "object",
+          "description": "An object mapping player UIDs to their profile information.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "displayName": { "type": "string" },
+              "photoURL": { "type": "string", "format": "uri" }
+            },
+            "required": ["displayName", "photoURL"]
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the game.",
+          "enum": ["waiting", "playing", "finished"]
+        },
+        "questions": {
+          "type": "array",
+          "description": "An array of footballer IDs representing the questions for the game.",
+          "items": { "type": "number" }
+        },
+        "currentRound": {
+          "type": "number",
+          "description": "The index of the current round (0-4)."
+        },
+        "rounds": {
+          "type": "array",
+          "description": "An array storing the state of each round.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "guesses": {
+                "type": "object",
+                "description": "Maps player UIDs to their string guess for the round.",
+                "additionalProperties": { "type": "string" }
+              },
+              "results": {
+                "type": "object",
+                "description": "Maps player UIDs to whether their guess was correct (boolean).",
+                "additionalProperties": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "scores": {
+          "type": "object",
+          "description": "An object mapping player UIDs to their current score in the game.",
+          "additionalProperties": { "type": "number" }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the game was created.",
+          "format": "date-time"
+        },
+        "winnerId": {
+          "type": "string",
+          "description": "The UID of the winning player, 'draw', or null if the game is not finished."
+        }
+      },
+      "required": ["playerIds", "players", "status", "questions", "currentRound", "rounds", "scores", "createdAt"]
     }
   },
   "auth": {
@@ -203,8 +276,24 @@
                 }
             ]
         }
+      },
+      {
+        "path": "/faceOffGames/{gameId}",
+        "definition": {
+            "entityName": "FaceOffGame",
+            "schema": {
+                "$ref": "#/entities/FaceOffGame"
+            },
+            "description": "Stores real-time Footballer Face-off game sessions. Readable by any signed-in user (for lobby), but can only be updated by players participating in the game.",
+            "params": [
+                {
+                    "name": "gameId",
+                    "description": "The unique identifier of the game session."
+                }
+            ]
+        }
       }
     ],
-    "reasoning": "The data model has been updated to include a top-level `/messages` collection to support a global, real-time chat feature. Each document within this collection represents a single message and contains the sender's information and the message content. This structure is simple and efficient for fetching a chronological list of messages. Security rules ensure that any authenticated user can read the chat, but a user can only create messages on their own behalf, preventing impersonation."
+    "reasoning": "The data model has been updated to include a top-level `/messages` collection to support a global, real-time chat feature. Each document within this collection represents a single message and contains the sender's information and the message content. This structure is simple and efficient for fetching a chronological list of messages. Security rules ensure that any authenticated user can read the chat, but a user can only create messages on their own behalf, preventing impersonation. Additionally, a `/faceOffGames` collection was added to facilitate real-time multiplayer for the Face-off game mode. Each document represents a game session, containing all necessary state to be managed between two players."
   }
 }
