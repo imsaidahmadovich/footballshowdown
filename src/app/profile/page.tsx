@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -25,7 +26,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings, Lightbulb, Shield, Gem, Crown } from 'lucide-react';
+import { ArrowLeft, BarChart2, Award, Star, LogOut, Loader2, Settings, Lightbulb, Shield, Gem, Crown, Medal, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { withAuth } from '@/components/auth/with-auth';
 import { useAuth, useFirestore, useUser, useDoc, useMemoFirebase } from '@/firebase';
@@ -63,6 +64,9 @@ const badgeIcons: { [key: string]: ElementType } = {
     'badge-shield': Shield,
     'badge-gem': Gem,
     'badge-crown': Crown,
+    'badge-star': Star,
+    'badge-medal': Medal,
+    'badge-trophy': Trophy,
 };
 
 

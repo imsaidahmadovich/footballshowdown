@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Loader2, Star, Trophy } from 'lucide-react';
+import { ArrowLeft, Loader2, Star, Trophy, Shield, Gem, Crown, Medal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -13,10 +13,20 @@ import type { PlayerStatistic } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
 import { withAuth } from '@/components/auth/with-auth';
 import { cn } from '@/lib/utils';
+import type { ElementType } from 'react';
 
 type LeaderboardPlayer = PlayerStatistic & {
   rank: number;
   totalWins: number;
+};
+
+const badgeIcons: { [key: string]: ElementType } = {
+    'badge-shield': Shield,
+    'badge-gem': Gem,
+    'badge-crown': Crown,
+    'badge-star': Star,
+    'badge-medal': Medal,
+    'badge-trophy': Trophy,
 };
 
 
@@ -69,7 +79,9 @@ function LeaderboardPage() {
            </Card>
         ) : (
           <div className="space-y-4">
-            {leaderboard.map((player) => (
+            {leaderboard.map((player) => {
+              const EquippedBadgeIcon = player.equippedBadge ? badgeIcons[player.equippedBadge] : null;
+              return (
               <Card key={player.id} className={cn(
                   "flex items-center p-4 gap-4",
                   player.rank === 1 && "border-yellow-400 bg-yellow-400/10",
@@ -90,7 +102,10 @@ function LeaderboardPage() {
                   <AvatarFallback>{player.displayName?.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
-                  <p className="font-bold">{player.displayName}</p>
+                  <p className="font-bold flex items-center gap-2">
+                    {player.displayName}
+                    {EquippedBadgeIcon && <EquippedBadgeIcon className="h-4 w-4 text-primary" />}
+                    </p>
                 </div>
                 <div className="flex items-end gap-4">
                     <div className="flex items-center gap-1 text-sm text-muted-foreground">
@@ -103,7 +118,8 @@ function LeaderboardPage() {
                     </div>
                 </div>
               </Card>
-            ))}
+              )
+            })}
           </div>
         )}
       </main>

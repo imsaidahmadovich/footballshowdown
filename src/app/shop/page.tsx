@@ -1,9 +1,10 @@
+
 'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Palette, Star, CheckCircle2, ShoppingCart, Lightbulb, Shield, Gem, Crown } from 'lucide-react';
+import { ArrowLeft, Palette, Star, CheckCircle2, ShoppingCart, Lightbulb, Shield, Gem, Crown, Medal, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,6 +56,13 @@ function ShopPage() {
             type: 'badge',
         },
         {
+            id: 'badge-star',
+            name: t('shop.badge.star'),
+            price: 500,
+            icon: Star,
+            type: 'badge',
+        },
+        {
             id: 'badge-gem',
             name: t('shop.badge.gem'),
             price: 750,
@@ -62,10 +70,24 @@ function ShopPage() {
             type: 'badge',
         },
         {
+            id: 'badge-medal',
+            name: t('shop.badge.medal'),
+            price: 1000,
+            icon: Medal,
+            type: 'badge',
+        },
+        {
             id: 'badge-crown',
             name: t('shop.badge.crown'),
             price: 1500,
             icon: Crown,
+            type: 'badge',
+        },
+        {
+            id: 'badge-trophy',
+            name: t('shop.badge.trophy'),
+            price: 2000,
+            icon: Trophy,
             type: 'badge',
         },
          {
