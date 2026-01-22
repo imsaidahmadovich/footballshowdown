@@ -42,30 +42,25 @@ export async function generateSmartClue(input: SmartClueInput): Promise<SmartClu
   return smartClueGenerationFlow(input);
 }
 
-const smartCluePrompt = ai.definePrompt({
-  name: 'smartCluePrompt',
-  input: {schema: SmartClueInputSchema},
-  output: {
-    schema: z.object({
-      clueText: z.string().describe("The generated textual clue."),
-      isVisual: z.boolean().describe("Whether a visual clue should be generated."),
-      imagePrompt: z.string().optional().describe("If isVisual is true, this is the prompt for the image generation model."),
-    })
-  },
-  prompt: `You are an AI assistant for a football trivia game. Your task is to generate clues about a footballer.
 
-  Footballer: {{{footballerName}}}
-  Known Stats: {{{knownStats}}}
-  Clue Level: {{{clueLevel}}}
+const textCluePrompt = ai.definePrompt({
+    name: 'textCluePrompt',
+    input: { schema: z.object({ footballerName: z.string(), knownStats: z.string(), clueLevel: z.number() }) },
+    output: { schema: z.string() }, // Just output the clue text
+    prompt: `You are a football trivia expert. Generate a clue for the footballer {{{footballerName}}}.
+    Known stats: {{{knownStats}}}.
+    Clue level is {{{clueLevel}}}.
+    - Level 1: Give a vague hint about their play style or position.
+    - Level 2: Give an interesting but not too obvious fact about their career.
+    - Level 3: Give a more direct clue about a famous team they played for or a major award.
+    Do not reveal the player's name in the clue.`
+});
 
-  - If clue level is 1: Provide a vague hint about their play style or position. Set isVisual to false.
-  - If clue level is 2: Provide an interesting fact about their career or personal life. Set isVisual to false.
-  - If clue level is 3: Give a more direct clue about a famous team they played for or a major award they won. Set isVisual to false.
-  - If clue level is 4 or higher: You will generate a visual clue. 
-    - Set isVisual to true. 
-    - For clueText, write a short description like "A visual clue: this player's national team jersey."
-    - For imagePrompt, create a detailed prompt for an image generation model to create a minimalist, clean design of the national team football jersey of {{{footballerName}}}. The jersey should be shown flat, without a player wearing it. Do not include any text, names, or numbers on the jersey itself. Just the jersey design and colors.
-  `,
+const visualCluePrompt = ai.definePrompt({
+    name: 'visualCluePrompt',
+    input: { schema: z.object({ footballerName: z.string() }) },
+    output: { schema: z.string() }, // Just output the image prompt
+    prompt: `Generate a detailed prompt for an image generation model to create a minimalist, clean design of the national team football jersey of {{{footballerName}}}. The jersey should be shown flat, without a player wearing it. Do not include any text, names, or numbers on the jersey itself. Just the jersey design and colors.`
 });
 
 
@@ -76,37 +71,41 @@ const smartClueGenerationFlow = ai.defineFlow(
     outputSchema: SmartClueOutputSchema,
   },
   async (input): Promise<SmartClueOutput> => {
-    // Call the single, unified prompt
-    const { output: promptResponse } = await smartCluePrompt(input);
+    if (input.clueLevel >= 4) {
+      // Generate visual clue
+      const { output: imagePrompt } = await visualCluePrompt({ footballerName: input.footballerName });
 
-    if (!promptResponse) {
-      throw new Error("Failed to get a response from the clue prompt.");
-    }
-    
-    if (promptResponse.isVisual && promptResponse.imagePrompt) {
-      // Generate the image
+      if (!imagePrompt) {
+        throw new Error("Failed to generate an image prompt.");
+      }
+
       const { media } = await ai.generate({
         model: 'googleai/imagen-4.0-fast-generate-001',
-        prompt: promptResponse.imagePrompt,
+        prompt: imagePrompt,
       });
 
-      if (media && media.url) {
+      if (media?.url) {
         return {
-          clue: promptResponse.clueText,
+          clue: "A visual clue: this player's national team jersey.", // Static description
           isVisualClue: true,
           visualClueDataUri: media.url,
         };
       } else {
         // Fallback to text if image generation fails
+        const { output: fallbackClue } = await textCluePrompt({ ...input, clueLevel: 3 }); // Use level 3 as fallback
         return {
-          clue: `Visual clue generation failed. Here's a text hint instead: This player is from a country known for its passionate football fans and has won multiple domestic league titles.`,
+          clue: fallbackClue || "This player has won the Champions League.", // Ultimate fallback
           isVisualClue: false,
         };
       }
     } else {
-      // It's a text clue
+      // Generate text clue
+      const { output: textClue } = await textCluePrompt(input);
+      if (!textClue) {
+        throw new Error("Failed to generate a text clue.");
+      }
       return {
-        clue: promptResponse.clueText,
+        clue: textClue,
         isVisualClue: false,
       };
     }
