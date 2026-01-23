@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Send, Loader2, User } from 'lucide-react';
+import { ArrowLeft, Send, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,11 +19,11 @@ import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
-import { footballers, getRandomFootballer, type Footballer } from '@/lib/data';
+import { footballers, type Footballer } from '@/lib/data';
 import { withAuth } from '@/components/auth/with-auth';
 import { useUser, useFirestore, useMemoFirebase, useDoc, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { useLanguage } from '@/context/language-context';
-import { doc, updateDoc, increment, runTransaction, DocumentReference } from 'firebase/firestore';
+import { doc, updateDoc, increment, runTransaction, DocumentReference, serverTimestamp } from 'firebase/firestore';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const GAME_ROUNDS = 5;
@@ -43,11 +43,12 @@ type FaceOffGame = {
   questions: number[];
   currentRound: number;
   rounds: {
-      guesses: {[uid: string]: string};
-      results: {[uid: string]: boolean};
+      guesses?: {[uid: string]: string};
+      results?: {[uid: string]: boolean};
   }[];
   scores: {[uid: string]: number};
   winnerId?: string;
+  lastUpdate?: any;
 };
 
 
@@ -79,13 +80,79 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
   const [userGuess, setUserGuess] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [filteredFootballers, setFilteredFootballers] = useState<Footballer[]>([]);
-
+  
   const gameDocRef = useMemoFirebase(() => {
       if (!firestore || !gameId) return null;
       return doc(firestore, 'faceOffGames', gameId);
   }, [firestore, gameId]);
 
   const {data: game, isLoading: isGameLoading} = useDoc<FaceOffGame>(gameDocRef);
+
+  // Effect to score the round when both players have guessed
+  useEffect(() => {
+    if (!game || !user || game.status !== 'playing' || !gameDocRef) return;
+    
+    const currentRoundIndex = game.currentRound;
+    const currentRound = game.rounds[currentRoundIndex];
+    if (!currentRound) return;
+
+    const playerIds = game.playerIds;
+    const guessesExist = playerIds.every(id => currentRound.guesses && currentRound.guesses[id]);
+    const resultsExist = currentRound.results && Object.keys(currentRound.results).length > 0;
+
+    if (guessesExist && !resultsExist) {
+        // Designate one player to score to prevent race conditions
+        const scorerId = [...playerIds].sort()[0];
+
+        if (user.uid === scorerId) {
+            const scoreRound = async () => {
+                const currentFootballer = footballers.find(f => f.id === game.questions[currentRoundIndex]);
+                if (!currentFootballer || !currentRound.guesses) return;
+
+                const updates: any = {};
+                let userFinalScore = game.scores[playerIds[0]] || 0;
+                let opponentFinalScore = game.scores[playerIds[1]] || 0;
+
+                playerIds.forEach(playerId => {
+                    const guess = currentRound.guesses![playerId];
+                    const isCorrect = guess.toLowerCase() === currentFootballer.name.toLowerCase();
+                    updates[`rounds.${currentRoundIndex}.results.${playerId}`] = isCorrect;
+                    if (isCorrect) {
+                       updates[`scores.${playerId}`] = increment(1);
+                        if(playerId === user.uid) userFinalScore++; else opponentFinalScore++;
+                    }
+                });
+
+                if (currentRoundIndex < GAME_ROUNDS - 1) {
+                    updates.currentRound = increment(1);
+                } else {
+                    updates.status = 'finished';
+                    if (userFinalScore > opponentFinalScore) updates.winnerId = playerIds.find(id => id === user.uid);
+                    else if (opponentFinalScore > userFinalScore) updates.winnerId = playerIds.find(id => id !== user.uid);
+                    else updates.winnerId = 'draw';
+                }
+                updates.lastUpdate = serverTimestamp();
+                await updateDoc(gameDocRef, updates);
+            };
+            scoreRound();
+        }
+    }
+  }, [game, user, gameDocRef]);
+
+  // Effect to award coins on game completion
+  useEffect(() => {
+    if (game && game.status === 'finished' && user && game.winnerId === user.uid) {
+        const awardedKey = `game-${game.id}-awarded`;
+        if (localStorage.getItem(awardedKey) === 'true') return;
+
+        const playerStatRef = doc(firestore, "playerStatistics", user.uid);
+        updateDoc(playerStatRef, { coins: increment(25) })
+            .then(() => {
+                localStorage.setItem(awardedKey, 'true');
+            })
+            .catch(console.error);
+    }
+  }, [game, user, firestore]);
 
   useEffect(() => {
     if (userGuess && userGuess.length > 1) {
@@ -107,51 +174,10 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
     setUserGuess('');
 
     const currentRoundIndex = game.currentRound;
-    const currentRound = game.rounds[currentRoundIndex];
     
-    // Optimistically update the UI
-    currentRound.guesses[user.uid] = guess;
-
-    // Update Firestore
     const updates: any = {};
     updates[`rounds.${currentRoundIndex}.guesses.${user.uid}`] = guess;
-
-    const otherPlayerId = game.playerIds.find(p => p !== user.uid);
-    const otherPlayerHasGuessed = otherPlayerId ? !!currentRound.guesses[otherPlayerId] : true;
-    
-    // If the other player has guessed, this client will score the round
-    if (otherPlayerId && otherPlayerHasGuessed) {
-        const currentFootballer = footballers.find(f => f.id === game.questions[currentRoundIndex]);
-        if (!currentFootballer) return;
-
-        // Score this player's guess
-        const isUserCorrect = guess.toLowerCase() === currentFootballer.name.toLowerCase();
-        updates[`rounds.${currentRoundIndex}.results.${user.uid}`] = isUserCorrect;
-        if (isUserCorrect) {
-          updates[`scores.${user.uid}`] = increment(1);
-        }
-
-        // Score other player's guess
-        const otherPlayerGuess = currentRound.guesses[otherPlayerId];
-        const isOtherPlayerCorrect = otherPlayerGuess.toLowerCase() === currentFootballer.name.toLowerCase();
-        updates[`rounds.${currentRoundIndex}.results.${otherPlayerId}`] = isOtherPlayerCorrect;
-        if (isOtherPlayerCorrect) {
-          updates[`scores.${otherPlayerId}`] = increment(1);
-        }
-
-        // Move to next round or finish game
-        if (currentRoundIndex < GAME_ROUNDS - 1) {
-            updates.currentRound = increment(1);
-        } else {
-            updates.status = 'finished';
-            const finalUserScore = (game.scores[user.uid] || 0) + (isUserCorrect ? 1 : 0);
-            const finalOpponentScore = (game.scores[otherPlayerId] || 0) + (isOtherPlayerCorrect ? 1 : 0);
-            
-            if (finalUserScore > finalOpponentScore) updates.winnerId = user.uid;
-            else if (finalOpponentScore > finalUserScore) updates.winnerId = otherPlayerId;
-            else updates.winnerId = 'draw';
-        }
-    }
+    updates.lastUpdate = serverTimestamp();
     
     await updateDoc(gameDocRef, updates).catch(e => {
         const permissionError = new FirestorePermissionError({
@@ -162,7 +188,7 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
         errorEmitter.emit('permission-error', permissionError);
     });
 
-    setIsSubmitting(false);
+    setIsSubmitting(false); // UI will update reactively to show waiting state
   }
   
   const handleGuessSubmit = (e: React.FormEvent) => {
@@ -177,8 +203,9 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
   if (isGameLoading || !game || !user) {
       return <div className="flex h-full items-center justify-center"><Loader2 className="animate-spin h-10 w-10 text-primary" /></div>
   }
-  
-  if(game.status === 'waiting') {
+
+  const otherPlayerId = game.playerIds.find(p => p !== user.uid);
+  if (game.status === 'waiting' && !otherPlayerId) {
       return (
           <div className="flex h-full flex-col items-center justify-center gap-4 p-4">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -186,10 +213,8 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
           </div>
       );
   }
-
-  const otherPlayerId = game.playerIds.find(p => p !== user.uid);
+  
   if(!otherPlayerId) {
-      // This can happen briefly if the opponent leaves
        return (
           <div className="flex h-full flex-col items-center justify-center gap-4 p-4">
             <p className="font-headline text-xl text-muted-foreground text-center">Opponent left the game.</p>
@@ -202,11 +227,8 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
   const currentUserPlayer = game.players[user.uid];
   const currentFootballer = footballers.find(f => f.id === game.questions[game.currentRound]);
   const questionImage = currentFootballer ? PlaceHolderImages.find((img) => img.id === currentFootballer.portraitImageUrlId) : null;
-  const userHasGuessed = !!game.rounds[game.currentRound]?.guesses[user.uid];
-  const showRoundResult = Object.keys(game.rounds[game.currentRound]?.results || {}).length > 0;
-  
-  const userRoundResult = game.rounds[game.currentRound]?.results[user.uid];
-  const opponentRoundResult = game.rounds[game.currentRound]?.results[otherPlayerId];
+  const currentRound = game.rounds[game.currentRound];
+  const userHasGuessed = !!currentRound?.guesses?.[user.uid];
 
   return (
     <div className="flex h-full flex-col">
@@ -229,7 +251,7 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
               <PlayerCard name={opponent.displayName} score={game.scores[otherPlayerId] || 0} avatarUrl={opponent.photoURL} />
             </div>
           </div>
-          <Progress value={((game.currentRound + 1) / GAME_ROUNDS) * 100} className="mt-4 h-2" />
+          <Progress value={((game.currentRound + (game.status === 'finished' ? 1 : 0)) / GAME_ROUNDS) * 100} className="mt-4 h-2" />
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -247,7 +269,7 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
                  {game.winnerId === user.uid && <p className="text-lg font-bold text-accent">+25 {t('profile.coins')}</p>}
               </CardContent>
               <CardFooter className="flex-col gap-4">
-                <Button onClick={() => router.push('/face-off/lobby')} className="w-full" size="lg">{t('stat.playAgain')}</Button>
+                <Button onClick={() => router.push('/face-off/lobby')} className="w-full" size="lg">Find New Game</Button>
                  <Button variant="outline" asChild className="w-full">
                   <Link href="/">{t('bottomNav.home')}</Link>
                 </Button>
@@ -278,7 +300,7 @@ function FaceOffGamePage({ params }: { params: { gameId: string } }) {
         {game.status === 'playing' && (
           <div className="mt-auto border-t bg-card/80 p-4 backdrop-blur-sm">
             {userHasGuessed ? (
-              <div className="text-center text-muted-foreground font-bold p-4">Waiting for opponent to guess...</div>
+              <div className="text-center text-muted-foreground font-bold p-4">Waiting for opponent...</div>
             ) : (
             <>
               <form onSubmit={handleGuessSubmit} className="flex items-center gap-2">
