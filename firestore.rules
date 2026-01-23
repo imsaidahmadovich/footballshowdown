@@ -44,6 +44,13 @@ service cloud.firestore {
     function isSignedIn() {
       return request.auth != null;
     }
+    
+    /**
+     * Checks if the specified user is an admin.
+     */
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'jasubrekboronov5@gmail.com';
+    }
 
     /**
      * Checks if the currently authenticated user is the owner of the resource.
@@ -113,9 +120,9 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if isSignedIn();
       allow create: if isOwner(userId) && isValidUserCreate(userId);
-      allow update: if isExistingOwner(userId) && isValidUserUpdate();
-      // Deleting user profiles is disallowed to maintain data integrity.
-      allow delete: if false;
+      allow update: if (isExistingOwner(userId) && isValidUserUpdate()) || isAdmin();
+      // Deleting user profiles is disallowed to maintain data integrity, unless admin.
+      allow delete: if isAdmin();
     }
 
     /**
@@ -126,7 +133,7 @@ service cloud.firestore {
      */
      match /playerStatistics/{statisticId} {
         allow read: if isSignedIn();
-        allow write: if isOwner(statisticId);
+        allow write: if isOwner(statisticId) || isAdmin();
      }
      
     /**
@@ -139,7 +146,7 @@ service cloud.firestore {
     match /messages/{messageId} {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && isValidMessageCreate();
-      allow update, delete: if false;
+      allow update, delete: if isAdmin();
     }
 
     /**
@@ -151,9 +158,10 @@ service cloud.firestore {
      */
      match /faceOffGames/{gameId} {
         allow read: if isSignedIn();
-        allow create: if isOwner(request.resource.data.playerIds[0]);
+        allow create: if isOwner(request.resource.data.playerIds[0]) || isAdmin();
         // Allow updates if the user is one of the players in the game.
-        allow update: if isSignedIn() && request.auth.uid in resource.data.playerIds;
+        allow update: if (isSignedIn() && request.auth.uid in resource.data.playerIds) || isAdmin();
+        allow delete: if isAdmin();
      }
   }
 }
