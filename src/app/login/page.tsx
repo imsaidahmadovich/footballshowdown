@@ -68,17 +68,18 @@ export default function LoginPage() {
 
       router.replace('/');
     } catch (error: any) {
-      console.error('Error during Google sign-in:', error);
-      
-      // Don't show an error toast if the user simply closed the popup
-      if (error.code !== 'auth/popup-closed-by-user') {
-          toast({
-              variant: "destructive",
-              title: "Sign-In Failed",
-              description: "Could not sign in. Please ensure your project's domain is authorized in the Firebase console.",
-          });
+      // Don't treat closing the popup as an actual error.
+      if (error.code === 'auth/popup-closed-by-user') {
+        // Silently ignore this error as it's a user action, not a system failure.
+      } else {
+        // Log other, actual errors and inform the user.
+        console.error('Error during Google sign-in:', error);
+        toast({
+            variant: "destructive",
+            title: "Sign-In Failed",
+            description: "An unexpected error occurred. Please try again.",
+        });
       }
-
       setIsSigningIn(false);
     }
   };
