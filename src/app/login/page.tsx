@@ -2,7 +2,8 @@
 
 import {
   GoogleAuthProvider,
-  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
 } from 'firebase/auth';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
@@ -26,9 +27,52 @@ export default function LoginPage() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  const [isSigningIn, setIsSigningIn] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(true);
   const { t } = useLanguage();
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (auth) {
+      getRedirectResult(auth)
+        .then(async (result) => {
+          if (result) {
+            // User successfully signed in via redirect.
+            const user = result.user;
+            const userRef = doc(firestore, 'users', user.uid);
+            const userData = {
+              id: user.uid,
+              displayName: user.displayName,
+              email: user.email,
+              photoURL: user.photoURL,
+              creationTimestamp: serverTimestamp(),
+            };
+            
+            await setDoc(userRef, userData, { merge: true }).catch((error) => {
+              const permissionError = new FirestorePermissionError({
+                  path: userRef.path,
+                  operation: 'write',
+                  requestResourceData: userData
+              });
+              errorEmitter.emit('permission-error', permissionError);
+            });
+            
+            router.replace('/');
+          } else {
+            // No redirect result, user has either just arrived or is already logged in.
+            setIsProcessing(false);
+          }
+        })
+        .catch((error) => {
+          console.error('Error during Google sign-in redirect:', error);
+          toast({
+              variant: "destructive",
+              title: "Sign-In Failed",
+              description: "An unexpected error occurred during sign-in. Please try again.",
+          });
+          setIsProcessing(false);
+        });
+    }
+  }, [auth, firestore, router, toast]);
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -37,54 +81,13 @@ export default function LoginPage() {
   }, [user, isUserLoading, router]);
 
   const handleGoogleSignIn = async () => {
-    setIsSigningIn(true);
+    setIsProcessing(true);
     const provider = new GoogleAuthProvider();
-    try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-
-      // Create a user document in Firestore
-      const userRef = doc(firestore, 'users', user.uid);
-      const userData = {
-        id: user.uid,
-        displayName: user.displayName,
-        email: user.email,
-        photoURL: user.photoURL,
-        creationTimestamp: serverTimestamp(),
-      };
-      
-      setDoc(
-        userRef,
-        userData,
-        { merge: true }
-      ).catch(async (error) => {
-        const permissionError = new FirestorePermissionError({
-            path: userRef.path,
-            operation: 'write',
-            requestResourceData: userData
-        });
-        errorEmitter.emit('permission-error', permissionError);
-      });
-
-      router.replace('/');
-    } catch (error: any) {
-      // Don't treat closing the popup as an actual error.
-      if (error.code === 'auth/popup-closed-by-user') {
-        // Silently ignore this error as it's a user action, not a system failure.
-      } else {
-        // Log other, actual errors and inform the user.
-        console.error('Error during Google sign-in:', error);
-        toast({
-            variant: "destructive",
-            title: "Sign-In Failed",
-            description: "An unexpected error occurred. Please try again.",
-        });
-      }
-      setIsSigningIn(false);
-    }
+    // This will navigate away, the result is handled by getRedirectResult in the useEffect.
+    await signInWithRedirect(auth, provider);
   };
 
-  if (isUserLoading || user) {
+  if (isUserLoading || isProcessing || user) {
     return (
       <div className="flex h-full flex-col items-center justify-center">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -106,14 +109,8 @@ export default function LoginPage() {
           <Button
             className="w-full"
             onClick={handleGoogleSignIn}
-            disabled={isSigningIn}
           >
-            {isSigningIn ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              // You might want to add a Google icon here
-              t('login.signInButton')
-            )}
+            {t('login.signInButton')}
           </Button>
         </CardContent>
       </Card>
