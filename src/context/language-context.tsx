@@ -22,21 +22,30 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('uz'); // Default to Uzbek
+  const [language, setLanguageState] = useState<Language>('uz');
   const [theme, setThemeState] = useState('dark');
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     const storedLanguage = localStorage.getItem('language') as Language;
     if (storedLanguage && ['en', 'ru', 'uz'].includes(storedLanguage)) {
       setLanguageState(storedLanguage);
     }
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme) {
-      setThemeState(storedTheme);
-      document.documentElement.classList.add(storedTheme);
+    
+    const storedTheme = localStorage.getItem('theme') || 'dark';
+    setThemeState(storedTheme);
+    
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light', 'theme-golden-goal');
+    if (storedTheme === 'light') {
+      // is light
+    } else if (storedTheme === 'dark') {
+      root.classList.add('dark');
     } else {
-        document.documentElement.classList.add('dark');
+      root.classList.add('dark', storedTheme);
     }
+
+    setIsMounted(true);
   }, []);
 
   const setLanguage = (lang: Language) => {
@@ -45,11 +54,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const setTheme = (themeName: string) => {
-    // remove all theme classes
-    document.documentElement.classList.remove('theme-golden-goal');
-
-    if (themeName !== 'dark' && themeName !== 'light') {
-        document.documentElement.classList.add(themeName);
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light', 'theme-golden-goal');
+    if (themeName === 'light') {
+      // is light
+    } else if (themeName === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.add('dark', themeName);
     }
     setThemeState(themeName);
     localStorage.setItem('theme', themeName);
@@ -85,6 +97,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     return translation;
   };
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>

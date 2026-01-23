@@ -169,7 +169,7 @@ function ClubGuessrPage() {
 
   const portraitImage = footballer ? PlaceHolderImages.find(p => p.id === footballer.portraitImageUrlId) : undefined;
 
-  if (!footballer) {
+  if (!footballer || !portraitImage) {
     return (
       <div className="flex h-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -198,22 +198,16 @@ function ClubGuessrPage() {
                 <CardDescription>Select one of the clubs below.</CardDescription>
             </CardHeader>
             <CardContent>
-                {portraitImage ? (
-                  <div className="relative mx-auto h-64 w-48">
-                      <Image
-                          src={portraitImage.imageUrl}
-                          alt={footballer.name}
-                          data-ai-hint={portraitImage.imageHint}
-                          fill
-                          className="object-cover rounded-lg shadow-lg"
-                          priority
-                          />
-                  </div>
-                ) : (
-                  <div className="mx-auto h-64 w-48 flex items-center justify-center bg-muted rounded-lg">
-                    <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                  </div>
-                )}
+                 <div className="relative mx-auto h-64 w-48">
+                    <Image
+                        src={portraitImage.imageUrl}
+                        alt={footballer.name}
+                        data-ai-hint={portraitImage.imageHint}
+                        fill
+                        className="object-cover rounded-lg shadow-lg"
+                        priority
+                        />
+                </div>
             </CardContent>
         </Card>
 
